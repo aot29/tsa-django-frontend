@@ -1,92 +1,97 @@
-# TSA Django Frontend
+# Tsa API
 
-Refactor TSA frontend in Django
+Tierstimmenarchiv search interface and REST API
 
-## Getting started
+## Testing
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
-
+Create a .env file with
 ```
-cd existing_repo
-git remote add origin https://code.naturkundemuseum.berlin/Alvaro.Ortiz/tsa-django-frontend.git
-git branch -M main
-git push -uf origin main
+# database server name
+MYSQL_SERVER=tsa-db-django-frontend
+# database user name
+MYSQL_USER=tsa_admin
+# database user password
+MYSQL_USER_PASS=password-as-in-the-db-dump
+# database name
+MYSQL_DATABASE=tsa_data
+# database root user
+MYSQL_ROOT_USER_PASS=password-as-in-the-db-dump
+# host
+HOST=localhost
+# Restart containers
+RESTART=no
 ```
 
-## Integrate with your tools
+Build the image
+`docker build -t tsa-django-frontend .`
 
-- [ ] [Set up project integrations](https://code.naturkundemuseum.berlin/Alvaro.Ortiz/tsa-django-frontend/-/settings/integrations)
+Start he containers (including the database for testing)
+`docker compose up -d`
 
-## Collaborate with your team
+Django should now be accessible at http://localhost:8000
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Automatically merge when pipeline succeeds](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+### The first time: load test data
+Open a mysql client as root on the container:
+`docker exec -it tsa-db-django-frontend mysql -uroot -p` (the password is in .env)
 
-## Test and Deploy
+Grant the user the required privileges (at the mysql prompt)
+`GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, LOCK TABLES ON *.* TO 'tsa_admin'@'%';`
+Exit the container.
 
-Use the built-in continuous integration in GitLab.
+Get a database dump and import it: execute the following command on the host. 
+This will use an extra volume for testing:
+`setup/dbDumpImport.sh path-to-extracted-dump-dir`
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing(SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+## Try it out
 
-***
+http://localhost:8000/search/showdetails.json?unique_id=TSA:Accipiter_gentilis_CoMC_28_3_1
 
-# Editing this README
+## Extra: re-create the Django app
+The Django app is mounted by docker-compose from the directory ./src 
+in the Git repository.
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thank you to [makeareadme.com](https://www.makeareadme.com/) for this template.
+__So normally, you won't have to do this. __
 
-## Suggestions for a good README
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+But if for some reason you have to re-create the app:
 
-## Name
-Choose a self-explaining name for your project.
+Open a CLI to the api container
+`docker exec -it tsa-django-frontend /bin/bash`
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+Create the Django project, app and ORM
+```
+cd /src
+django-admin startproject api
+cd /src/api
+python manage.py runserver 0.0.0.0:8000
+```
+Django should be accessible at localhost:8000
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+Edit /src/api/api/settings.py
+```
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': os.getenv('MYSQL_DATABASE'),
+        'USER': os.getenv('MYSQL_USER'),
+        'PASSWORD': os.getenv('MYSQL_PASSWORD'),
+        'HOST': os.getenv('MYSQL_SERVER'),
+        'PORT': '3306',
+    }
+}
+```
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+Create the database models
+```
+cd /src/api
+python manage.py startapp search_api
+python manage.py inspectdb > ./search_api/models.py
+```
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+Now back on the host, correct the access permissions (if necessary)
+`sudo chown -R $USER src`
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+Restart the containers.
+Django should be accessible at http://localhost:8000
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+## Docs
+See [Wiki](https://code.naturkundemuseum.berlin/Alvaro.Ortiz/tsa_API/-/wikis/home) for documentation

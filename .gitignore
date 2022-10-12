@@ -1,0 +1,6 @@
+.spyproject
+.env
+__pycache__
+selenium_tests/.coverage
+src/api/db.sqlite3
+src_BACKUP/

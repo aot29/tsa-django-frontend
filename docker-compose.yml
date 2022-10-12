@@ -1,0 +1,42 @@
+version: '3.4'
+
+x-common-variables: &tsa_variables
+  MYSQL_SERVER: ${MYSQL_SERVER}
+  MYSQL_DATABASE: ${MYSQL_DATABASE}
+  MYSQL_USER: ${MYSQL_USER}
+  MYSQL_PASSWORD: ${MYSQL_USER_PASS}
+  MARIADB_USER: ${MYSQL_USER}
+  MARIADB_PASSWORD: ${MYSQL_USER_PASS}
+  MARIADB_ROOT_PASSWORD: ${MYSQL_USER_PASS}
+  HOST: ${HOST}
+
+services:
+
+  frontend:
+    image: "tsa-django-frontend"
+    container_name: "tsa-django-frontend"
+    ports:
+      - "8000:8000"
+    volumes:
+      - "./src:/src"
+    links:
+      - db
+    depends_on:
+      - db
+    restart: "${RESTART:-unless-stopped}"
+    environment:
+      <<: *tsa_variables
+    tty: true
+    entrypoint: /bin/bash ./src/entrypoint.sh
+
+  db:
+    image: "mariadb:10.8"
+    container_name: "tsa-db-django-frontend"
+    restart: "${RESTART:-unless-stopped}"
+    volumes:
+      - tsa-mysql-data-api:/var/lib/mysql
+    environment:
+      <<: *tsa_variables  
+
+volumes:
+  tsa-mysql-data-api:
