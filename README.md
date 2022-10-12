@@ -23,7 +23,7 @@ RESTART=no
 Build the image
 `docker build -t tsa-django-frontend .`
 
-Start he containers (including the database for testing)
+Start the containers (including the database for testing)
 `docker compose up -d`
 
 Django should now be accessible at http://localhost:8000
