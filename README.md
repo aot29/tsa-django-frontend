@@ -1,5 +1,3 @@
-# Tsa API
-
 Tierstimmenarchiv search interface and REST API
 
 ## Testing
@@ -92,6 +90,3 @@ Now back on the host, correct the access permissions (if necessary)
 
 Restart the containers.
 Django should be accessible at http://localhost:8000
-
-## Docs
-See [Wiki](https://code.naturkundemuseum.berlin/Alvaro.Ortiz/tsa_API/-/wikis/home) for documentation
