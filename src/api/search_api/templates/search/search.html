@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container search-wrapper">
+    <div class="row">
+        <!-- SEARCH MENU -->
+        <div class="col-3">
+            <div class="dropdown">
+            <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownSearch" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <span data-i18n-key="search_scientific_name">Species scientific name (Latin)</span>
+            </button>
+                <div class="dropdown-menu" aria-labelledby="dropdownSearch">
+                    <a data-i18n-key="search_scientific_name" class="dropdown-item" href="#" onclick="$('#selectedField').val('species')">Species scientific name (Latin)</a>
+                    <a data-i18n-key="search_common_name" class="dropdown-item" href="#"  onclick="$('#selectedField').val('english_name')">Species common name (English)</a>
+                    <a data-i18n-key="search_description" class="dropdown-item" href="#">Description contains</a>
+                </div>
+            </div>
+            <input type="hidden" id="selectedField" value="" />
+        </div>
+        <!-- SEARCH INPUT -->
+        <div class="col-8">
+            <div class="input-group">
+                <div class="form-outline">
+                    <input type="search" id="search-main" class="form-control" autocomplete="off" />
+                </div>
+                <button type="button" class="btn btn-primary">
+                    <span class="fas fa-search"> </span>
+                </button>
+            </div>
+        </div>
+        <div class="col-1">
+        </div>
+    </div>
+</div>
+<div class="row">
+    <!-- FILTERS -->
+    <div class="col">
+    </div>
+    <!-- ORDER -->
+    <div class="col">
+    </div>
+</div>
+<!-- SEARCH FEEDBACK -->
+<div class="row">
+    <!-- SEARCH INFO -->    
+    <div class="col">
+    </div>
+    <!-- DOWNLOAD OPTIONS -->
+    <div class="col">
+    </div>
+</div>
+<!-- RESULTS -->
+<div class="row">
+</div>
+{% endblock content %}

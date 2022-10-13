@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Tierstimmenarchiv</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/tsa.css' %}">
+    <script src="{% static 'jquery-3.6.1.min.js' %}"></script>
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'bootstrap-autocomplete.min.js' %}"></script>
+    <script src="{% static 'fontawesome.js' %}"></script>
+    <script src="{% static 'js/tsa.js' %}"></script>
+    
+  </head>
+  <body>
+  
+    <!-- HEADER -->
+    <div class="container-fluid mfn-page__header">
+        <div class="container">
+            <div class="row mfn-header__container">
+
+                <!-- LOGO -->
+                <div class="col-10">
+                    <div class="mfn-system-branding-block">
+                        <a href="https://www.museumfuernaturkunde.berlin/de/wissenschaft/tierstimmenarchiv">
+                            <img src="{% static 'img/logo.svg' %}" alt="Startseite">
+                        </a>
+                    </div>
+                </div>
+
+                <!-- LANGUAGE -->
+                <div class="col-2">
+                    <div class="language-switcher">
+                        <ul>
+                            <li><a class="active" href="#" onclick="setLanguage('deutsch');">de</a></li>
+                            <li><a href="#" onclick="setLanguage('english');">en</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>    
+        </div>
+    </div>
+    
+    {% block content %}{% endblock content %}
+
+    </body>
+</html>

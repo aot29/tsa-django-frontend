@@ -1,8 +1,7 @@
 # -*- coding: utf-8 -*-
 import logging
-from search_api.models import Main, System
+from search_api.models import Main
 from django.db.models import Q
-from datetime import datetime
 
 class QueryHandler():
     """

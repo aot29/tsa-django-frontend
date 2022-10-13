@@ -125,7 +125,11 @@ STATIC_ROOT = '/src/api/static'
 STATIC_URL = 'static/'
 
 STATICFILES_DIRS = [
-    os.path.join(STATIC_ROOT, 'bootstrap/')
+    os.path.join(STATIC_ROOT, 'bootstrap/'),
+    os.path.join(STATIC_ROOT, 'bootstrap_plugins/'),
+    os.path.join(STATIC_ROOT, 'tsa/'),
+    os.path.join(STATIC_ROOT, 'jQuery/'),
+    os.path.join(STATIC_ROOT, 'fontawesome/'),
 ]
 
 # Default primary key field type

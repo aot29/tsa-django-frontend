@@ -1,0 +1,90 @@
+body {
+    background: #f0f0f0;
+    font-size: 18px;
+    font-family: "Trade Gothic Next LT", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    margin: 0;
+    height: 100%;
+}
+.mfn-page__header {
+    background-color: white;
+}
+.mfn-system-branding-block {
+    position: absolute;
+    top: -20px;
+    height: 104px;
+}
+.mfn-system-branding-block a img {
+    position: sticky;
+    top: 0;
+    display: block;
+    background-color: white;
+    padding: 0 0.7em;
+    margin: 0 auto;
+    height: 84px;
+}
+.mfn-header__container {
+    background-color: white;
+    padding-top: 0.5em;
+    height: 84px;
+}
+.search-wrapper {
+    margin-top: 1em;
+    padding: 1em;
+    background-color: white;
+    border-radius: 0.5em;
+}
+.form-outline {
+    width: 80%;
+    padding: 0.25em;
+}
+.btn {
+    padding: 0.25rem 1rem 0rem 1rem;
+    margin: 0.3rem 0rem 0.3rem 0rem;
+}
+button.btn {
+    padding: 0.4rem 1rem 0.2rem 1rem;
+    margin: 0.4rem 0rem 0.4rem 0rem;
+}
+.btn-primary {
+    background-color: #7da30b;
+    border-color: #7da30b;
+}
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active {
+    background-color: #91bd0d;
+    border-color: #91bd0d;
+}
+.btn-primary:not(:disabled):not(.disabled).active, .btn-primary:not(:disabled):not(.disabled):active, .show > .btn-primary.dropdown-toggle {
+    background-color: #91bd0d;
+    border-color: #91bd0d;
+}
+.language-switcher {
+    font-weight: 700;
+}
+.language-switcher ul {
+    display: flex;
+    position: absolute;
+    bottom: 0;
+}
+.language-switcher ul li {
+    list-style: none;
+    padding: 0.25rem 0.5rem 0 0.5rem;
+    border-right: 3px solid #ccc;
+    line-height: 1.5rem;
+}
+.language-switcher ul li:last-child {
+    border-right: none;
+}
+.language-switcher ul li a {
+    text-decoration: none;
+    color: #1a1a1a;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+.language-switcher ul li a.active,
+.language-switcher ul li a.active:hover{
+    color: #7da30b;
+}
+.language-switcher ul li a:hover{
+    color: #666;
+}
+

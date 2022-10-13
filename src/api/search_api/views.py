@@ -1,10 +1,11 @@
 import logging
+from django.shortcuts import render
 from django.http import JsonResponse
 from .QueryHandler import QueryHandler
 
 logging.basicConfig(level='INFO')
 
-def query(request):
+def query_json(request):
     """
     Query the recordings database. 
     Get a list of entries corresponding to the GET parameters.
@@ -36,8 +37,11 @@ def query(request):
         logging.error(error)
         return JsonResponse({'Error': str(error)})
 
+def query_html(request):
+    context = {}
+    return render(request, 'search/search.html', context)
 
-def showdetails(request):
+def showdetails_json(request):
     """
     Show details of a single recording identified by unique_id, passed as GET parameter. 
     Any other GET parameters are ignored.
