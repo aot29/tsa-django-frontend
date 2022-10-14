@@ -6,6 +6,10 @@ body {
     height: 100%;
     color: #666;
 }
+.search-wrapper .row {
+    margin-right: 0;
+    margin-left: 0;
+}
 .mfn-page__header {
     background-color: white;
 }
@@ -30,7 +34,7 @@ body {
 }
 .search-wrapper {
     margin-top: 1em;
-    padding: 0.5rem 1rem 1.9rem 2rem;
+    padding: 0.5rem 0rem 1rem 0rem;
     background-color: white;
     border-radius: 0.5em;
 }
@@ -44,12 +48,13 @@ body {
 }
 button.btn {
     padding: 0.4rem 1rem 0.2rem 1rem;
-    margin: 0.4rem 0rem 0.4rem 0rem;
+    margin: 0.4rem 0rem 0rem 0rem;
 }
-.btn-primary {
+button.btn-primary {
     background-color: #7da30b;
     border-color: #7da30b;
-}
+    margin: 0.4rem 0rem 0.4rem 0rem;
+}}
 .btn-primary:hover, .btn-primary:focus, .btn-primary:active {
     background-color: #91bd0d;
     border-color: #91bd0d;
@@ -91,4 +96,42 @@ button.btn {
 .form_label {
     font-size: 0.7em;
     line-height: 1.2em;
+}
+.search_sub {
+    border-top: 2px solid #f0f0f0;
+    padding-top: 0rem;
+    margin-top: 0.5rem;
+}
+.btn-collapse {
+    font-size: 0.7em;
+    line-height: 1.2em;
+    color: #666;
+}
+.btn-collapse:focus {    
+    box-shadow: none;
+}
+.btn-collapse:hover {
+    color: black;
+}
+.collapse-arrow {
+    display: inline-block;
+    font-size: 12pt;
+    vertical-align: bottom;
+    padding-top: 0.1rem;
+}
+.btn-collapse:hover .collapse-arrow,
+.btn-collapse[aria-expanded=true] .collapse-arrow {
+  transform: rotate(180deg);
+  -webkit-transform: rotate(180deg);
+  padding-top: 0.1rem;
+}
+.shortcut-collapse {
+    font-size: 0.7em;
+    line-height: 1.2em;
+    color: #999;
+}
+.search-wrapper label {
+    font-size: 0.7em;
+    line-height: 1.2em;
+    color: rgb(26, 26, 26);
 }

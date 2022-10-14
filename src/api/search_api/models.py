@@ -92,4 +92,13 @@ class System(models.Model):
         managed = False
         db_table = 'system'
 
+class Laender(models.Model):
+    bundesland_land = models.CharField(db_column='Bundesland_Land', primary_key=True, max_length=10, db_collation='latin1_swedish_ci')  # Field name made lowercase.
+    bundesland = models.CharField(db_column='Bundesland', max_length=25, db_collation='latin1_swedish_ci', blank=True, null=True)  # Field name made lowercase.
+    country = models.CharField(db_column='Country', max_length=50, db_collation='latin1_swedish_ci', blank=True, null=True)  # Field name made lowercase.
+    iso_two_chars = models.CharField(max_length=2, db_collation='latin1_swedish_ci', blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = 'laender'
 

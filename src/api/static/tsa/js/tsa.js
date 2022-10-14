@@ -38,34 +38,3 @@ $(function(){
     });
 });
 
-/** Autocomplete */
-
-// set autocomplete on load
-document.addEventListener("DOMContentLoaded", () => {
-    $('#selectedField').val('species')
-    setAutocomplete();
-});
-
-// set autocomplete on menu change
-function setAutocomplete(autocomplete) {
-    $('#search-main').autoComplete({
-        resolver: 'custom',
-        events: {
-            search: function (qry, callback) {
-                $.ajax(
-                    '/search/autocomplete.json',
-                    {
-                        data:{
-                            'q': qry, /* the query string */
-                            'field': $('#selectedField').val(), 
-                            'language': readLocale()
-                        }
-                    }
-                ).done(function (res) {
-    				callback(res)
-    			});
-            }
-        }
-    });
-}
-

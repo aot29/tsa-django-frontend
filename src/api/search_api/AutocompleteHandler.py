@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import logging
-from search_api.models import System
+from search_api.models import System, Laender
 
 
 class SpeciesAutocompleteHandler():
@@ -65,3 +65,19 @@ class GermanNameAutocompleteHandler():
             results = System.objects.filter(deutscher_name__icontains=self.params['common_name']).values_list('deutscher_name', flat=True)
         return results
         
+class CountriesHandler():
+    def __init__(self, params):
+        # query parameters
+        self.params = params
+        
+    def run(self):
+        """Fetch results from database."""
+        results = []
+        if self.params['language'] == 'english':
+            if 'country' in self.params and self.params['country'] and len(self.params['country']) >= 3:
+                results = Laender.objects.filter(country__istartswith=self.params['country']).values_list('country', flat=True)
+        elif self.params['language'] == 'deutsch':
+            if 'country' in self.params and self.params['country'] and len(self.params['country']) >= 3:
+                results = Laender.objects.filter(bundesland__istartswith=self.params['country']).values_list('bundesland', flat=True)
+        return results
+    

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import logging
 from django.http import JsonResponse
-from search_api.AutocompleteHandler import SpeciesAutocompleteHandler, EnglishNameAutocompleteHandler, GermanNameAutocompleteHandler
+from search_api.AutocompleteHandler import SpeciesAutocompleteHandler, EnglishNameAutocompleteHandler, GermanNameAutocompleteHandler, CountriesHandler
 
 
 def autocomplete(request):
@@ -55,3 +55,26 @@ def autocomplete(request):
         return JsonResponse({'Error': str(error)})
 
 
+def countries(request):
+    """
+    Search countries (or regions) 
+    in the "Laender" table of the database.
+    
+    Example: 
+        http://localhost:8000/search/countries.json?q=ger&language=english    
+ 
+    Return a JSON list.
+    """
+    try:
+        params = dict({
+                'country': request.GET['q'], 
+                'language': request.GET['language']
+            })
+        
+        handler = CountriesHandler(params)
+        results = handler.run()
+        return JsonResponse(list(results), safe=False)
+
+    except Exception as error:
+        logging.error(error)
+        return JsonResponse({'Error': str(error)})

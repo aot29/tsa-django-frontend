@@ -1,0 +1,35 @@
+<!-- SPECIES-->
+<div class="row-12 text-center">
+    <span class="form_label" data-i18n-key="search_species_name">Search by species name</>
+</div>
+<div class="row">
+    <!-- dropdown (and autocompletion) -->
+    <div class="col-3">
+        <div class="dropdown">
+        <!-- menu button text changes when entry selected (see tsa.js) -->
+        <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownSearch" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        <span data-i18n-key="search_scientific_name">Species scientific name (Latin)</span>
+        </button>
+            <div class="dropdown-menu" aria-labelledby="dropdownSearch">
+                <!-- selection sets hidden field below -->
+                <a data-i18n-key="search_scientific_name" class="dropdown-item" href="#" onclick="$('#selectedField').val('species')">Species scientific name (Latin)</a>
+                <a data-i18n-key="search_common_name" class="dropdown-item" href="#"  onclick="$('#selectedField').val('common_name')">Species common name (English)</a>
+            </div>
+        </div>
+        <!-- Hidden field stores selection (used by autocompletion in tsa.js) -->
+        <input type="hidden" id="selectedField" value="" />
+    </div>
+    <!-- input -->
+    <div class="col-8">
+        <div class="input-group">
+            <div class="form-outline">
+                <input type="search" id="search-main" class="form-control" autocomplete="off" />
+            </div>
+            <button type="button" class="btn btn-primary">
+                <span class="fas fa-search"> </span>
+            </button>
+        </div>
+    </div>
+    <div class="col-1">
+    </div>
+</div>
