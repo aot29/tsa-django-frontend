@@ -1,16 +1,16 @@
 # -*- coding: utf-8 -*-
 import logging
 from django.http import JsonResponse
-from search_api.AutocompleteHandler import SpeciesAutocompleteHandler, EnglishNameAutocompleteHandler, GermanNameAutocompleteHandler, CountriesHandler
+from search_api.AutocompleteHandler import SpeciesAutocompleteHandler, EnglishNameAutocompleteHandler, GermanNameAutocompleteHandler
+from search_api.AutocompleteHandler import CountriesHandler, StatesHandler, AreasHandler, LocalitiesHandler
 
-
-def autocomplete(request):
+def species(request):
     """
     Provide a list of autocomplete options 
     from the 'system' table.
 
     Example: 
-        http://localhost:8000/search/autocomplete.json?q=acc&field=species
+        http://localhost:8000/search/species.json?q=acc&field=species
     
     Return a JSON list.
     """
@@ -72,6 +72,78 @@ def countries(request):
             })
         
         handler = CountriesHandler(params)
+        results = handler.run()
+        return JsonResponse(list(results), safe=False)
+
+    except Exception as error:
+        logging.error(error)
+        return JsonResponse({'Error': str(error)})
+
+def states(request):
+    """
+    Search states (or regions) 
+    in the "Main" table of the database (not in the "Laender" table).
+    State names are not translated.
+    
+    Example: 
+        http://localhost:8000/search/states.json?q=canar    
+ 
+    Return a JSON list.
+    """
+    try:
+        params = dict({
+                'state': request.GET['q']
+            })
+        
+        handler = StatesHandler(params)
+        results = handler.run()
+        return JsonResponse(list(results), safe=False)
+
+    except Exception as error:
+        logging.error(error)
+        return JsonResponse({'Error': str(error)})
+
+def areas(request):
+    """
+    Search administrative areas 
+    in the "Main" table of the database (not in the "Laender" table).
+    Administrative area names are not translated.
+    
+    Example: 
+        http://localhost:8000/search/areas.json?q=berlin   
+ 
+    Return a JSON list.
+    """
+    try:
+        params = dict({
+                'area': request.GET['q']
+            })
+        
+        handler = AreasHandler(params)
+        results = handler.run()
+        return JsonResponse(list(results), safe=False)
+
+    except Exception as error:
+        logging.error(error)
+        return JsonResponse({'Error': str(error)})
+
+def localities(request):
+    """
+    Search localities 
+    in the "Main" table of the database (not in the "Laender" table).
+    Locality names are not translated.
+    
+    Example: 
+        http://localhost:8000/search/localities.json?q=isla   
+ 
+    Return a JSON list.
+    """
+    try:
+        params = dict({
+                'locality': request.GET['q']
+            })
+        
+        handler = LocalitiesHandler(params)
         results = handler.run()
         return JsonResponse(list(results), safe=False)
 

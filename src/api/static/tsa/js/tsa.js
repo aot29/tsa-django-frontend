@@ -27,14 +27,31 @@ function setLanguage(lang) {
     window.location.href = url.href;
 }
 
+// Replace default texts with translated texts
+// texts are loaded from i18n.json
+document.addEventListener("DOMContentLoaded", () => {
+  document
+    // Find all elements that have the key attribute
+    .querySelectorAll("[data-i18n-key]")
+    .forEach(translateElement);
+});
+// Translate each GUI element 
+// (e.g. "Artname (Latein)" -> "Species scientific name (Latin)")
+function translateElement(element) {
+  const key = element.getAttribute("data-i18n-key");
+  const translation = translations[locale][key];
+  element.innerText = translation;
+}
+
+
 /** 
 Set the text and value of the "species" menu button 
 to the chosen entry in the pulldown (e.g. "Artname(Latein)"). 
 */
 $(function(){
     $(".dropdown-menu a").click(function(){ 
-        $(".btn:first-child").text($(this).text());
-        $(".btn:first-child").val($(this).text());
+        $("#buttonSpecies:first-child").text($(this).text());
+        $("#buttonSpecies:first-child").val($(this).text());
     });
 });
 

@@ -1,26 +1,26 @@
 /***************************
- Autocomplete SPECIES input 
+ SPECIES 
  ***************************/
 
 // set autocomplete on load
 document.addEventListener("DOMContentLoaded", () => {
     $('#selectedField').val('species')
-    setAutocomplete();
+    setAutocompleteSpecies();
 });
 
-// set autocomplete on menu change
-function setAutocomplete(autocomplete) {
+// autocomplete species input
+function setAutocompleteSpecies(autocomplete) {
     $('#search-main').autoComplete({
         resolver: 'custom',
         events: {
             search: function (qry, callback) {
                 $.ajax(
-                    '/search/autocomplete.json',
+                    '/search/species.json',
                     {
                         data:{
                             'q': qry, /* the query string */
-                            'field': $('#selectedField').val(), 
-                            'language': readLocale()
+                            'field': $('#selectedField').val(), /* latin or common name */
+                            'language': readLocale() /* The langauge selected */
                         }
                     }
                 ).done(function (res) {
@@ -32,25 +32,32 @@ function setAutocomplete(autocomplete) {
 }
 
 /***************************
- Load list of COUNTRIES 
+ LOCATION
  ***************************/
 // set autocomplete on load
 document.addEventListener("DOMContentLoaded", () => {
-    setAutocompleteCountries();
+    setAutocomplete('#search_country', '/search/countries.json');
+    setAutocomplete('#search_state', '/search/states.json');
+    setAutocomplete('#search_area', '/search/areas.json');
+    setAutocomplete('#search_locality', '/search/localities.json');
 });
 
-// set autocomplete on menu change
-function setAutocompleteCountries(autocomplete) {
-    $('#search-countries').autoComplete({
+/**
+Handle autocomplete.
+inputId: DOM Id of the input element tp autocomplete (e.g. '#search_country')
+apiUrl: URL (relative) of the backend API that returns a JSON list of values (e.g. '/search/countries.json')
+*/
+function setAutocomplete(inputId, apiUrl) {
+    $(inputId).autoComplete({
         resolver: 'custom',
         events: {
             search: function (qry, callback) {
                 $.ajax(
-                    '/search/countries.json',
+                    apiUrl,
                     {
                         data:{
                             'q': qry, /* the query string */
-                            'language': readLocale()
+                            'language': readLocale() /* the language selected on the page */
                         }
                     }
                 ).done(function (res) {

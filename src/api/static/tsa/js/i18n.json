@@ -5,7 +5,10 @@ const translations = {
         "search_description": "Description contains",
         "search_species_name": "Search by species name",
         "search_location": "Location",
-        "search_country": "Country"
+        "search_country": "Country",
+        "search_state": "State",
+        "search_area": "Administrative area",
+        "search_locality": "Place",
     },
     "deutsch": {
         "search_scientific_name": "Artname (Latein)",
@@ -13,21 +16,10 @@ const translations = {
         "search_description": "Beschreibung enthält",
         "search_species_name": "Suche nach Artennamen",
         "search_location": "Standort",
-        "search_country": "Land"
+        "search_country": "Land",
+        "search_state": "Bundesland",
+        "search_area": "Administratives Gebiet",
+        "search_locality": "Ort",
     },
 }
 
-// Replace default texts with translated texts
-document.addEventListener("DOMContentLoaded", () => {
-  document
-    // Find all elements that have the key attribute
-    .querySelectorAll("[data-i18n-key]")
-    .forEach(translateElement);
-});
-// Translate each GUI element 
-// (e.g. "Artname (Latein)" -> "Species scientific name (Latin)")
-function translateElement(element) {
-  const key = element.getAttribute("data-i18n-key");
-  const translation = translations[locale][key];
-  element.innerText = translation;
-}

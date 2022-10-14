@@ -1,9 +1,7 @@
 <!--LOCATION-->
 <div class="row search_sub">
-    <div class="col-3">
-    </div>
-    <div class="col-8">
-        <div class="">
+    <div class="col-11">
+        <div>
             <button class="btn btn-collapse" data-toggle="collapse" 
                 data-target="#collapseLocation" aria-expanded="false" 
                 aria-controls="collapseLocation"
@@ -19,18 +17,28 @@
 </div>
 <div class="collapse" id="collapseLocation">
     <div class="row">
-        <div class="col-4">
+        <!-- Country -->
+        <div class="col-3">
             <label for="search_country" data-i18n-key="search_country">Country</label>
-            <input type="search" id="search-countries" class="form-control" autocomplete="off" />
-<!--
-            <select id="search-country" class="form-control" multiple size="4">
+            <input type="search" id="search_country" class="form-control" autocomplete="off" />
+        </div>
+        <!-- State -->
+        <div class="col-3">
+            <label for="search_state" data-i18n-key="search_state">State</label>
+            <input type="search" id="search_state" class="form-control" autocomplete="off" />
             </select>
--->
         </div>
-        <!-- input -->
-        <div class="col-4">
+        <!-- Area -->
+        <div class="col-3">
+            <label for="search_area" data-i18n-key="search_area">Administrative area</label>
+            <input type="search" id="search_area" class="form-control" autocomplete="off" />
+            </select>
         </div>
-        <div class="col-4">
+        <!-- Locality -->
+        <div class="col-3">
+            <label for="search_locality" data-i18n-key="search_locality">Locality</label>
+            <input type="search" id="search_locality" class="form-control" autocomplete="off" />
+            </select>
         </div>
     </div>
 </div>
