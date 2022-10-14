@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import logging
 from django.http import JsonResponse
-from search_api.AutocompleteHandler import SpeciesAutocompleteHandler, EnglishNameAutocompleteHandler
+from search_api.AutocompleteHandler import SpeciesAutocompleteHandler, EnglishNameAutocompleteHandler, GermanNameAutocompleteHandler
 
 
 def autocomplete(request):
@@ -17,18 +17,31 @@ def autocomplete(request):
     try:
         # which field is requested by the autocomplete
         field = request.GET['field']
+
         # put requested unique_id in the params dict
         # (the query key passed by bootstrap 
         # for autocomplete is always named 'q')
+        
+        # species latin name was requested
         if field == 'species':
             params = dict({'species': request.GET['q']})
             # pass the parameters to a query handler object, run the query        
             handler = SpeciesAutocompleteHandler(params)
 
-        elif field == 'english_name': 
-            params = dict({'english_name': request.GET['q']})
-            # pass the parameters to a query handler object, run the query        
-            handler = EnglishNameAutocompleteHandler(params)
+        # species common name was requested
+        elif field == 'common_name': 
+            params = dict({'common_name': request.GET['q']})
+            language = request.GET['language']
+
+            # instantiate handler according to language
+            if language == 'english':
+                handler = EnglishNameAutocompleteHandler(params)
+            elif language == 'deutsch':
+                handler = GermanNameAutocompleteHandler(params)
+            else:
+                raise Exception('unknown language requested')
+
+        # pass the parameters to a query handler object, run the query        
         results = handler.run()
 
         # serialize the results as JSON

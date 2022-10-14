@@ -1,6 +1,35 @@
+
+/** GUI elements localizations */
+locale = readLocale();
+
+// Read locale from URL 
+function readLocale() {
+    var url = new URL(window.location);
+    var locale = url.searchParams.get('language');
+    if (!locale) locale = "deutsch";
+    return locale;
+}
+
+// mark language button active
+// "deutsch" is default, so only change for "english"
+document.addEventListener("DOMContentLoaded", () => {
+    if (locale == "english") {
+        $('#language_english').toggleClass('active');
+        $('#language_deutsch').toggleClass('active');
+    }
+});
+
+
+// Handle language switcher buttons
+function setLanguage(lang) {
+    var url = new URL(window.location);
+    url.searchParams.set('language', lang);
+    window.location.href = url.href;
+}
+
 /** 
-Set the text and value of the pulldown buttons 
-to the chosen entry in the pulldown. 
+Set the text and value of the "species" menu button 
+to the chosen entry in the pulldown (e.g. "Artname(Latein)"). 
 */
 $(function(){
     $(".dropdown-menu a").click(function(){ 
@@ -9,51 +38,15 @@ $(function(){
     });
 });
 
-/** GUI elements localizations */
-// Read locale from URL 
-var url = new URL(window.location);
-locale = url.searchParams.get('language');
-if (!locale) locale = "deutsch";
-
-const translations = {
-    "english": {
-        "search_scientific_name": "Species scientific name (Latin)",
-        "search_common_name": "Species common name (English)",
-        "search_description": "Description contains"
-    },
-    "deutsch": {
-        "search_scientific_name": "Artname (Latein)",
-        "search_common_name": "Deutscher Name",
-        "search_description": "Beschreibung enthält"
-    },
-}
-
-// Replace default texts with translated texts
-document.addEventListener("DOMContentLoaded", () => {
-  document
-    // Find all elements that have the key attribute
-    .querySelectorAll("[data-i18n-key]")
-    .forEach(translateElement);
-});
-function translateElement(element) {
-  const key = element.getAttribute("data-i18n-key");
-  const translation = translations[locale][key];
-  element.innerText = translation;
-}
-
-// Language switcher buttons
-function setLanguage(lang) {
-    var url = new URL(window.location);
-    url.searchParams.set('language', lang);
-    window.location.href = url.href;
-}
-
 /** Autocomplete */
+
+// set autocomplete on load
 document.addEventListener("DOMContentLoaded", () => {
     $('#selectedField').val('species')
     setAutocomplete();
 });
 
+// set autocomplete on menu change
 function setAutocomplete(autocomplete) {
     $('#search-main').autoComplete({
         resolver: 'custom',
@@ -61,7 +54,13 @@ function setAutocomplete(autocomplete) {
             search: function (qry, callback) {
                 $.ajax(
                     '/search/autocomplete.json',
-                    {data:{'q': qry, 'field': $('#selectedField').val()}}
+                    {
+                        data:{
+                            'q': qry, /* the query string */
+                            'field': $('#selectedField').val(), 
+                            'language': readLocale()
+                        }
+                    }
                 ).done(function (res) {
     				callback(res)
     			});

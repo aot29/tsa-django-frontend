@@ -42,6 +42,10 @@ This will use an extra volume for testing:
 
 ## Try it out
 
+Webinterface
+http://localhost:8000/search/query.html
+
+JSON API
 http://localhost:8000/search/showdetails.json?unique_id=TSA:Accipiter_gentilis_CoMC_28_3_1
 
 ## Extra: re-create the Django app

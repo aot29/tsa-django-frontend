@@ -14,6 +14,7 @@
     <script src="{% static 'bootstrap-autocomplete.min.js' %}"></script>
     <script src="{% static 'fontawesome.js' %}"></script>
     <script src="{% static 'js/tsa.js' %}"></script>
+    <script src="{% static 'js/i18n.js' %}"></script>
     
   </head>
   <body>
@@ -36,8 +37,8 @@
                 <div class="col-2">
                     <div class="language-switcher">
                         <ul>
-                            <li><a class="active" href="#" onclick="setLanguage('deutsch');">de</a></li>
-                            <li><a href="#" onclick="setLanguage('english');">en</a></li>
+                            <li><a id="language_deutsch" class="active" href="#" onclick="setLanguage('deutsch');">de</a></li>
+                            <li><a id="language_english" href="#" onclick="setLanguage('english');">en</a></li>
                         </ul>
                     </div>
                 </div>

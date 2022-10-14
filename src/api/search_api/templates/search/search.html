@@ -2,23 +2,30 @@
 {% load static %}
 
 {% block content %}
+
+<!-- SPECIES-->
 <div class="container search-wrapper">
+    <div class="row-12 text-center">
+        <span class="form_label" data-i18n-key="search_species_name">Search by species name</>
+    </div>
     <div class="row">
-        <!-- SEARCH MENU -->
+        <!-- dropdown (and autocompletion) -->
         <div class="col-3">
             <div class="dropdown">
+            <!-- menu button text changes when entry selected (see tsa.js) -->
             <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownSearch" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span data-i18n-key="search_scientific_name">Species scientific name (Latin)</span>
             </button>
                 <div class="dropdown-menu" aria-labelledby="dropdownSearch">
+                    <!-- selection sets hidden field below -->
                     <a data-i18n-key="search_scientific_name" class="dropdown-item" href="#" onclick="$('#selectedField').val('species')">Species scientific name (Latin)</a>
-                    <a data-i18n-key="search_common_name" class="dropdown-item" href="#"  onclick="$('#selectedField').val('english_name')">Species common name (English)</a>
-                    <a data-i18n-key="search_description" class="dropdown-item" href="#">Description contains</a>
+                    <a data-i18n-key="search_common_name" class="dropdown-item" href="#"  onclick="$('#selectedField').val('common_name')">Species common name (English)</a>
                 </div>
             </div>
+            <!-- Hidden field stores selection (used by autocompletion in tsa.js) -->
             <input type="hidden" id="selectedField" value="" />
         </div>
-        <!-- SEARCH INPUT -->
+        <!-- input -->
         <div class="col-8">
             <div class="input-group">
                 <div class="form-outline">
@@ -32,25 +39,5 @@
         <div class="col-1">
         </div>
     </div>
-</div>
-<div class="row">
-    <!-- FILTERS -->
-    <div class="col">
-    </div>
-    <!-- ORDER -->
-    <div class="col">
-    </div>
-</div>
-<!-- SEARCH FEEDBACK -->
-<div class="row">
-    <!-- SEARCH INFO -->    
-    <div class="col">
-    </div>
-    <!-- DOWNLOAD OPTIONS -->
-    <div class="col">
-    </div>
-</div>
-<!-- RESULTS -->
-<div class="row">
 </div>
 {% endblock content %}
