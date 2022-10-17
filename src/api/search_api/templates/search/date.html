@@ -1,0 +1,75 @@
+<!-- see https://medium.com/@predragdavidovic10/native-dual-range-slider-html-css-javascript-91e778134816 -->
+
+<!--DATE-->
+<div class="row search_sub">
+    <div class="col-11">
+        <div>
+            <button class="btn btn-collapse" data-toggle="collapse" 
+                data-target="#collapseDate" aria-expanded="false" 
+                aria-controls="collapseDate"
+                accesskey="d">
+              <span i18n-key="search_date">Datum</span>
+              <span class="collapse-arrow">&#x25BE;</span>
+            </button>
+        </div>
+    </div>
+    <div class="col-1">
+        <span class="shortcut-collapse">(shift+alt+d)</span>
+    </div>
+</div>
+<div class="collapse" id="collapseDate">
+    <div class="row">
+        <div class="col-5">
+            <!-- YEAR -->
+            <div class="range_container" id="search_year">
+                <div class="sliders_control">
+                    <input id="fromSlider" type="range" value="1900" min="1900" max="2022"/>
+                    <input id="toSlider" type="range" value="2022" min="1900" max="2022"/>
+                </div>
+                <div class="form_control">
+                    <div class="form_control_container">
+                    <div class="form_control_container__time" i18n-key="from_year">From year</div>
+                    <input class="form_control_container__time__input" type="number" id="fromInput" value="1900" min="1900" max="2022"/>
+                </div>
+                <div class="form_control_container">
+                    <div class="form_control_container__time" i18n-key="to_year">To year</div>
+                        <input class="form_control_container__time__input" type="number" id="toInput" value="2022" min="1900" max="2022"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-7">
+            <div class="row">
+                <div class="col-3">
+                    <p>
+                    <input type="checkbox" value="march"><span i18n-key="march">March</span></input><br/>
+                    <input type="checkbox" value="april"><span i18n-key="april">April</span></input><br/>
+                    <input type="checkbox" value="may"><span i18n-key="may">May</span></input><br/>
+                    </p>
+                </div>
+                <div class="col-3">
+                    <p>
+                    <input type="checkbox" value="june"><span i18n-key="june">June</span></input><br/>
+                    <input type="checkbox" value="july"><span i18n-key="july">July</span></input><br/>
+                    <input type="checkbox" value="august"><span i18n-key="august">August</span></input><br/>
+                    </p>
+                </div>
+                <div class="col-3">
+                    <p>
+                    <input type="checkbox" value="september"><span i18n-key="september">September</span></input><br/>
+                    <input type="checkbox" value="october"><span i18n-key="october">October</span></input><br/>
+                    <input type="checkbox" value="november"><span i18n-key="november">November</span></input><br/>
+                    </p>
+                </div>
+                <div class="col-3">
+                    <p>
+                    <input type="checkbox" value="december"><span i18n-key="december">December</span></input><br/>
+                    <input type="checkbox" value="january"><span i18n-key="january">January</span></input><br/>
+                    <input type="checkbox" value="february"><span i18n-key="february">February</span></input><br/>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- MONTH -->
+</div>

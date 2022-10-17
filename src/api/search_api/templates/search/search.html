@@ -3,6 +3,7 @@
 
 {% block content %}
 
+<!-- SEARCH FIELDS -->
 <div class="container search-wrapper">
 
     {% include "search/species.html" %}
@@ -10,7 +11,26 @@
     {% include "search/description.html" %}
 
     {% include "search/location.html" %}
-    
+
+    {% include "search/date.html" %}
+        
+</div>
+<!-- SEARCH BUTTONS -->
+<div class="container">
+    <div class="row">
+        <div class="col-4">
+        </div>
+        <div class="col-8 search_buttons">
+            <button type="button" class="btn btn-light">
+                <i class="fas fa-times"></i>
+                <span i18n-key="clear_button">Clear</span>
+            </button>
+            <button type="button" class="btn btn-primary">
+                <i class="fas fa-search"></i>
+                <span i18n-key="search_button">Search</span>
+            </button>
+        </div>
+    </div>
 </div>
 
 {% endblock content %}

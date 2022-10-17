@@ -1,7 +1,10 @@
 const translations = {
     "english": {
-        "search_scientific_name": "Species scientific name (Latin)",
-        "search_common_name": "Species common name (English)",
+        "tsa": "Animal Sound Archive",
+        "privacy": "General Privacy Notice",
+        "imprint": "Imprint",
+        "search_scientific_name": "Species name (Latin)",
+        "search_common_name": "Common name (English)",
         "search_description": "Description contains",
         "search_species_name": "Search by species name",
         "search_location": "Location",
@@ -9,8 +12,17 @@ const translations = {
         "search_state": "State",
         "search_area": "Administrative area",
         "search_locality": "Place",
+        "search_date": "Date",
+        "search_button": "Search",
+        "clear_button": "Clear",
+        "search_year": "Year",
+        "from_year": "From year",
+        "to_year": "To year",
     },
     "deutsch": {
+        "tsa": "Tierstimmenarchiv",
+        "privacy": "Datenschutzerklärung",
+        "imprint": "Impressum",
         "search_scientific_name": "Artname (Latein)",
         "search_common_name": "Deutscher Name",
         "search_description": "Beschreibung enthält",
@@ -20,6 +32,12 @@ const translations = {
         "search_state": "Bundesland",
         "search_area": "Administratives Gebiet",
         "search_locality": "Ort",
+        "search_date": "Datum",
+        "search_button": "Suchen",
+        "clear_button": "Eingaben löschen",
+        "search_year": "Jahr",
+        "from_year": "Von Jahr",
+        "to_year": "Bis Jahr",
     },
 }
 

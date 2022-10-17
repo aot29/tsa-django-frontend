@@ -32,15 +32,20 @@ function setLanguage(lang) {
 document.addEventListener("DOMContentLoaded", () => {
   document
     // Find all elements that have the key attribute
-    .querySelectorAll("[data-i18n-key]")
+    .querySelectorAll("[i18n-key]")
     .forEach(translateElement);
 });
 // Translate each GUI element 
 // (e.g. "Artname (Latein)" -> "Species scientific name (Latin)")
 function translateElement(element) {
-  const key = element.getAttribute("data-i18n-key");
-  const translation = translations[locale][key];
-  element.innerText = translation;
+    try {
+      const key = element.getAttribute("i18n-key");
+      const translation = translations[locale][key];
+      if (typeof translation == 'undefined') throw(`No translation found for locale "${locale}" and key "${key}".`);
+      element.innerText = translation;
+  } catch(err) {
+      console.log(err);
+  }
 }
 
 
