@@ -8,10 +8,10 @@
     <!-- dropdown (and autocompletion) -->
     <div class="col-3">
         <div class="dropdown">
-        <!-- menu button text changes when entry selected (see tsa.js) -->
-        <button class="btn btn-primary dropdown-toggle" type="button" id="buttonSpecies" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-        <span i18n-key="search_scientific_name">Species scientific name (Latin)</span>
-        </button>
+            <!-- menu button text changes when entry selected (see tsa.js) -->
+            <button class="btn btn-primary dropdown-toggle" type="button" id="buttonSpecies" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <span i18n-key="search_scientific_name">Species scientific name (Latin)</span>
+            </button>
             <div class="dropdown-menu" id="dropdownSpecies" aria-labelledby="dropdownSearch">
                 <!-- selection sets hidden field below -->
                 <a i18n-key="search_scientific_name" class="dropdown-item" href="#" onclick="$('#selectedField').val('species')">Species scientific name (Latin)</a>
@@ -21,14 +21,22 @@
         <!-- Hidden field stores selection (used by autocompletion in tsa.js) -->
         <input type="hidden" id="selectedField" value="" />
     </div>
-    <!-- input -->
-    <div class="col-8">
-        <div class="input-group">
-            <div class="form-outline">
-                <input type="search" id="search-main" class="form-control" autocomplete="off" />
+    <div class="col-7">
+        <div class="row">
+            <!-- species input -->
+            <div class="input-group">
+                <div class="form-outline">
+                    <input type="search" id="search-main" class="form-control" autocomplete="off" />
+                </div>
+            </div>
+            <!-- Background -->
+            <div id="background_species">
+                <label for="search_background" disabled="true" i18n-key="search_background">Include background species</label>
+                <input id="search_background" disabled="true" type="checkbox" value="background" />
             </div>
         </div>
     </div>
-    <div class="col-1">
+    <div class="col-2  text-center">
+        <button class="btn btn-secondary" disabled><span i18n-key="search_taxonomy">Browse systematics</span></button>
     </div>
 </div>

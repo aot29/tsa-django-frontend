@@ -1,6 +1,6 @@
 <!--RECORDING-->
 <div class="row search_sub">
-    <div class="col-11">
+    <div class="col-10">
         <div>
             <button class="btn btn-collapse" data-toggle="collapse" 
                 data-target="#collapseRecording" aria-expanded="false" 
@@ -11,33 +11,14 @@
             </button>
         </div>
     </div>
-    <div class="col-1">
+    <div class="col-2 text-right">
         <span class="shortcut-collapse">(shift+alt+a)</span>
     </div>
 </div>
 <div class="collapse" id="collapseRecording">
     <div class="row">
 
-        <div class="col-3">
-            <!-- TYPE -->
-            <label for="search_recording_type_sub" i18n-key="search_recording_type">Recording type</label>
-            <div id="search_recording_type_sub" class="checkbox_sub">
-                <input type="checkbox" value="p"><span i18n-key="search_recording_type_p">Nachbearbeitet</span> (P)</input><br/>
-                <input type="checkbox" value="w"><span i18n-key="search_recording_type_w">Freiland</span> (W)</input><br/>
-                <input type="checkbox" value="c"><span i18n-key="search_recording_type_c">Fremdkopie</span> (C)</input><br/>
-                <input type="checkbox" value="z"><span i18n-key="search_recording_type_z">Zoo/Haustier</span> (Z)</input><br/>
-                <input type="checkbox" value="b"><span i18n-key="search_recording_type_b">wav_short</span> (B)</input><br/>
-                <input type="checkbox" value="s"><span i18n-key="search_recording_type_s">mp3_short</span> (S)</input><br/>
-                <input type="checkbox" value="d"><span i18n-key="search_recording_type_d">gelöscht</span> (D)</input><br/>
-                <input type="checkbox" value="m"><span i18n-key="search_recording_type_m">Monitoring</span> (M)</input><br/>
-                <input type="checkbox" value="t"><span i18n-key="search_recording_type_t">Tape</span> (T)</input><br/>
-            </div>
-
-            <br/>
-
-        </div>
-
-        <div class="col-4">
+        <div class="col-5">
             <!-- RECORDIST -->
             <label for="search_recordist" i18n-key="search_recordist">Recordist</label>
             <input type="search" id="search_recordist" class="form-control" autocomplete="off" />
@@ -55,6 +36,22 @@
         </div>
 
         <div class="col-3">
+            <!-- TYPE -->
+            <label for="search_recording_type_sub" i18n-key="search_recording_type">Recording type</label>
+            <div id="search_recording_type_sub" class="checkbox_sub">
+                <input type="checkbox" value="p"><span i18n-key="search_recording_type_p">Nachbearbeitet</span> (P)</input><br/>
+                <input type="checkbox" value="w"><span i18n-key="search_recording_type_w">Freiland</span> (W)</input><br/>
+                <input type="checkbox" value="c"><span i18n-key="search_recording_type_c">Fremdkopie</span> (C)</input><br/>
+                <input type="checkbox" value="z"><span i18n-key="search_recording_type_z">Zoo/Haustier</span> (Z)</input><br/>
+                <input type="checkbox" value="b"><span i18n-key="search_recording_type_b">wav_short</span> (B)</input><br/>
+                <input type="checkbox" value="s"><span i18n-key="search_recording_type_s">mp3_short</span> (S)</input><br/>
+                <input type="checkbox" value="d"><span i18n-key="search_recording_type_d">gelöscht</span> (D)</input><br/>
+                <input type="checkbox" value="m"><span i18n-key="search_recording_type_m">Monitoring</span> (M)</input><br/>
+                <input type="checkbox" value="t"><span i18n-key="search_recording_type_t">Tape</span> (T)</input><br/>
+            </div>
+        </div>
+
+        <div class="col-2">
 
             <!-- QUALITY -->
             <label for="search_sound_quality_sub" i18n-key="search_sound_quality">Sound quality</label>
@@ -74,7 +71,8 @@
             </div>
         </div>
 
-        <div class="col-2">
+        <div class="col-2 text-center">
+            <button class="btn btn-secondary" disabled><span i18n-key="open_file_by_id">Dateinname</span></button>
         </div>
         
     </div>

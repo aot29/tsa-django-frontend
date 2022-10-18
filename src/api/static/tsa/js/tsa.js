@@ -63,3 +63,8 @@ $(function(){
 function resetRadio(name) {
     $(`input[name=${name}]`).prop('checked',false);
 }
+
+/** Clear all fields */
+function clearForm() {
+    document.getElementById("search_form").reset();
+}

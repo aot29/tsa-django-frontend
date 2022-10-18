@@ -28,11 +28,10 @@ h1 {
 .mfn-system-branding-block a img {
     position: sticky;
     top: 0;
-    display: block;
     background-color: white;
     padding: 0 0.7em;
     margin: 0 auto;
-    height: 84px;
+    height: 70px;
 }
 .mfn-header__container {
     background-color: white;
@@ -46,7 +45,7 @@ h1 {
     border-radius: 0.5em;
 }
 .form-outline {
-    width: 80%;
+    width: 100%;
     padding: 0.25em;
 }
 .btn {
@@ -102,6 +101,16 @@ button.btn-primary:not(:disabled):not(.disabled):active,
 }
 .language-switcher ul li a:hover{
     color: #666;
+}
+.main_menu {
+    display: flex;
+    position: absolute;
+    bottom: 0;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
+.main_menu button {
+    color: black;
 }
 .form_label {
     line-height: 1.2em;
@@ -188,4 +197,17 @@ button.btn-primary:not(:disabled):not(.disabled):active,
 }
 .radio_reset:hover {
     text-decoration: underline;
+}
+#background_species {
+    text-align: right;
+    width: 100%;
+    margin-right: 0.25rem;
+}
+label[disabled="true"] {
+    color: #999;
+}
+.search-wrapper button.btn-secondary {
+    font-size: 0.7rem;
+    margin: 0.1rem;
+    padding: 0.25rem;
 }
