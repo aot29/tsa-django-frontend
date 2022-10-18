@@ -148,12 +148,14 @@ button.btn-primary:not(:disabled):not(.disabled):active,
 .search-wrapper label {
     line-height: 1.2em;
     color: rgb(26, 26, 26);
-    margin-bottom: 1rem;
 }
 .mfn-page__footer {
     margin-top: 5rem;
     background-color: #1a1a1a;
     bottom: 0;
+}
+.mfn-footer__container {
+    margin: 0;
 }
 .mfn-footer__container ul {
     display: flex;
@@ -170,4 +172,20 @@ button.btn-primary:not(:disabled):not(.disabled):active,
 }
 #collapseDate input[type=checkbox] {
     margin-right: 1rem;
+}
+.checkbox_sub, .radio_sub {
+    margin-left: 2rem;
+    margin-bottom: 1rem;
+}
+.checkbox_sub input, .radio_sub input {
+    margin-right: 0.25rem;
+}
+.radio_reset {
+    border: none;
+    background-color: transparent;
+    margin-left: 0.75rem;
+    color: #666;
+}
+.radio_reset:hover {
+    text-decoration: underline;
 }

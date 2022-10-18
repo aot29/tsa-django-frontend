@@ -19,7 +19,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
-
 // Handle language switcher buttons
 function setLanguage(lang) {
     var url = new URL(window.location);
@@ -60,3 +59,7 @@ $(function(){
     });
 });
 
+/** Reset all radio buttons by name */
+function resetRadio(name) {
+    $(`input[name=${name}]`).prop('checked',false);
+}

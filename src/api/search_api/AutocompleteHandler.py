@@ -2,8 +2,16 @@
 import logging
 from search_api.models import Main, System, Laender
 
+class BaseHandler():
+    min_q_length = 3
+    
+    def check(self, param_name):
+        """Check parameter value"""
+        return (param_name in self.params and 
+        self.params[param_name] and 
+        len(self.params[param_name]) >= BaseHandler.min_q_length)
 
-class SpeciesAutocompleteHandler():
+class SpeciesAutocompleteHandler(BaseHandler):
     """
     Query the 'system' table, columns 'artname', attempt to find entries 
     fitting the string passed to autocomplete. 
@@ -19,12 +27,12 @@ class SpeciesAutocompleteHandler():
     def run(self):
         """Fetch results from database."""
         results = []
-        if 'species' in self.params and self.params['species'] and len(self.params['species']) >= 3:
+        if self.check('species'):
             results = System.objects.filter(artname__istartswith=self.params['species']).values_list('artname', flat=True)
         return results
         
 
-class EnglishNameAutocompleteHandler():
+class EnglishNameAutocompleteHandler(BaseHandler):
     """
     Query the 'system' table, columns 'english_name', attempt to find entries 
     fitting the string passed to autocomplete. 
@@ -40,12 +48,12 @@ class EnglishNameAutocompleteHandler():
     def run(self):
         """Fetch results from database."""
         results = []
-        if 'common_name' in self.params and self.params['common_name'] and len(self.params['common_name']) >= 3:
+        if self.check('common_name'):
             results = System.objects.filter(english_name__icontains=self.params['common_name']).values_list('english_name', flat=True)
         return results
 
         
-class GermanNameAutocompleteHandler():
+class GermanNameAutocompleteHandler(BaseHandler):
     """
     Query the 'system' table, columns 'deutscher_name', attempt to find entries 
     fitting the string passed to autocomplete. 
@@ -61,11 +69,11 @@ class GermanNameAutocompleteHandler():
     def run(self):
         """Fetch results from database."""
         results = []
-        if 'common_name' in self.params and self.params['common_name'] and len(self.params['common_name']) >= 3:
+        if self.check('common_name'):
             results = System.objects.filter(deutscher_name__icontains=self.params['common_name']).values_list('deutscher_name', flat=True)
         return results
         
-class CountriesHandler():
+class CountriesHandler(BaseHandler):
     def __init__(self, params):
         # query parameters
         self.params = params
@@ -74,14 +82,14 @@ class CountriesHandler():
         """Fetch results from database."""
         results = []
         if self.params['language'] == 'english':
-            if 'country' in self.params and self.params['country'] and len(self.params['country']) >= 3:
+            if self.check('country'):
                 results = Laender.objects.filter(country__istartswith=self.params['country']).values_list('country', flat=True)
         elif self.params['language'] == 'deutsch':
-            if 'country' in self.params and self.params['country'] and len(self.params['country']) >= 3:
+            if self.check('country'):
                 results = Laender.objects.filter(bundesland__istartswith=self.params['country']).values_list('bundesland', flat=True)
         return results
 
-class StatesHandler():
+class StatesHandler(BaseHandler):
     def __init__(self, params):
         # query parameters
         self.params = params
@@ -89,11 +97,11 @@ class StatesHandler():
     def run(self):
         """Fetch results from database."""
         results = []
-        if 'state' in self.params and self.params['state'] and len(self.params['state']) >= 3:
+        if self.check('state'):
             results = Main.objects.filter(state__icontains=self.params['state']).values_list('state', flat=True).distinct()
         return results
 
-class AreasHandler():
+class AreasHandler(BaseHandler):
     def __init__(self, params):
         # query parameters
         self.params = params
@@ -101,11 +109,11 @@ class AreasHandler():
     def run(self):
         """Fetch results from database."""
         results = []
-        if 'area' in self.params and self.params['area'] and len(self.params['area']) >= 3:
+        if self.check('area'):
             results = Main.objects.filter(administrative_area__icontains=self.params['area']).values_list('administrative_area', flat=True).distinct()
         return results
 
-class LocalitiesHandler():
+class SceneHandler(BaseHandler):
     def __init__(self, params):
         # query parameters
         self.params = params
@@ -113,7 +121,79 @@ class LocalitiesHandler():
     def run(self):
         """Fetch results from database."""
         results = []
-        if 'locality' in self.params and self.params['locality'] and len(self.params['locality']) >= 3:
+        if self.check('scene'):
+            results = Main.objects.filter(scenic_area__icontains=self.params['scene']).values_list('scenic_area', flat=True).distinct()
+        return results
+
+class LocalitiesHandler(BaseHandler):
+    def __init__(self, params):
+        # query parameters
+        self.params = params
+        
+    def run(self):
+        """Fetch results from database."""
+        results = []
+        if self.check('locality'):
             results = Main.objects.filter(locality__icontains=self.params['locality']).values_list('locality', flat=True).distinct()
+        return results
+
+class RecordistHandler(BaseHandler):
+    def __init__(self, params):
+        # query parameters
+        self.params = params
+        
+    def run(self):
+        """Fetch results from database."""
+        results = []
+        if self.check('recordist'):
+            results = Main.objects.filter(author__icontains=self.params['recordist']).values_list('author', flat=True).distinct()
+        return results
+
+class EquipmentHandler(BaseHandler):
+    def __init__(self, params):
+        # query parameters
+        self.params = params
+        
+    def run(self):
+        """Fetch results from database."""
+        results = []
+        if self.check('equipment'):
+            results = Main.objects.filter(recording_equipment__icontains=self.params['equipment']).values_list('recording_equipment', flat=True).distinct()
+        return results
+
+class CollectionHandler(BaseHandler):
+    def __init__(self, params):
+        # query parameters
+        self.params = params
+        
+    def run(self):
+        """Fetch results from database."""
+        results = []
+        if self.check('collection'):
+            results = Main.objects.filter(collection__icontains=self.params['collection']).values_list('collection', flat=True).distinct()
+        return results
+
+class HabitatHandler(BaseHandler):
+    def __init__(self, params):
+        # query parameters
+        self.params = params
+        
+    def run(self):
+        """Fetch results from database."""
+        results = []
+        if self.check('habitat'):
+            results = Main.objects.filter(habitat__icontains=self.params['habitat']).values_list('habitat', flat=True).distinct()
+        return results
+
+class SoundTypeHandler(BaseHandler):
+    def __init__(self, params):
+        # query parameters
+        self.params = params
+        
+    def run(self):
+        """Fetch results from database."""
+        results = []
+        if self.check('sound_type'):
+            results = Main.objects.filter(sound_type__icontains=self.params['sound_type']).values_list('sound_type', flat=True).distinct()
         return results
     

@@ -2,7 +2,8 @@
 import logging
 from django.http import JsonResponse
 from search_api.AutocompleteHandler import SpeciesAutocompleteHandler, EnglishNameAutocompleteHandler, GermanNameAutocompleteHandler
-from search_api.AutocompleteHandler import CountriesHandler, StatesHandler, AreasHandler, LocalitiesHandler
+from search_api.AutocompleteHandler import CountriesHandler, StatesHandler, AreasHandler, SceneHandler, LocalitiesHandler
+from search_api.AutocompleteHandler import RecordistHandler, EquipmentHandler, CollectionHandler, HabitatHandler, SoundTypeHandler
 
 def species(request):
     """
@@ -127,6 +128,30 @@ def areas(request):
         logging.error(error)
         return JsonResponse({'Error': str(error)})
 
+def scenes(request):
+    """
+    Search scenic areas 
+    in the "Main" table of the database (not in the "Laender" table).
+    Scenic area names are not translated.
+    
+    Example: 
+        http://localhost:8000/search/scenes.json?q=pyr   
+ 
+    Return a JSON list.
+    """
+    try:
+        params = dict({
+                'scene': request.GET['q']
+            })
+        
+        handler = SceneHandler(params)
+        results = handler.run()
+        return JsonResponse(list(results), safe=False)
+
+    except Exception as error:
+        logging.error(error)
+        return JsonResponse({'Error': str(error)})
+
 def localities(request):
     """
     Search localities 
@@ -144,6 +169,117 @@ def localities(request):
             })
         
         handler = LocalitiesHandler(params)
+        results = handler.run()
+        return JsonResponse(list(results), safe=False)
+
+    except Exception as error:
+        logging.error(error)
+        return JsonResponse({'Error': str(error)})
+
+def recordist(request):
+    """
+    Search recordists (authors / persons) in the "Main" table of the database
+    
+    Example: 
+        http://localhost:8000/search/recordist.json?q=att   
+ 
+    Return a JSON list.
+    """
+    try:
+        params = dict({
+                'recordist': request.GET['q']
+            })
+        
+        handler = RecordistHandler(params)
+        results = handler.run()
+        return JsonResponse(list(results), safe=False)
+
+    except Exception as error:
+        logging.error(error)
+        return JsonResponse({'Error': str(error)})
+
+def equipment(request):
+    """
+    Search recording equipment in the "Main" table of the database
+    
+    Example: 
+        http://localhost:8000/search/equipment.json?q=nag   
+ 
+    Return a JSON list.
+    """
+    try:
+        params = dict({
+                'equipment': request.GET['q']
+            })
+        
+        handler = EquipmentHandler(params)
+        results = handler.run()
+        return JsonResponse(list(results), safe=False)
+
+    except Exception as error:
+        logging.error(error)
+        return JsonResponse({'Error': str(error)})
+
+def collection(request):
+    """
+    Search collection (acronyms) in the "Main" table of the database
+    
+    Example: 
+        http://localhost:8000/search/collection.json?q=orn   
+ 
+    Return a JSON list.
+    """
+    try:
+        params = dict({
+                'collection': request.GET['q']
+            })
+        
+        handler = CollectionHandler(params)
+        results = handler.run()
+        return JsonResponse(list(results), safe=False)
+
+    except Exception as error:
+        logging.error(error)
+        return JsonResponse({'Error': str(error)})
+
+
+def habitats(request):
+    """
+    Search habitat in the "Main" table of the database
+    
+    Example: 
+        http://localhost:8000/search/habitats.json?q=woo   
+ 
+    Return a JSON list.
+    """
+    try:
+        params = dict({
+                'habitat': request.GET['q']
+            })
+        
+        handler = HabitatHandler(params)
+        results = handler.run()
+        return JsonResponse(list(results), safe=False)
+
+    except Exception as error:
+        logging.error(error)
+        return JsonResponse({'Error': str(error)})
+
+def sound_types(request):
+    """
+    Search sound_type in the "Main" table of the database
+    
+    Example: 
+        http://localhost:8000/search/sound_types.json?q=call   
+ 
+    Return a JSON list.
+    """
+    try:
+        params = dict({
+                'sound_type': request.GET['q']
+            })
+        
+        handler = SoundTypeHandler(params)
         results = handler.run()
         return JsonResponse(list(results), safe=False)
 

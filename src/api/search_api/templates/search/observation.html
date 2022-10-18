@@ -1,0 +1,61 @@
+<!--RECORDING-->
+<div class="row search_sub">
+    <div class="col-11">
+        <div>
+            <button class="btn btn-collapse" data-toggle="collapse" 
+                data-target="#collapseObservation" aria-expanded="false" 
+                aria-controls="collapseObservation"
+                accesskey="b">
+              <span i18n-key="search_observation">Observation</span>
+              <span class="collapse-arrow">&#x25BE;</span>
+            </button>
+        </div>
+    </div>
+    <div class="col-1">
+        <span class="shortcut-collapse">(shift+alt+b)</span>
+    </div>
+</div>
+<div class="collapse" id="collapseObservation">
+    <div class="row">
+        <div class="col-5">        
+            <!-- Habitat -->
+            <label for="search_habitat" i18n-key="search_habitat">Habitat</label>
+            <input type="search" id="search_habitat" class="form-control" autocomplete="off" />
+            <br/>
+            
+            <!-- Sound type -->
+            <label for="search_sound_type" i18n-key="search_sound_type">Sound type</label>
+            <input type="search" id="search_sound_type" class="form-control" autocomplete="off" />
+            <br/>
+            
+            <!-- Visual ID -->
+            <input id="search_visual_id" type="checkbox" value="visual_id" />
+            <label for="search_visual_id" i18n-key="visual_id">Animal seen</label>
+
+        </div>
+        
+        <div class="col-5">        
+            <!-- Sex -->
+            <label for="search_sex_sub" i18n-key="search_sex">Sex</label>
+            <div id="search_sex_sub" class="checkbox_sub">
+                <input type="checkbox" value="male"><span i18n-key="sex_male">Male</span></input><br/>
+                <input type="checkbox" value="female"><span i18n-key="sex_female">Female</span></input><br/>
+                <input type="checkbox" value="other"><span i18n-key="sex_other">Other</span></input><br/>
+            </div>
+            
+            <!-- Age -->
+            <label for="search_age_sub" i18n-key="search_age">Age</label>
+            <div id="search_age_sub" class="checkbox_sub">
+                <input type="checkbox" value="adult"><span i18n-key="age_adult">Adult</span></input><br/>
+                <input type="checkbox" value="immature"><span i18n-key="age_immature">Immature</span></input><br/>
+                <input type="checkbox" value="juvenile"><span i18n-key="age_juvenile">Juvenile</span></input><br/>
+                <input type="checkbox" value="other"><span i18n-key="age_other">Other/Unknown</span></input><br/>
+            </div>
+
+        </div>
+
+        <div class="col-2">
+        </div>
+
+    </div>
+</div>
