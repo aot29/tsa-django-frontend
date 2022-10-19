@@ -8,9 +8,6 @@ document.addEventListener("DOMContentLoaded", () => {
     $('#fromSlider').attr('max', max);
     $('#toSlider').attr('max', max);
     $('#toSlider').attr('value', max);
-    $('#fromInput').attr('max', max);
-    $('#toInput').attr('max', max);
-    $('#toInput').attr('value', max);
 });
 
 function controlFromInput(fromSlider, fromInput, toInput, controlSlider) {

@@ -11,6 +11,7 @@ body {
     height: 100%;
 }
 h1 {
+    font-size: 2rem;
     line-height: 4rem;
 }
 .search-wrapper .row {
@@ -31,7 +32,7 @@ h1 {
     background-color: white;
     padding: 0 0.7em;
     margin: 0 auto;
-    height: 70px;
+    height: 75px;
 }
 .mfn-header__container {
     background-color: white;
@@ -67,9 +68,11 @@ button.btn-primary:not(:disabled):not(.disabled):active,
     border-color: #91bd0d;
 }
 #buttonSpecies {
+    width: 100%;
     padding: 0.3rem 2rem 0.3rem 2rem;
 }
 #dropdownSpecies {
+    width: 100%;
     padding: 0.3rem 1rem 0.3rem 1rem;
 }
 .language-switcher {
@@ -198,10 +201,11 @@ button.btn-primary:not(:disabled):not(.disabled):active,
 .radio_reset:hover {
     text-decoration: underline;
 }
-#background_species {
+.field_selector {
     text-align: right;
     width: 100%;
     margin-right: 0.25rem;
+    margin-top: 0.25rem;
 }
 label[disabled="true"] {
     color: #999;
@@ -210,4 +214,9 @@ label[disabled="true"] {
     font-size: 0.7rem;
     margin: 0.1rem;
     padding: 0.25rem;
+}
+.alert-container {
+    padding-right: 0;
+    padding-left: 0;
+    margin-top: 1rem;
 }

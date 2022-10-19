@@ -1,4 +1,5 @@
 <!-- SPECIES-->
+<div class="form-group">
 <div class="row search_sub top-row">
     <div class="col-11">
         <span class="form_label" i18n-key="search_species_name">Search by species name</span>
@@ -6,7 +7,7 @@
 </div>
 <div class="row">
     <!-- dropdown (and autocompletion) -->
-    <div class="col-3">
+    <div class="col-4 text-right">
         <div class="dropdown">
             <!-- menu button text changes when entry selected (see tsa.js) -->
             <button class="btn btn-primary dropdown-toggle" type="button" id="buttonSpecies" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -19,24 +20,25 @@
             </div>
         </div>
         <!-- Hidden field stores selection (used by autocompletion in tsa.js) -->
-        <input type="hidden" id="selectedField" value="" />
+        <input type="hidden" id="selectedField" value="species" />
     </div>
-    <div class="col-7">
+    <div class="col-6">
         <div class="row">
             <!-- species input -->
             <div class="input-group">
                 <div class="form-outline">
-                    <input type="search" id="search-main" class="form-control" autocomplete="off" />
+                    <input type="search" id="search-main" name="species" class="form-control" autocomplete="off" />
                 </div>
             </div>
             <!-- Background -->
-            <div id="background_species">
+            <div class="field_selector">
                 <label for="search_background" disabled="true" i18n-key="search_background">Include background species</label>
-                <input id="search_background" disabled="true" type="checkbox" value="background" />
+                <input id="search_background" name="search_background"  disabled="true" type="checkbox" value="background" />
             </div>
         </div>
     </div>
     <div class="col-2  text-center">
         <button class="btn btn-secondary" disabled><span i18n-key="search_taxonomy">Browse systematics</span></button>
     </div>
+</div>
 </div>

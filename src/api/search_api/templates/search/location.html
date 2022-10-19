@@ -5,6 +5,7 @@
             <button class="btn btn-collapse" data-toggle="collapse" 
                 data-target="#collapseLocation" aria-expanded="false" 
                 aria-controls="collapseLocation"
+                onClick="return(false)" 
                 accesskey="s">
               <span i18n-key="search_location">Location</span>
               <span class="collapse-arrow">&#x25BE;</span>
@@ -20,27 +21,27 @@
         <div class="col-5">
             <!-- Country -->
             <label for="search_country" i18n-key="search_country">Country</label>
-            <input type="search" id="search_country" class="form-control" autocomplete="off" />
+            <input type="search" id="search_country" name="country" class="form-control" autocomplete="off" />
             <br/>
             
             <!-- State -->
             <label for="search_state" i18n-key="search_state">State</label>
-            <input type="search" id="search_state" class="form-control" autocomplete="off" />
+            <input type="search" id="search_state" name="state" class="form-control" autocomplete="off" />
         </div>
         <div class="col-5">
             <!-- Area -->
             <label for="search_area" i18n-key="search_area">Administrative area</label>
-            <input type="search" id="search_area" class="form-control" autocomplete="off" />
+            <input type="search" id="search_area" name="administrative_area" class="form-control" autocomplete="off" />
             <br/>
     
             <!-- Scenic area -->
             <label for="search_scene" i18n-key="search_scene">Scenic area</label>
-            <input type="search" id="search_scene" class="form-control" autocomplete="off" />
+            <input type="search" id="search_scene" name="scenic_area" class="form-control" autocomplete="off" />
             <br/>
 
             <!-- Locality -->
             <label for="search_locality" i18n-key="search_locality">Locality</label>
-            <input type="search" id="search_locality" class="form-control" autocomplete="off" />
+            <input type="search" id="search_locality" name="locality" class="form-control" autocomplete="off" />
         </div>
         <div class="col-2 text-center">
             <button class="btn btn-secondary" disabled><span i18n-key="search_map">Search on map</span></button>

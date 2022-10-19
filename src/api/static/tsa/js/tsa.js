@@ -11,7 +11,8 @@ function readLocale() {
 }
 
 // mark language button active
-// "deutsch" is default, so only change for "english"
+// "deutsch" is default, so onload 
+// only change for "english" in GET param language
 document.addEventListener("DOMContentLoaded", () => {
     if (locale == "english") {
         $('#language_english').toggleClass('active');
@@ -49,22 +50,31 @@ function translateElement(element) {
 
 
 /** 
-Set the text and value of the "species" menu button 
+Set the text of the "species" menu button 
+and the name of the species input 
 to the chosen entry in the pulldown (e.g. "Artname(Latein)"). 
 */
 $(function(){
     $(".dropdown-menu a").click(function(){ 
         $("#buttonSpecies:first-child").text($(this).text());
         $("#buttonSpecies:first-child").val($(this).text());
+        
+        // selectedField is the hidden field 
+        // that stores the value selected in the pulldown
+        var selected = $('#selectedField').val()
+        if (selected == 'common_name') {
+            if (locale == 'deutsch') {
+                $('#search-main').attr('name', 'Deutscher_Name')
+            } else {
+                $('#search-main').attr('name', 'English_Name')
+            }
+        } else {
+            $('#search-main').attr('name', 'species')
+        }
     });
 });
 
-/** Reset all radio buttons by name */
-function resetRadio(name) {
-    $(`input[name=${name}]`).prop('checked',false);
-}
-
-/** Clear all fields */
+/** Clear all fields in search form */
 function clearForm() {
     document.getElementById("search_form").reset();
 }

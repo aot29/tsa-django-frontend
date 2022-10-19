@@ -38,8 +38,48 @@ def query_json(request):
         return JsonResponse({'Error': str(error)})
 
 def query_html(request):
-    context = {}
-    return render(request, 'search/search.html', context)
+    """
+    Query the recordings database using a HTML form. 
+    Get a list of entries corresponding to the GET parameters.
+    
+    Most GET parameters are called the same as the fields in the model,
+    bit there are exceptions, e.g. from_year, to_year, ...
+    Unknown parameters (e.g. with a typo) are ignored.
+    
+    Example: 
+        http://localhost:8000/search/query.html?species=Accipiter%20gentilis&locality=Oberholz
+
+    Returns response in HTML format:
+    * If results found: HTML display of abbreviated recordings metadata.
+    * If no parameters are given: returns input form HTML
+    * If no results: returns input form HTML and warning.
+    """
+    try:
+        # put GET parameters in a dict
+        params = dict(request.GET.items())
+
+        if _params_empty(params):
+            # return empty form
+            return render(request, 'search/search.html', None)
+
+        else:
+            # pass the parameters to a query handler object, run the query
+            handler = QueryHandler(params)
+            results = handler.run()
+            
+            # serialize the results as JSON
+            if len(results) > 0:
+                context = list(results.values())
+                # return results HTML
+                return render(request, 'search/results.html', context)        
+            else:
+                # return HTML form and warning
+                return render(request, 'search/search.html', {'warning': 'empty_set'})
+
+
+    except Exception as error:
+        logging.error(error)
+        return render(request, 'search/search.html', {'error': 'Server-side error'})
 
 def showdetails_json(request):
     """
@@ -53,7 +93,7 @@ def showdetails_json(request):
 
     Returns response in JSON format:
     * If found: JSON of recording metadata with all the fields in the Main model.
-    * If no unique_id is given: returns {"Error": "'unique_id'"}
+    * If no unique_id is given: returns {"error": "'unique_id'"}
     """
     try:
         # put requested unique_id in the params dict
@@ -67,10 +107,20 @@ def showdetails_json(request):
         if len(results) > 0:
             return JsonResponse(list(results.values()), safe=False)
         else:
-            return JsonResponse({'Warning': 'empty set'})
+            return JsonResponse({'warning': 'empty_set'})
         
     except Exception as error:
         logging.error(error)
-        return JsonResponse({'Error': str(error)})
+        return JsonResponse({'error': str(error)})
 
     
+def _params_empty(params):
+    """Checks if params list is empty or contains no values."""
+    is_empty = True
+    if not params or len(params) == 0:
+        is_empty = True
+    for key, val in params.items():
+        if len(val) > 0:
+            is_empty = False
+            break
+    return is_empty

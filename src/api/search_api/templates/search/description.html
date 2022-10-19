@@ -1,10 +1,12 @@
 <!--DESCRIPTION-->
+<div class="form-group">
 <div class="row search_sub">
     <div class="col-10">
         <div>
             <button class="btn btn-collapse" data-toggle="collapse" 
                 data-target="#collapseDescription" aria-expanded="false" 
                 aria-controls="collapseDescription"
+                onClick="return(false)" 
                 accesskey="e">
               <span i18n-key="search_description">Description</span>
               <span class="collapse-arrow">&#x25BE;</span>
@@ -17,13 +19,20 @@
 </div>
 <div class="collapse" id="collapseDescription">
     <div class="row">
-        <div class="col-3">
-        </div>
         <!-- input -->
-        <div class="col-7">
-            <input type="text" id="search-description" class="form-control"/>
+        <div class="col-10">
+            <input type="text" id="search-description" name="description" class="form-control"/>
+            <!-- where to search -->
+            <div class="field_selector">
+                <label for="description_checkbox" disabled="true" i18n-key="description_checkbox">Search in descriptions</label>
+                <input id="description_checkbox" checked disabled="true" type="checkbox" value="search_in_description" />
+                &nbsp;
+                <label for="notes_checkbox" disabled="true" i18n-key="notes_checkbox">Search in notes</label>
+                <input id="notes_checkbox" disabled="true" type="checkbox" value="search_in_notes" />
+            </div>
         </div>
         <div class="col-2">
         </div>
     </div>
+</div>
 </div>
