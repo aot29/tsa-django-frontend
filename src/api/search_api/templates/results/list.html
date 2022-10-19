@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container results-wrapper">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th scope="col"><span i18n-key="result_species">Species</span></th>
+                <th scope="col"><span i18n-key="result_place">Place</span></th>
+                <th scope="col"><span i18n-key="result_date">Date</span></th>
+                <th scope="col"><span i18n-key="result_sound_type">Sound</span></th>
+                <th scope="col"><span i18n-key="result_description">Description</span></th>
+                <th scope="col"><span i18n-key="result_digital">Digital</span></th>
+                <th scope="col"><span i18n-key="result_details">Details</span></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for result in results %}
+            <tr>
+                <!-- SPECIES -->
+                <td class="species">{{result.species}}</td>
+    
+                <!-- PLACE -->
+                <td>
+                    {% if result.locality %}
+                        {{result.locality}}, 
+                    {% elif result.administrative_area %}
+                        {{result.administrative_area}}, 
+                    {% endif %}
+                    
+                    {% if result.state %}
+                        {{result.state}}, 
+                    {% endif %}
+                    {% if result.country %}
+                        {{result.country}}
+                    {% endif %}
+                </td>
+                
+                <!-- DATE -->
+                <td class="date">
+                    {% if result.recording_date %}
+                        {{result.recording_date | date:"d M Y" }}
+                    {% endif %}
+                </td>
+    
+                <!-- SOUND -->
+                <td>
+                    {% if result.sound_type %}
+                        {{result.sound_type}}
+                    {% endif %}
+                </td>
+    
+                <!-- DESCRIPTION -->
+                <td>
+                    {% if result.description %}
+                        {{result.description}}
+                    {% endif %}
+                </td>
+    
+                <!-- DIGITAL -->
+                <td class="check">
+                    {% if result.filename %}
+                        <i class="fa fa-check"></i>
+                    {% endif %}
+                </td>
+    
+                <!-- DETAILS -->
+                <td>
+                    <a href="details.html?unique_identifier={{result.unique_identifier}}">
+                        {{result.unique_identifier}}
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock content %}

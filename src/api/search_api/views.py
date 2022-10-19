@@ -29,7 +29,7 @@ def query_json(request):
         
         # serialize the results as JSON
         if len(results) > 0:
-            return JsonResponse(list(results.values()), safe=False)
+            return JsonResponse(results, safe=False)
         else:
             return JsonResponse({'Warning': 'empty set'})
 
@@ -69,13 +69,12 @@ def query_html(request):
             
             # serialize the results as JSON
             if len(results) > 0:
-                context = list(results.values())
+                context = {'results': results}
                 # return results HTML
-                return render(request, 'search/results.html', context)        
+                return render(request, 'results/list.html', context)        
             else:
                 # return HTML form and warning
                 return render(request, 'search/search.html', {'warning': 'empty_set'})
-
 
     except Exception as error:
         logging.error(error)
@@ -105,7 +104,7 @@ def showdetails_json(request):
         
         # serialize the results as JSON
         if len(results) > 0:
-            return JsonResponse(list(results.values()), safe=False)
+            return JsonResponse(results, safe=False)
         else:
             return JsonResponse({'warning': 'empty_set'})
         
