@@ -16,6 +16,11 @@ class QueryHandler():
     def __init__(self, params):
         # query parameters
         self.params = params
+        # the requested language (default 'deutsch')
+        if 'language' in self.params and self.params['language']:
+            self.language = self.params['language']
+        else:
+            self.language = 'deutsch'            
         # a concatenation of filters
         self.filters = Q()
         # list all the fields in the Main model
@@ -39,34 +44,30 @@ class QueryHandler():
             q_set = Main.objects.filter(self.filters)
             # cast Django query set to Python list 
             results = list(q_set.values()) 
-            # set full name of country in requested language
-            # To Do
-            #results = self._set_country(results)
+            # set full name of country in either DE or EN
+            results = self._set_country(results)
 
         return results
 
     def _set_country(self, results):
         """
-        Set full name of country in requested language in all results.
+        Set full name of country in DE and EN, in all results.
+        Get the country name from table Laender,
+        either 'bundesland' or 'country'.
         """
-        if 'language' in self.params and self.params['language']:
-            language = self.params['language']
-        else:
-            language = 'deutsch'
+        
+        for result in results:
+            q_set = Laender.objects.filter(
+                               iso_two_chars=result['country']
+                         ).values_list('bundesland', flat=True)
+            country_full = list(q_set.values())
+            
+            if (len(country_full) > 0):
+                if self.language == 'english':
+                    result['country_full'] = country_full[0]['country']
+                else:
+                    result['country_full'] = country_full[0]['bundesland']
 
-        if (language == 'deutsch'):
-            countries = Laender.objects.filter(
-                            iso_two_chars=self.params['country']
-                        ).values_list('bundesland', flat=True)
-        else:
-            countries = Laender.objects.filter(
-                            iso_two_chars=self.params['country']
-                        ).values_list('country', flat=True)
-        logging.info(countries)
-        logging.info(len(results))
-
-#        for i, result in enumerate(results):
-#            result['country'] = countries[i]
         return results
 
     def _register_filter(self, param_name, query):

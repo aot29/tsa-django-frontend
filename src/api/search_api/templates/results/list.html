@@ -8,6 +8,7 @@
             <tr>
                 <th scope="col"><span i18n-key="result_species">Species</span></th>
                 <th scope="col"><span i18n-key="result_place">Place</span></th>
+                <th scope="col"><span i18n-key="result_country">Country</span></th>
                 <th scope="col"><span i18n-key="result_date">Date</span></th>
                 <th scope="col"><span i18n-key="result_sound_type">Sound</span></th>
                 <th scope="col"><span i18n-key="result_description">Description</span></th>
@@ -23,24 +24,26 @@
     
                 <!-- PLACE -->
                 <td>
+                    <!-- output locality or administrative area (not both)-->
                     {% if result.locality %}
-                        {{result.locality}}, 
+                        {{result.locality}}
                     {% elif result.administrative_area %}
-                        {{result.administrative_area}}, 
+                        {{result.administrative_area}}
                     {% endif %}
-                    
                     {% if result.state %}
-                        {{result.state}}, 
-                    {% endif %}
-                    {% if result.country %}
-                        {{result.country}}
+                        ({{result.state}})
                     {% endif %}
                 </td>
-                
+                <!-- COUNTRY -->
+                <td>
+                    {% if result.country_full %}
+                        {{result.country_full}}
+                    {% endif %}
+                </td>                
                 <!-- DATE -->
                 <td class="date">
                     {% if result.recording_date %}
-                        {{result.recording_date | date:"d M Y" }}
+                        {{result.recording_date | date:"d.m.Y" }}
                     {% endif %}
                 </td>
     
