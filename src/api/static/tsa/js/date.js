@@ -4,10 +4,12 @@
 Set dates for year slider.
 */
 document.addEventListener("DOMContentLoaded", () => {
-    var max = new Date().getFullYear();
-    $('#fromSlider').attr('max', max);
-    $('#toSlider').attr('max', max);
-    $('#toSlider').attr('value', max);
+    if ($('#fromSlider') & $('#toSlider')) {
+        var max = new Date().getFullYear();
+        $('#fromSlider').attr('max', max);
+        $('#toSlider').attr('max', max);
+        $('#toSlider').attr('value', max);
+    }
 });
 
 function controlFromInput(fromSlider, fromInput, toInput, controlSlider) {
@@ -86,14 +88,16 @@ function setToggleAccessible(currentTarget) {
   }
 }
 document.addEventListener("DOMContentLoaded", () => {
-    const fromSlider = document.querySelector('#fromSlider');
-    const toSlider = document.querySelector('#toSlider');
-    const fromInput = document.querySelector('#fromInput');
-    const toInput = document.querySelector('#toInput');
-    fillSlider(fromSlider, toSlider, '#C6C6C6', '#7da30b', toSlider);
-    setToggleAccessible(toSlider);    
-    fromSlider.oninput = () => controlFromSlider(fromSlider, toSlider, fromInput);
-    toSlider.oninput = () => controlToSlider(fromSlider, toSlider, toInput);
-    fromInput.oninput = () => controlFromInput(fromSlider, fromInput, toInput, toSlider);
-    toInput.oninput = () => controlToInput(toSlider, fromInput, toInput, toSlider);
+    if ($('#fromSlider') & $('#toSlider') & $('#fromInput') & $('#toInput')) {
+        const fromSlider = document.querySelector('#fromSlider');
+        const toSlider = document.querySelector('#toSlider');
+        const fromInput = document.querySelector('#fromInput');
+        const toInput = document.querySelector('#toInput');
+        fillSlider(fromSlider, toSlider, '#C6C6C6', '#7da30b', toSlider);
+        setToggleAccessible(toSlider);    
+        fromSlider.oninput = () => controlFromSlider(fromSlider, toSlider, fromInput);
+        toSlider.oninput = () => controlToSlider(fromSlider, toSlider, toInput);
+        fromInput.oninput = () => controlFromInput(fromSlider, fromInput, toInput, toSlider);
+        toInput.oninput = () => controlToInput(toSlider, fromInput, toInput, toSlider);
+    }
 });

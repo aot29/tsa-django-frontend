@@ -259,3 +259,6 @@ label[disabled="true"] {
 .results-wrapper .check {
     text-align: center;
 }
+.step-links {
+    margin-right: 1rem;
+}

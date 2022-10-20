@@ -10,8 +10,8 @@ class QueryHandler():
     Any field in the Main model can be queried.
 
     Returns
-    * If results found: A Python list of recordings metadata with all the fields in the Main model.
-    * If no results found: An empty Python list
+    * If results found: A Django Paginator of recordings metadata with all the fields in the Main model.
+    * If no results found: None
     """
 
     def __init__(self, params):
@@ -26,8 +26,14 @@ class QueryHandler():
         self.filters = Q()
         # list all the fields in the Main model
         self.field_list = [str(entry).split('.')[-1] for entry in Main._meta.get_fields()]
-        # pager number of results per page
-        self.results_per_page = 0
+
+        # pager: page requested
+        if 'page' in self.params:
+            self.page_number = self.params['page']
+        else:
+            self.page_number = 1
+        # pager: number of results per page
+        self.results_per_page = 10
 
     def run(self):
         """
@@ -39,20 +45,16 @@ class QueryHandler():
         for param_name in self.field_list:
             self._register_filter(param_name, self.filters)
 
-        results = [] 
+        #results = [] 
+        page_obj = None
         # make sure at least one param was set
         # so as not to return the whole database
         if self.filters != Q():            
             # fetch the results
             q_set = Main.objects.filter(self.filters)
             paginator = Paginator(q_set, self.results_per_page)
-            page_obj = paginator.get_page(1)
-
-            # cast Django query set to Python list 
-            results = list(page_obj.object_list.values()) 
-            # set full name of country in either DE or EN
-            results = self._set_country(results)
-
+            page_obj = paginator.get_page(self.page_number)
+            
         return page_obj
 
     def _set_country(self, results):

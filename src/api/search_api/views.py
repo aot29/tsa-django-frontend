@@ -23,6 +23,11 @@ def query_json(request):
     try:
         # put GET parameters in a dict
         params = dict(request.GET.items())
+
+        if _params_empty(params):
+            # return empty form
+            return JsonResponse({'Warning': 'no search parameters found'})
+
         # pass the parameters to a query handler object, run the query
         handler = QueryHandler(params)
         results = handler.run()
@@ -66,12 +71,12 @@ def query_html(request):
             # pass the parameters to a query handler object, run the query
             handler = QueryHandler(params)
             results = handler.run()
-            
-            # serialize the results as JSON
-            if len(results) > 0:
+ 
+            # serialize the results as HTML
+            if results:
                 context = {'results': results}
                 # return results HTML
-                return render(request, 'results/list.html', context)        
+                return render(request, 'results/list.html', context)
             else:
                 # return HTML form and warning
                 return render(request, 'search/search.html', {'warning': 'empty_set'})

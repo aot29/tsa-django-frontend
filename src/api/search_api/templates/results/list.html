@@ -3,81 +3,113 @@
 
 {% block content %}
 <div class="container results-wrapper">
-    <table class="table table-hover">
-        <thead>
-            <tr>
-                <th scope="col"><span i18n-key="result_species">Species</span></th>
-                <th scope="col"><span i18n-key="result_place">Place</span></th>
-                <th scope="col"><span i18n-key="result_country">Country</span></th>
-                <th scope="col"><span i18n-key="result_date">Date</span></th>
-                <th scope="col"><span i18n-key="result_sound_type">Sound</span></th>
-                <th scope="col"><span i18n-key="result_description">Description</span></th>
-                <th scope="col"><span i18n-key="result_digital">Digital</span></th>
-                <th scope="col"><span i18n-key="result_details">Details</span></th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for result in results %}
-            <tr>
-                <!-- SPECIES -->
-                <td class="species">{{result.species}}</td>
+    <div class="row">
+        <table class="table table-hover">
+            <thead">
+                <tr>
+                    <th scope="col"><span i18n-key="result_species">Species</span></th>
+                    <th scope="col"><span i18n-key="result_place">Place</span></th>
+                    <th scope="col"><span i18n-key="result_country">Country</span></th>
+                    <th scope="col"><span i18n-key="result_date">Date</span></th>
+                    <th scope="col"><span i18n-key="result_sound_type">Sound</span></th>
+                    <th scope="col"><span i18n-key="result_description">Description</span></th>
+                    <th scope="col"><span i18n-key="result_digital">Digital</span></th>
+                    <th scope="col"><span i18n-key="result_details">Details</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for result in results %}
+                <tr>
+                    <!-- SPECIES -->
+                    <td class="species">{{result.species}}</td>
+        
+                    <!-- PLACE -->
+                    <td>
+                        <!-- output locality or administrative area (not both)-->
+                        {% if result.locality %}
+                            {{result.locality}}
+                        {% elif result.administrative_area %}
+                            {{result.administrative_area}}
+                        {% endif %}
+                        {% if result.state %}
+                            ({{result.state}})
+                        {% endif %}
+                    </td>
+                    <!-- COUNTRY -->
+                    <td>
+                        {% if result.country_full %}
+                            {{result.country_full}}
+                        {% endif %}
+                    </td>                
+                    <!-- DATE -->
+                    <td class="date">
+                        {% if result.recording_date %}
+                            {{result.recording_date | date:"d.m.Y" }}
+                        {% endif %}
+                    </td>
+        
+                    <!-- SOUND -->
+                    <td>
+                        {% if result.sound_type %}
+                            {{result.sound_type}}
+                        {% endif %}
+                    </td>
+        
+                    <!-- DESCRIPTION -->
+                    <td>
+                        {% if result.description %}
+                            {{result.description}}
+                        {% endif %}
+                    </td>
+        
+                    <!-- DIGITAL -->
+                    <td class="check">
+                        {% if result.filename %}
+                            <i class="fa fa-check"></i>
+                        {% endif %}
+                    </td>
+        
+                    <!-- DETAILS -->
+                    <td>
+                        <a href="details.html?unique_identifier={{result.unique_identifier}}">
+                            {{result.unique_identifier}}
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
     
-                <!-- PLACE -->
-                <td>
-                    <!-- output locality or administrative area (not both)-->
-                    {% if result.locality %}
-                        {{result.locality}}
-                    {% elif result.administrative_area %}
-                        {{result.administrative_area}}
-                    {% endif %}
-                    {% if result.state %}
-                        ({{result.state}})
-                    {% endif %}
-                </td>
-                <!-- COUNTRY -->
-                <td>
-                    {% if result.country_full %}
-                        {{result.country_full}}
-                    {% endif %}
-                </td>                
-                <!-- DATE -->
-                <td class="date">
-                    {% if result.recording_date %}
-                        {{result.recording_date | date:"d.m.Y" }}
-                    {% endif %}
-                </td>
+    <!--PAGER-->
+    <div class="row pagination">
+        <div class="col-8"></div>
+        <div class="col-4 text-right">
+            <span class="step-links">
+                {% if results.has_previous %}
+                    <a id="first_page_link" href=""><i class="fas fa-fast-backward"></i></a>
+                    <a id="previous_page_link" href=""><i class="fas fa-step-backward"></i></a>
+                {% endif %}
+        
+                <span class="current">
+                    {{ results.number }} / {{ results.paginator.num_pages }}
+                </span>
+        
+                {% if results.has_next %}
+                    <a id="next_page_link" href=""><i class="fas fa-step-forward"></i></a>
+                    <a id="last_page_link" href=""><i class="fas fa-fast-forward"></i></a>
+                {% endif %}
+            </span>
+        </div>
+        <!-- Pager values in hidden fields (for processing in JS) -->
+        {% if results.has_previous %}
+            <input type="hidden" id="previous_page_number" value="{{ results.previous_page_number }}"/>
+        {% endif %}
+        {% if results.has_next %}
+            <input type="hidden" id="next_page_number" value="{{ results.next_page_number }}"/>
+        {% endif %}
+        <input type="hidden" id="num_pages" value="{{ results.paginator.num_pages }}"/>
+    </div>
     
-                <!-- SOUND -->
-                <td>
-                    {% if result.sound_type %}
-                        {{result.sound_type}}
-                    {% endif %}
-                </td>
-    
-                <!-- DESCRIPTION -->
-                <td>
-                    {% if result.description %}
-                        {{result.description}}
-                    {% endif %}
-                </td>
-    
-                <!-- DIGITAL -->
-                <td class="check">
-                    {% if result.filename %}
-                        <i class="fa fa-check"></i>
-                    {% endif %}
-                </td>
-    
-                <!-- DETAILS -->
-                <td>
-                    <a href="details.html?unique_identifier={{result.unique_identifier}}">
-                        {{result.unique_identifier}}
-                    </a>
-                </td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
 </div>
-
 {% endblock content %}

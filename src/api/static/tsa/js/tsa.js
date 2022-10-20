@@ -78,3 +78,26 @@ $(function(){
 function clearForm() {
     document.getElementById("search_form").reset();
 }
+
+// Set pager links
+document.addEventListener("DOMContentLoaded", () => {
+    var first_url = new URL(window.location);
+    first_url.searchParams.set('page', 1);
+    $('#first_page_link').attr('href', first_url)
+
+    if ($('#previous_page_number')) {
+        var prev_url = new URL(window.location);
+        prev_url.searchParams.set('page', $('#previous_page_number').val());
+        $('#previous_page_link').attr('href', prev_url)
+    }
+
+    if ($('#next_page_number')) {
+        var next_url = new URL(window.location);
+        next_url.searchParams.set('page', $('#next_page_number').val());
+        $('#next_page_link').attr('href', next_url)
+    }
+
+    var last_url = new URL(window.location);
+    last_url.searchParams.set('page', $('#num_pages').val());
+    $('#last_page_link').attr('href', last_url)
+});
