@@ -52,7 +52,7 @@ def species(request):
             return JsonResponse({'Warning': 'empty set'})
         
     except Exception as error:
-        logging.error(error)
+        logging.exception(error)
         return JsonResponse({'Error': str(error)})
 
 
@@ -77,7 +77,7 @@ def countries(request):
         return JsonResponse(list(results), safe=False)
 
     except Exception as error:
-        logging.error(error)
+        logging.exception(error)
         return JsonResponse({'Error': str(error)})
 
 def states(request):
@@ -101,7 +101,7 @@ def states(request):
         return JsonResponse(list(results), safe=False)
 
     except Exception as error:
-        logging.error(error)
+        logging.exception(error)
         return JsonResponse({'Error': str(error)})
 
 def areas(request):
@@ -125,7 +125,7 @@ def areas(request):
         return JsonResponse(list(results), safe=False)
 
     except Exception as error:
-        logging.error(error)
+        logging.exception(error)
         return JsonResponse({'Error': str(error)})
 
 def scenes(request):
@@ -149,7 +149,7 @@ def scenes(request):
         return JsonResponse(list(results), safe=False)
 
     except Exception as error:
-        logging.error(error)
+        logging.exception(error)
         return JsonResponse({'Error': str(error)})
 
 def localities(request):
@@ -173,7 +173,7 @@ def localities(request):
         return JsonResponse(list(results), safe=False)
 
     except Exception as error:
-        logging.error(error)
+        logging.exception(error)
         return JsonResponse({'Error': str(error)})
 
 def recordist(request):
@@ -195,7 +195,7 @@ def recordist(request):
         return JsonResponse(list(results), safe=False)
 
     except Exception as error:
-        logging.error(error)
+        logging.exception(error)
         return JsonResponse({'Error': str(error)})
 
 def equipment(request):
@@ -217,7 +217,7 @@ def equipment(request):
         return JsonResponse(list(results), safe=False)
 
     except Exception as error:
-        logging.error(error)
+        logging.exception(error)
         return JsonResponse({'Error': str(error)})
 
 def collection(request):
@@ -239,7 +239,7 @@ def collection(request):
         return JsonResponse(list(results), safe=False)
 
     except Exception as error:
-        logging.error(error)
+        logging.exception(error)
         return JsonResponse({'Error': str(error)})
 
 
@@ -262,7 +262,7 @@ def habitats(request):
         return JsonResponse(list(results), safe=False)
 
     except Exception as error:
-        logging.error(error)
+        logging.exception(error)
         return JsonResponse({'Error': str(error)})
 
 def sound_types(request):
@@ -284,5 +284,5 @@ def sound_types(request):
         return JsonResponse(list(results), safe=False)
 
     except Exception as error:
-        logging.error(error)
+        logging.exception(error)
         return JsonResponse({'Error': str(error)})

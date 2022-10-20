@@ -2,6 +2,7 @@
 import logging
 from search_api.models import Main, Laender
 from django.db.models import Q
+from django.core.paginator import Paginator
 
 class QueryHandler():
     """
@@ -25,6 +26,8 @@ class QueryHandler():
         self.filters = Q()
         # list all the fields in the Main model
         self.field_list = [str(entry).split('.')[-1] for entry in Main._meta.get_fields()]
+        # pager number of results per page
+        self.results_per_page = 0
 
     def run(self):
         """
@@ -42,12 +45,15 @@ class QueryHandler():
         if self.filters != Q():            
             # fetch the results
             q_set = Main.objects.filter(self.filters)
+            paginator = Paginator(q_set, self.results_per_page)
+            page_obj = paginator.get_page(1)
+
             # cast Django query set to Python list 
-            results = list(q_set.values()) 
+            results = list(page_obj.object_list.values()) 
             # set full name of country in either DE or EN
             results = self._set_country(results)
 
-        return results
+        return page_obj
 
     def _set_country(self, results):
         """
