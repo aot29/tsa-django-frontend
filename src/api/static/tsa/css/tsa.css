@@ -244,12 +244,13 @@ label[disabled="true"] {
 .results-wrapper table {
     margin: 1rem;
     width: auto;
+    font-size: 0.75rem;
 }
 .results-wrapper th {
     border-top: 0;
 }
 
-.results-wrapper .species {
+.species {
     font-style: italic;
     white-space: nowrap;
 }
@@ -261,4 +262,14 @@ label[disabled="true"] {
 }
 .step-links {
     margin-right: 1rem;
+    font-size: 1rem;
+}
+
+audio {
+    filter: sepia(0%) saturate(100%) grayscale(1) contrast(99%) invert(100%);
+    width: 200px;
+    height: 25px;
+}
+.table tr:hover audio {
+    filter: sepia(0%) saturate(100%) grayscale(1) contrast(99%) invert(0%);
 }

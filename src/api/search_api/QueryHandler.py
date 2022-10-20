@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import logging
-from search_api.models import Main, Laender
+from search_api.models import Main, Laender, System
 from django.db.models import Q
 from django.core.paginator import Paginator
 
@@ -10,10 +10,9 @@ class QueryHandler():
     Any field in the Main model can be queried.
 
     Returns
-    * If results found: A Django Paginator of recordings metadata with all the fields in the Main model.
+    * If results found: A Django QuerySet of recordings metadata with all the fields in the Main model.
     * If no results found: None
     """
-
     def __init__(self, params):
         # query parameters
         self.params = params
@@ -27,6 +26,46 @@ class QueryHandler():
         # list all the fields in the Main model
         self.field_list = [str(entry).split('.')[-1] for entry in Main._meta.get_fields()]
 
+    def run(self):
+        """
+        Add filters for given GET parameters.
+        Fetch results from database.
+        """
+
+        # register all filters, one filter for each model field
+        for param_name in self.field_list:
+            self._register_filter(param_name, self.filters)
+
+        q_set = None
+        # make sure at least one param was set
+        # so as not to return the whole database
+        if self.filters != Q():            
+            # fetch the results
+            q_set = Main.objects.filter(self.filters)
+            
+        return q_set
+
+    def _register_filter(self, param_name, query):
+        """
+        Check that param value is correct, 
+        create a Q object and 
+        concatenate it to filters.
+        """
+        if param_name in self.params and self.params[param_name]:
+            self.filters &= Q(**{param_name:self.params[param_name]})
+
+
+class PagedQueryHandler(QueryHandler):
+    """
+    A QueryHandler for paged views. 
+
+    Returns
+    * If results found: A Django Paginator of recordings metadata with all the fields in the Main model.
+    * If no results found: None
+    """
+
+    def __init__(self, params):
+        super().__init__(params)
         # pager: page requested
         if 'page' in self.params:
             self.page_number = self.params['page']
@@ -45,7 +84,6 @@ class QueryHandler():
         for param_name in self.field_list:
             self._register_filter(param_name, self.filters)
 
-        #results = [] 
         page_obj = None
         # make sure at least one param was set
         # so as not to return the whole database
@@ -54,36 +92,48 @@ class QueryHandler():
             q_set = Main.objects.filter(self.filters)
             paginator = Paginator(q_set, self.results_per_page)
             page_obj = paginator.get_page(self.page_number)
+            page_obj = self._set_country(page_obj)
+            page_obj = self._set_common_name(page_obj)
             
+        return page_obj
+
+    def _set_common_name(self, page_obj):
+        """
+        Set common name of species in DE or EN, in all results.
+        Get the common name from table System,
+        either 'deutscher_name' or 'english_name'.
+        """
+        for result in page_obj:
+            q_set = System.objects.filter(
+                               artname=result.species
+                         )
+            species_full = list(q_set.values())
+            if len(species_full) > 0:
+                if self.language == 'english':
+                    result.species_full = species_full[0]['english_name']
+                else:
+                    result.species_full = species_full[0]['deutscher_name']
         return page_obj
 
     def _set_country(self, results):
         """
-        Set full name of country in DE and EN, in all results.
+        Set full name of country in DE or EN, in all results.
         Get the country name from table Laender,
         either 'bundesland' or 'country'.
         """
         
-        for result in results:
+        for result in results.object_list:
             q_set = Laender.objects.filter(
-                               iso_two_chars=result['country']
+                               iso_two_chars=result.country
                          ).values_list('bundesland', flat=True)
             country_full = list(q_set.values())
             
             if (len(country_full) > 0):
                 if self.language == 'english':
-                    result['country_full'] = country_full[0]['country']
+                    result.country_full = country_full[0]['country']
                 else:
-                    result['country_full'] = country_full[0]['bundesland']
+                    result.country_full = country_full[0]['bundesland']
 
         return results
 
-    def _register_filter(self, param_name, query):
-        """
-        Check that param value is correct, 
-        create a Q object and 
-        concatenate it to filters.
-        """
-        if param_name in self.params and self.params[param_name]:
-            self.filters &= Q(**{param_name:self.params[param_name]})
                 

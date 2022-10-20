@@ -1,7 +1,7 @@
 import logging
 from django.shortcuts import render
 from django.http import JsonResponse
-from .QueryHandler import QueryHandler
+from .QueryHandler import QueryHandler, PagedQueryHandler
 
 logging.basicConfig(level='INFO')
 
@@ -34,7 +34,7 @@ def query_json(request):
         
         # serialize the results as JSON
         if len(results) > 0:
-            return JsonResponse(list(results.object_list.values()), safe=False)
+            return JsonResponse(list(results.values()), safe=False)
         else:
             return JsonResponse({'Warning': 'empty set'})
 
@@ -69,7 +69,7 @@ def query_html(request):
 
         else:
             # pass the parameters to a query handler object, run the query
-            handler = QueryHandler(params)
+            handler = PagedQueryHandler(params)
             results = handler.run()
  
             # serialize the results as HTML
