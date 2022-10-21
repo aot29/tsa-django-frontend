@@ -246,6 +246,9 @@ label[disabled="true"] {
     width: auto;
     font-size: 0.75rem;
 }
+.table-hover tbody tr.table_header_tr:hover {
+    background-color: white;
+}
 .results-wrapper th {
     border-top: 0;
 }
@@ -259,6 +262,9 @@ label[disabled="true"] {
 }
 .results-wrapper .check {
     text-align: center;
+}
+.pagination {
+    margin-right: auto;
 }
 .step-links {
     margin-right: 1rem;

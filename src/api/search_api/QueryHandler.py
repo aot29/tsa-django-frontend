@@ -31,11 +31,7 @@ class QueryHandler():
         Add filters for given GET parameters.
         Fetch results from database.
         """
-
-        # register all filters, one filter for each model field
-        for param_name in self.field_list:
-            self._register_filter(param_name, self.filters)
-
+        self._register_all_filters()
         q_set = None
         # make sure at least one param was set
         # so as not to return the whole database
@@ -45,6 +41,27 @@ class QueryHandler():
             
         return q_set
 
+    def _register_all_filters(self):
+        # register all filters, one filter for each model field
+        for param_name in self.field_list:
+            self._register_filter(param_name, self.filters)
+        # additional filters for species common names
+        if 'Deutscher_Name' in self.params:
+            self._register_species_filter('Deutscher_Name', self.filters)
+        if 'English_Name' in self.params:
+            self._register_species_filter('English_Name', self.filters)
+
+    def _register_species_filter(self, param_name, query):
+        """
+        Species common names have to be resolved 
+        by first querying the System table.
+        """
+        q_set = System.objects.filter(
+            Q(**{param_name.lower():self.params[param_name]})
+        ).values_list('artname', flat=True)
+        # register a new filter with the resolved species name
+        self.filters &= Q(species=q_set[0])
+        
     def _register_filter(self, param_name, query):
         """
         Check that param value is correct, 
@@ -79,11 +96,7 @@ class PagedQueryHandler(QueryHandler):
         Add filters for given GET parameters.
         Fetch results from database.
         """
-
-        # register all filters, one filter for each model field
-        for param_name in self.field_list:
-            self._register_filter(param_name, self.filters)
-
+        self._register_all_filters()
         page_obj = None
         # make sure at least one param was set
         # so as not to return the whole database

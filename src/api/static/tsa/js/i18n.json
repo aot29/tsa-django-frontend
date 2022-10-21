@@ -73,6 +73,7 @@ const translations = {
         "server_error": "Server-side error",
         "result_species": "Species",
         "result_species": "Duration",
+        "result_duration": "Duration",
         "result_author": "Recordist",
         "result_place": "Place",
         "result_country": "Country",

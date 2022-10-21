@@ -1,44 +1,56 @@
 <!-- SPECIES-->
-<div class="form-group">
 <div class="row search_sub top-row">
-    <div class="col-11">
-        <span class="form_label" i18n-key="search_species_name">Search by species name</span>
+    <div class="col-10">
+        <div>
+            <button class="btn btn-collapse" data-toggle="collapse" 
+                data-target="#collapseSpecies" aria-expanded="true" 
+                aria-controls="collapseSpecies"
+                onClick="return(false)" 
+                accesskey="a">
+              <span i18n-key="search_species_name">Search</span>
+              <span class="collapse-arrow">&#x25BE;</span>
+            </button>
+        </div>
+    </div>
+    <div class="col-2 text-right">
+        <span class="shortcut-collapse">(shift+alt+a)</span>
     </div>
 </div>
-<div class="row">
-    <!-- dropdown (and autocompletion) -->
-    <div class="col-4 text-right">
-        <div class="dropdown">
-            <!-- menu button text changes when entry selected (see tsa.js) -->
-            <button class="btn btn-primary dropdown-toggle" type="button" id="buttonSpecies" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                <span i18n-key="search_scientific_name">Species scientific name (Latin)</span>
-            </button>
-            <div class="dropdown-menu" id="dropdownSpecies" aria-labelledby="dropdownSearch">
-                <!-- selection sets hidden field below -->
-                <a i18n-key="search_scientific_name" class="dropdown-item" href="#" onclick="$('#selectedField').val('species')">Species scientific name (Latin)</a>
-                <a i18n-key="search_common_name" class="dropdown-item" href="#"  onclick="$('#selectedField').val('common_name')">Species common name (English)</a>
-            </div>
-        </div>
-        <!-- Hidden field stores selection (used by autocompletion in tsa.js) -->
-        <input type="hidden" id="selectedField" value="species" />
-    </div>
-    <div class="col-6">
-        <div class="row">
-            <!-- species input -->
-            <div class="input-group">
-                <div class="form-outline">
-                    <input type="search" id="search-main" name="species" class="form-control" autocomplete="off" />
+<div class="collapse show" id="collapseSpecies">
+    <div class="row">
+        <!-- dropdown (and autocompletion) -->
+        <div class="col-4 text-right">
+            <div class="dropdown">
+                <!-- menu button text changes when entry selected (see tsa.js) -->
+                <button class="btn btn-primary dropdown-toggle" type="button" id="buttonSpecies" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <span i18n-key="search_scientific_name">Species scientific name (Latin)</span>
+                </button>
+                <div class="dropdown-menu" id="dropdownSpecies" aria-labelledby="dropdownSearch">
+                    <!-- selection sets hidden field below -->
+                    <a i18n-key="search_scientific_name" class="dropdown-item" href="#" onclick="$('#selectedField').val('species')">Species scientific name (Latin)</a>
+                    <a i18n-key="search_common_name" class="dropdown-item" href="#"  onclick="$('#selectedField').val('common_name')">Species common name (English)</a>
                 </div>
             </div>
-            <!-- Background -->
-            <div class="field_selector">
-                <label for="search_background" disabled="true" i18n-key="search_background">Include background species</label>
-                <input id="search_background" name="search_background"  disabled="true" type="checkbox" value="background" />
+            <!-- Hidden field stores selection (used by autocompletion in tsa.js) -->
+            <input type="hidden" id="selectedField" value="species" />
+        </div>
+        <div class="col-6">
+            <div class="row">
+                <!-- species input -->
+                <div class="input-group">
+                    <div class="form-outline">
+                        <input type="search" id="search-main" name="species" class="form-control" autocomplete="off" />
+                    </div>
+                </div>
+                <!-- Background -->
+                <div class="field_selector">
+                    <label for="search_background" disabled="true" i18n-key="search_background">Include background species</label>
+                    <input id="search_background" name="search_background"  disabled="true" type="checkbox" value="background" />
+                </div>
             </div>
         </div>
+        <div class="col-2  text-center">
+            <button class="btn btn-secondary" disabled><span i18n-key="search_taxonomy">Browse systematics</span></button>
+        </div>
     </div>
-    <div class="col-2  text-center">
-        <button class="btn btn-secondary" disabled><span i18n-key="search_taxonomy">Browse systematics</span></button>
-    </div>
-</div>
 </div>
