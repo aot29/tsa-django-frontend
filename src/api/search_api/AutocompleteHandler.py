@@ -28,11 +28,29 @@ class SpeciesAutocompleteHandler(BaseHandler):
         """Fetch results from database."""
         results = []
         if self.check('species'):
-            results = System.objects.filter(artname__istartswith=self.params['species']).values_list('artname', flat=True)
+            results = Main.objects.filter(species__istartswith=self.params['species']).values_list('species', flat=True).distinct()
         return results
         
 
-class EnglishNameAutocompleteHandler(BaseHandler):
+class Abstract_CommonNameAutocompleHandler(BaseHandler):
+    def _filter_names(self, latin_names):
+        """
+        The System table contains all species, 
+        not only those in the database. 
+        So those not in the db have to be filtered out.
+
+        latin_names: a QuerySet of latin names corresponding to common name in System table
+        Returns: a list of latin names of species in the Main table of the DB
+        """
+        resolved_names = []
+        # check that species is in database
+        for latin_name in latin_names:
+            r_set = Main.objects.filter(species__istartswith=latin_name).values_list('species', flat=True).distinct()
+            if len(r_set) > 0:
+                resolved_names.append(r_set[0])
+        return resolved_names
+
+class EnglishNameAutocompleteHandler(Abstract_CommonNameAutocompleHandler):
     """
     Query the 'system' table, columns 'english_name', attempt to find entries 
     fitting the string passed to autocomplete. 
@@ -46,14 +64,22 @@ class EnglishNameAutocompleteHandler(BaseHandler):
         self.params = params
 
     def run(self):
-        """Fetch results from database."""
+        """
+        Fetch results from database.
+        """
         results = []
         if self.check('common_name'):
-            results = System.objects.filter(english_name__icontains=self.params['common_name']).values_list('english_name', flat=True)
+            # resolve common name to latin name
+            latin_names = System.objects.filter(english_name__icontains=self.params['common_name']).values_list('artname', flat=True)
+            # filter out names not in db
+            resolved_names = self._filter_names(latin_names)
+            # get the english names of species in the db 
+            # from the system table
+            results = System.objects.filter(artname__in=resolved_names).values_list('english_name', flat=True)
         return results
 
         
-class GermanNameAutocompleteHandler(BaseHandler):
+class GermanNameAutocompleteHandler(Abstract_CommonNameAutocompleHandler):
     """
     Query the 'system' table, columns 'deutscher_name', attempt to find entries 
     fitting the string passed to autocomplete. 
@@ -70,7 +96,14 @@ class GermanNameAutocompleteHandler(BaseHandler):
         """Fetch results from database."""
         results = []
         if self.check('common_name'):
-            results = System.objects.filter(deutscher_name__icontains=self.params['common_name']).values_list('deutscher_name', flat=True)
+            # resolve common name to latin name
+            latin_names = System.objects.filter(deutscher_name__icontains=self.params['common_name']).values_list('artname', flat=True)
+            # filter out names not in db
+            resolved_names = self._filter_names(latin_names)
+            logging.info(resolved_names)
+            # get the english names of species in the db 
+            # from the system table
+            results = System.objects.filter(artname__in=resolved_names).values_list('deutscher_name', flat=True)
         return results
         
 class CountriesHandler(BaseHandler):
