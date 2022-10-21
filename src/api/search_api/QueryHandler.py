@@ -16,6 +16,7 @@ class QueryHandler():
     def __init__(self, params):
         # query parameters
         self.params = params
+        logging.info(self.params)
         # the requested language (default 'deutsch')
         if 'language' in self.params and self.params['language']:
             self.language = self.params['language']
@@ -44,14 +45,61 @@ class QueryHandler():
     def _register_all_filters(self):
         # register all filters, one filter for each model field
         for param_name in self.field_list:
-            self._register_filter(param_name, self.filters)
+            if param_name == 'description':
+                self._register_description_filter()
+            if param_name == 'country':
+                self._register_country_filter()
+            else:
+                self._register_filter(param_name)
         # additional filters for species common names
         if 'Deutscher_Name' in self.params:
-            self._register_species_filter('Deutscher_Name', self.filters)
+            self._register_species_filter('Deutscher_Name')
         if 'English_Name' in self.params:
-            self._register_species_filter('English_Name', self.filters)
+            self._register_species_filter('English_Name')
 
-    def _register_species_filter(self, param_name, query):
+    def _register_country_filter(self):
+        """
+        Country names have to be resolved 
+        by first querying the Laender table (e.g. 'Deutschland' -> 'DE').
+        """
+        if 'country' in self.params and self.params['country']:
+            # query Laender table for iso 2 char code of country
+            # (self.language is set in __init__)
+            logging.info(self.language)
+            if self.language == 'deutsch':
+                iso_two_chars = Laender.objects.filter(bundesland=self.params['country']).values_list('iso_two_chars', flat=True)[0]
+            else:
+                # in the Laender table, the country full english name is called 'country'
+                iso_two_chars = Laender.objects.filter(country=self.params['country']).values_list('iso_two_chars', flat=True)[0]
+                
+            # add a filter for the Main table with country iso 2 char code
+            # in the Main table, 'country' is the iso 2 char code
+            self.filters &= Q(country=iso_two_chars)
+        
+    def _register_description_filter(self):
+        """
+        Description filter searches the description and description_en fields,
+        no matter which language is selected, as descriptions are often 
+        in one language only.
+        """
+        q_set = None
+        q_set_de = None
+        if 'description' in self.params:
+            q_set_de = Main.objects.filter(
+                description__icontains=self.params['description'])
+            q_set = q_set_de
+        q_set_en = None
+        if 'description_en' in self.params:
+            q_set_en = Main.objects.filter(
+                description_en__icontains=self.params['description'])
+            q_set = q_set_en
+        # merge if necessary
+        if q_set_de and q_set_en:
+            q_set = q_set_de | q_set_en
+        if q_set:
+            self.filters &= Q(unique_identifier__in=q_set)
+
+    def _register_species_filter(self, param_name):
         """
         Species common names have to be resolved 
         by first querying the System table.
@@ -62,7 +110,7 @@ class QueryHandler():
         # register a new filter with the resolved species name
         self.filters &= Q(species=q_set[0])
         
-    def _register_filter(self, param_name, query):
+    def _register_filter(self, param_name):
         """
         Check that param value is correct, 
         create a Q object and 
@@ -70,6 +118,74 @@ class QueryHandler():
         """
         if param_name in self.params and self.params[param_name]:
             self.filters &= Q(**{param_name:self.params[param_name]})
+
+    def _set_common_name(self, page_obj):
+        """
+        Set common name of species in DE or EN, in all results.
+        Get the common name from table System,
+        either 'deutscher_name' or 'english_name'.
+        """
+        for result in page_obj:
+            q_set = System.objects.filter(
+                               artname=result.species
+                         )
+            species_full = list(q_set.values())
+            if len(species_full) > 0:
+                if self.language == 'english':
+                    result.species_full = species_full[0]['english_name']
+                else:
+                    result.species_full = species_full[0]['deutscher_name']
+        return page_obj
+
+    def _set_country(self, results):
+        """
+        Set full name of country in DE or EN, in all results.
+        Get the country name from table Laender,
+        either 'bundesland' or 'country'.
+        """
+        
+        for result in results:
+            q_set = Laender.objects.filter(
+                               iso_two_chars=result.country
+                         ).values_list('bundesland', flat=True)
+            country_full = list(q_set.values())
+            
+            if (len(country_full) > 0):
+                if self.language == 'english':
+                    result.country_full = country_full[0]['country']
+                else:
+                    result.country_full = country_full[0]['bundesland']
+
+        return results
+
+class DetailsQueryHandler(QueryHandler):
+    """
+    A QueryHandler for paged views. 
+
+    Returns
+    * If results found: A Django QuerySet containing 1 recording metadata with all the fields in the Main model.
+    * If no results found: None
+    """
+
+    def __init__(self, params):
+        super().__init__(params)
+
+    def run(self):
+        """
+        Add filters for given GET parameters.
+        Fetch results from database.
+        """
+        self._register_all_filters()
+        page_obj = None
+        # make sure at least one param was set
+        # so as not to return the whole database
+        if self.filters != Q():            
+            # fetch the results
+            page_obj = Main.objects.filter(self.filters)
+            page_obj = self._set_country(page_obj)
+            page_obj = self._set_common_name(page_obj)
+            
+        return page_obj
 
 
 class PagedQueryHandler(QueryHandler):
@@ -110,43 +226,5 @@ class PagedQueryHandler(QueryHandler):
             
         return page_obj
 
-    def _set_common_name(self, page_obj):
-        """
-        Set common name of species in DE or EN, in all results.
-        Get the common name from table System,
-        either 'deutscher_name' or 'english_name'.
-        """
-        for result in page_obj:
-            q_set = System.objects.filter(
-                               artname=result.species
-                         )
-            species_full = list(q_set.values())
-            if len(species_full) > 0:
-                if self.language == 'english':
-                    result.species_full = species_full[0]['english_name']
-                else:
-                    result.species_full = species_full[0]['deutscher_name']
-        return page_obj
-
-    def _set_country(self, results):
-        """
-        Set full name of country in DE or EN, in all results.
-        Get the country name from table Laender,
-        either 'bundesland' or 'country'.
-        """
-        
-        for result in results.object_list:
-            q_set = Laender.objects.filter(
-                               iso_two_chars=result.country
-                         ).values_list('bundesland', flat=True)
-            country_full = list(q_set.values())
-            
-            if (len(country_full) > 0):
-                if self.language == 'english':
-                    result.country_full = country_full[0]['country']
-                else:
-                    result.country_full = country_full[0]['bundesland']
-
-        return results
 
                 

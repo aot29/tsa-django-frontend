@@ -4,10 +4,10 @@
 {% block content %}
 <div class="container results-wrapper">
     <div class="row">
-        <table class="table table-hover">
+        <table class="table table-hover table-sm">
             <thead">
                 <tr class="table_header_tr">
-                    <th scope="col"><span i18n-key="result_species">Species</span></th>
+                    <th scope="col" class="th-sm"><span i18n-key="result_species">Species</span></th>
                     <th scope="col"><span i18n-key="result_duration">Duration</span></th>
                     <th scope="col"><span i18n-key="result_author">Author</span></th>
                     <th scope="col"><span i18n-key="result_date">Date</span></th>
@@ -88,12 +88,12 @@
         
                     <!-- DETAILS -->
                     <td>
-                        <a href="details.html?unique_identifier={{result.unique_identifier}}">
+                        <a href="showdetails.html?unique_id={{result.unique_identifier}}">
                             {{result.unique_identifier}}
                         </a><br/>
                     <!-- PLAYER -->
                         {% if result.filename %}
-                        <audio src="https://www.tierstimmenarchiv.de/recordings/{{result.filename}}_short.mp3" controls preload="none"/>
+                        <audio class="mini" src="https://www.tierstimmenarchiv.de/recordings/{{result.filename}}_short.mp3" controls preload="none"/>
                         {% endif %}
                     </td>
                 </tr>

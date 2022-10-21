@@ -2,6 +2,7 @@
 /** GUI elements localizations */
 locale = readLocale();
 
+
 // Read locale from URL 
 function readLocale() {
     var url = new URL(window.location);
@@ -17,6 +18,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (locale == "english") {
         $('#language_english').toggleClass('active');
         $('#language_deutsch').toggleClass('active');
+        // set the language hidden field
+        $('#language').val('value', locale)
     }
 });
 

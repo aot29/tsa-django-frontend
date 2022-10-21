@@ -38,7 +38,7 @@ a:hover {
     background-color: white;
     padding: 0 0.7em;
     margin: 0 auto;
-    height: 75px;
+    height: 70px;
 }
 .mfn-header__container {
     background-color: white;
@@ -48,11 +48,14 @@ a:hover {
 .menu_row {
     margin-top: 1rem;
 }
-.search-wrapper, .results-wrapper {
+.search-wrapper, .results-wrapper, .details-wrapper {
     margin-top: 1em;
     padding: 0.5rem 0rem 1rem 0rem;
     background-color: white;
     border-radius: 0.5em;
+}
+.details-wrapper {
+    padding: 1rem;
 }
 .form-outline {
     width: 100%;
@@ -274,11 +277,20 @@ label[disabled="true"] {
     font-size: 1rem;
 }
 
-audio {
+audio.mini {
     filter: sepia(0%) saturate(100%) grayscale(1) contrast(99%) invert(100%);
     width: 200px;
     height: 25px;
 }
-.table tr:hover audio {
+.table tr:hover audio.mini {
     filter: sepia(0%) saturate(100%) grayscale(1) contrast(99%) invert(0%);
+}
+
+audio.maxi {
+    margin-top: 1rem;
+    width: 100%;
+}
+.details_header {
+    display: block;
+    font-weight: 700;    
 }

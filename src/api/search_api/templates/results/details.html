@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container details-wrapper">
+    <!-- PLAYER -->
+    {% if result.filename %}
+    <div class="row audio-wrapper">
+        <div class="col">
+            <audio class="maxi" src="https://www.tierstimmenarchiv.de/recordings/{{result.filename}}_short.mp3" controls preload="metadata"/> 
+        </div>
+    </div>
+    {% endif %}
+    <div class="row">
+        <div class="col-12">
+            {{result.unique_identifier}}
+        </div>
+        <div class="col-12">
+            <h1>{{result.species_full}} (<span class="species">{{result.species}}</span>)</h1>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-4">
+            <p>
+                <!-- RECORDIST -->
+                <span class="details_header" i18n-key="result_author">Author</span>
+                <a href="/search/query.html?author={{result.author}}">{{result.author}}</a>
+            </p><p>
+                <!-- DATE -->
+                <span class="details_header" i18n-key="result_date">Date</span>
+                {% if result.recording_date %}
+                    {{result.recording_date | date:"d.m.Y" }}
+                {% endif %}
+            </p><p>
+                <!-- PLACE -->
+                <span class="details_header" i18n-key="result_place">Place</span>
+                {% if result.locality %}
+                    <a href="/search/query.html?locality={{result.locality}}">{{result.locality}}</a>,
+                {% endif %}
+                {% if result.administrative_area %}
+                    <a href="/search/query.html?administrative_area={{result.administrative_area}}">{{result.administrative_area}}</a>,
+                {% endif %}
+                {% if result.state %}
+                    ({{result.state}}),
+                {% endif %}
+                {% if result.country_full %}
+                    {{result.country_full}}
+                {% endif %}
+            </p>
+        </div>
+        
+        <div class="col-4">
+            <p>
+                <!-- Habitat -->
+                <span class="details_header" i18n-key="search_habitat">Habitat</span>
+                {% if result.habitat %}
+                    {{result.habitat}}
+                {% endif %}
+            </p><p>
+                <!-- Visual ID -->
+                <span class="details_header" i18n-key="visual_id">Visual identification</span>
+                {% if result.visual_identification %}
+                    {{result.visual_identification}}
+                {% endif %}
+            </p><p>
+                <!-- Sex -->
+                <span class="details_header" i18n-key="search_sex">Sex</span>
+                {% if result.sex %}
+                    <span i18n-key="sex_{{result.sex}}"/>
+                {% endif %}
+            </p><p>
+                <!-- Age -->
+                <span class="details_header" i18n-key="search_age">Age</span>
+                {% if result.age %}
+                    <span i18n-key="age_{{result.age}}"/>
+                {% endif %}
+           </p><p>
+               <!-- SOUND TYPE -->
+                <span class="details_header" i18n-key="result_sound_type">Sound</span>
+                {% if result.sound_type %}
+                    {{result.sound_type}}
+                {% endif %}
+            </p><p>
+                <!-- DESCRIPTION -->
+                <span class="details_header" i18n-key="result_description">Description</span>
+                {% if result.description %}
+                    {{result.description}}
+                {% endif %}
+                {% if result.description_en %}
+                    {{result.description_en}}
+                {% endif %}
+            </p>
+            </p><p>
+                <!-- DESCRIPTION -->
+                <span class="details_header" i18n-key="result_notes">Notes</span>
+                {% if result.notes %}
+                    {{result.notes}}
+                {% endif %}
+            </p>
+        </div>
+        <div class="col-4">
+            <p>
+            <!-- EQUIPMENT -->
+                <span class="details_header" i18n-key="search_equipment">Equipment</span>
+                {% if result.recording_equipment %}
+                    {{result.recording_equipment}}
+                {% endif %}
+            </p><p>
+            <!-- COLLECTION -->
+                <span class="details_header" i18n-key="search_collection">Collection</span>
+                {% if result.collection %}
+                    {{result.collection}}
+                {% endif %}
+            </p><p>
+            <!-- TYPE -->
+                <span class="details_header" i18n-key="search_recording_type">Recording type</span>
+                {% if result.sound_type %}
+                    <span i18n-key="search_recording_type_{{result.sound_type}}"/>
+                {% endif %}
+            </p><p>
+            <!-- QUALITY -->
+                <span class="details_header" i18n-key="search_sound_quality">Sound quality</span>
+                {% if result.sound_quality %}
+                    {{result.sound_quality}}
+                {% endif %}
+            </p><p>
+            <!-- LICENSE -->
+                <span class="details_header" i18n-key="search_license">Terms of use</span>
+                {% if result.usage_permission %}
+                    {{result.usage_permission}}
+                {% endif %}
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock content %}

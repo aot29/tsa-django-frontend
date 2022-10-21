@@ -1,46 +1,10 @@
 import logging
 from django.shortcuts import render
 from django.http import JsonResponse
-from .QueryHandler import QueryHandler, PagedQueryHandler
+from .QueryHandler import QueryHandler, PagedQueryHandler, DetailsQueryHandler
 
 logging.basicConfig(level='INFO')
 
-def query_json(request):
-    """
-    Query the recordings database. 
-    Get a list of entries corresponding to the GET parameters.
-    The GET parameters are called the same as the fields in the model.
-    Unknown parameters (e.g. with a typo) are ignored.
-    
-    Example: 
-        http://localhost:8000/search/query.json?species=Accipiter%20gentilis&locality=Oberholz
-
-    Returns response in JSON format:
-    * If results found: JSON of recordings metadata with all the fields in the Main model.
-    * If no parameters are given: returns {"Warning": "empty set"}
-    * If no results: {"Warning": "empty set"}        
-    """
-    try:
-        # put GET parameters in a dict
-        params = dict(request.GET.items())
-
-        if _params_empty(params):
-            # return empty form
-            return JsonResponse({'Warning': 'no search parameters found'})
-
-        # pass the parameters to a query handler object, run the query
-        handler = QueryHandler(params)
-        results = handler.run()
-        
-        # serialize the results as JSON
-        if len(results) > 0:
-            return JsonResponse(list(results.values()), safe=False)
-        else:
-            return JsonResponse({'Warning': 'empty set'})
-
-    except Exception as error:
-        logging.exception(error)
-        return JsonResponse({'Error': str(error)})
 
 def query_html(request):
     """
@@ -77,15 +41,19 @@ def query_html(request):
                 context = {'results': results}
                 # return results HTML
                 return render(request, 'results/list.html', context)
+            # if the only parameter is language, return search form
+            elif len(params)==1 and 'language' in params:
+                return render(request, 'search/search.html', None)
+            # no results: return search form and warning
             else:
-                # return HTML form and warning
                 return render(request, 'search/search.html', {'warning': 'empty_set'})
 
     except Exception as error:
         logging.exception(error)
         return render(request, 'search/search.html', {'error': 'Server-side error'})
 
-def showdetails_json(request):
+
+def showdetails_html(request):
     """
     Show details of a single recording identified by unique_id, passed as GET parameter. 
     Any other GET parameters are ignored.
@@ -104,19 +72,21 @@ def showdetails_json(request):
         params = dict({'unique_identifier': request.GET['unique_id']})
 
         # pass the parameters to a query handler object, run the query
-        handler = QueryHandler(params)
+        handler = DetailsQueryHandler(params)
         results = handler.run()
         
-        # serialize the results as JSON
-        if len(results) > 0:
-            return JsonResponse(results, safe=False)
+        # serialize the results as HTML
+        if results:
+            context = {'result': results[0]}
+            # return results HTML
+            return render(request, 'results/details.html', context)
+        # no results: return search form and warning
         else:
-            return JsonResponse({'warning': 'empty_set'})
+            return render(request, 'search/search.html', {'warning': 'empty_set'})
         
     except Exception as error:
         logging.exception(error)
-        return JsonResponse({'error': str(error)})
-
+        return render(request, 'search/search.html', {'error': 'Server-side error'})
     
 def _params_empty(params):
     """Checks if params list is empty or contains no values."""
