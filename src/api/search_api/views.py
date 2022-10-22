@@ -77,7 +77,9 @@ def showdetails_html(request):
         
         # serialize the results as HTML
         if results:
-            context = {'result': results[0]}
+            context = {
+                'result': results[0]
+            }
             # return results HTML
             return render(request, 'results/details.html', context)
         # no results: return search form and warning

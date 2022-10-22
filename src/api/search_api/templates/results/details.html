@@ -16,7 +16,14 @@
             {{result.unique_identifier}}
         </div>
         <div class="col-12">
-            <h1>{{result.species_full}} (<span class="species">{{result.species}}</span>)</h1>
+            <h1>{{result.species_full}} 
+            <span class="species">(
+            {% if result.subspecies %}
+                <a href="/search/query.html?species={{result.species}}&subspecies={{result.subspecies}}">{{result.species}} {{result.subspecies}}</a>
+            {% else %}
+                <a href="/search/query.html?species={{result.species}}">{{result.species}}</a>
+            {% endif %}
+            )</span></h1>
         </div>
     </div>
     <div class="row">
@@ -26,59 +33,100 @@
                 <span class="details_header" i18n-key="result_author">Author</span>
                 <a href="/search/query.html?author={{result.author}}">{{result.author}}</a>
             </p><p>
+            <!-- COLLECTION -->
+                <span class="details_header" i18n-key="search_collection">Collection</span>
+                {% if result.collection %}
+                    {{result.collection}}
+                {% else %} - 
+                {% endif %}
+            </p><p>
                 <!-- DATE -->
                 <span class="details_header" i18n-key="result_date">Date</span>
                 {% if result.recording_date %}
                     {{result.recording_date | date:"d.m.Y" }}
+                {% else %} - 
+                {% endif %}
+            </p><p>
+                <!-- TIME -->
+                <span class="details_header" i18n-key="details_time">Time</span>
+                {% if result.recording_time %}
+                    {{result.recording_time | time:"H:i:s" }}
+                {% else %} - 
+                {% endif %}
+            </p><p>
+                <!-- WEATHER -->
+                <span class="details_header" i18n-key="weather">Weather</span>
+                {% if result.weather %}
+                    {{result.weather}}
+                {% else %} - 
+                {% endif %}
+            </p><p>
+                <!-- Habitat -->
+                <span class="details_header" i18n-key="search_habitat">Habitat</span>
+                {% if result.habitat %}
+                    {{result.habitat}}
+                {% else %} - 
                 {% endif %}
             </p><p>
                 <!-- PLACE -->
                 <span class="details_header" i18n-key="result_place">Place</span>
+                {% if result.scenic_area %}
+                    {{result.scenic_area}}
+                {% endif %}
                 {% if result.locality %}
                     <a href="/search/query.html?locality={{result.locality}}">{{result.locality}}</a>,
+                {% else %} - 
                 {% endif %}
                 {% if result.administrative_area %}
                     <a href="/search/query.html?administrative_area={{result.administrative_area}}">{{result.administrative_area}}</a>,
+                {% else %} - 
                 {% endif %}
                 {% if result.state %}
-                    ({{result.state}}),
+                    {{result.state}},
+                {% else %} - 
                 {% endif %}
                 {% if result.country_full %}
                     {{result.country_full}}
+                {% else %} - 
+                {% endif %}
+            </p><p>
+                <!-- COORDINATES -->
+                <span class="details_header" i18n-key="details_coords">Coordinates</span>
+                <span class="details_subheader" i18n-key="details_longitude">Longitude</span>
+                {% if result.longitude %}
+                    {{result.longitude }}
+                {% else %} - 
+                {% endif %}
+                <br/>
+                <span class="details_subheader" i18n-key="details_latitude">Latitude</span>
+                {% if result.latitude %}
+                    {{result.latitude }}
+                {% else %} - 
                 {% endif %}
             </p>
         </div>
         
         <div class="col-4">
             <p>
-                <!-- Habitat -->
-                <span class="details_header" i18n-key="search_habitat">Habitat</span>
-                {% if result.habitat %}
-                    {{result.habitat}}
-                {% endif %}
-            </p><p>
-                <!-- Visual ID -->
-                <span class="details_header" i18n-key="visual_id">Visual identification</span>
-                {% if result.visual_identification %}
-                    {{result.visual_identification}}
+                <!-- Age -->
+                <span class="details_header" i18n-key="search_age">Age</span>
+                {% if result.age %}
+                    <span i18n-key="age_{{result.age}}"/>
+                {% else %} - 
                 {% endif %}
             </p><p>
                 <!-- Sex -->
                 <span class="details_header" i18n-key="search_sex">Sex</span>
                 {% if result.sex %}
                     <span i18n-key="sex_{{result.sex}}"/>
-                {% endif %}
-            </p><p>
-                <!-- Age -->
-                <span class="details_header" i18n-key="search_age">Age</span>
-                {% if result.age %}
-                    <span i18n-key="age_{{result.age}}"/>
+                {% else %} - 
                 {% endif %}
            </p><p>
                <!-- SOUND TYPE -->
                 <span class="details_header" i18n-key="result_sound_type">Sound</span>
                 {% if result.sound_type %}
                     {{result.sound_type}}
+                {% else %} - 
                 {% endif %}
             </p><p>
                 <!-- DESCRIPTION -->
@@ -91,10 +139,32 @@
                 {% endif %}
             </p>
             </p><p>
-                <!-- DESCRIPTION -->
+                <!-- NOTES -->
                 <span class="details_header" i18n-key="result_notes">Notes</span>
                 {% if result.notes %}
                     {{result.notes}}
+                {% else %} - 
+                {% endif %}
+            </p><p>
+                <!-- BACKGROUND -->
+                <span class="details_header" i18n-key="background_species">Background species</span>
+                {% if result.background_species %}
+                    {{result.background_species}}
+                {% else %} - 
+                {% endif %}
+            </p><p>
+                <!-- Visual ID -->
+                <span class="details_header" i18n-key="visual_id">Visual identification</span>
+                {% if result.visual_identification %}
+                    <i class="fa fa-check"></i>
+                {% else %} - 
+                {% endif %}
+            </p><p>
+                <!-- SPECIMEN -->
+                <span class="details_header" i18n-key="specimen">Specimen</span>
+                {% if result.specimen %}
+                    {{result.specimen}}
+                {% else %} - 
                 {% endif %}
             </p>
         </div>
@@ -104,33 +174,100 @@
                 <span class="details_header" i18n-key="search_equipment">Equipment</span>
                 {% if result.recording_equipment %}
                     {{result.recording_equipment}}
-                {% endif %}
-            </p><p>
-            <!-- COLLECTION -->
-                <span class="details_header" i18n-key="search_collection">Collection</span>
-                {% if result.collection %}
-                    {{result.collection}}
+                {% else %} - 
                 {% endif %}
             </p><p>
             <!-- TYPE -->
                 <span class="details_header" i18n-key="search_recording_type">Recording type</span>
                 {% if result.sound_type %}
                     <span i18n-key="search_recording_type_{{result.sound_type}}"/>
+                {% else %} - 
                 {% endif %}
             </p><p>
             <!-- QUALITY -->
                 <span class="details_header" i18n-key="search_sound_quality">Sound quality</span>
                 {% if result.sound_quality %}
-                    {{result.sound_quality}}
+                    {{result.sound_quality|upper}}
+                {% else %} - 
                 {% endif %}
             </p><p>
             <!-- LICENSE -->
                 <span class="details_header" i18n-key="search_license">Terms of use</span>
                 {% if result.usage_permission %}
                     {{result.usage_permission}}
+                {% else %} - 
+                {% endif %}
+            </p><p>
+            <!-- TAPE -->
+                <span class="details_header" i18n-key="tape">Tape</span>
+                <span class="details_subheader" i18n-key="tape_identifier">Identifier</span>
+                {% if result.tape_identifier %}
+                    {{result.tape_identifier}}
+                {% else %} - 
+                {% endif %}
+                <br/>
+                <span class="details_subheader" i18n-key="tape_number">Number</span>
+                {% if result.tape_number %}
+                    {{result.tape_number}}
+                {% else %} - 
+                {% endif %}
+                <br/>
+                <span class="details_subheader" i18n-key="tape_speed">Speed</span>
+                {% if result.tape_speed %}
+                    {{result.tape_speed}}
+                {% else %} - 
+                {% endif %}
+            </p><p>
+                <span class="details_header" i18n-key="recording">Recording</span>
+                <span class="details_subheader" i18n-key="recording_number">Recording number</span>
+                {% if result.recording_number %}
+                    {{result.recording_number}}
+                {% else %} - 
+                {% endif %}
+                <br/>
+                <span class="details_subheader" i18n-key="track">Track</span>
+                {% if result.track %}
+                    {{result.track}}
+                {% else %} - 
+                {% endif %}
+                <br/>
+                <span class="details_subheader" i18n-key="start_position">Start</span>
+                {% if result.start_position %}
+                    {{result.start_position|time:"H:i:s"}}
+                {% else %} - 
+                {% endif %}
+                -
+                <span class="details_subheader" i18n-key="end_position">End</span>
+                {% if result.end_position %}
+                    {{result.end_position|time:"H:i:s"}}
+                {% else %} - 
+                {% endif %}
+                <br/>
+                <span class="details_subheader" i18n-key="duration">Duration</span>
+                {% if result.duration %}
+                    {{result.duration|time:"H:i:s"}}
+                {% else %} - 
+                {% endif %}
+                <br/>
+                <span class="details_subheader" i18n-key="sample_rate">Sample rate</span>
+                {% if result.sample_rate %}
+                    {{result.sample_rate}}
+                {% else %} - 
+                {% endif %}
+                <br/>
+                <span class="details_subheader" i18n-key="bit_depth">Bit depth</span>
+                {% if result.bit_depth %}
+                    {{result.bit_depth}}
+                {% else %} - 
                 {% endif %}
             </p>
+            
         </div>
     </div>
+    <div class="row-12">
+        <a href="{{ request.META.HTTP_REFERER }}">
+            <i class="fas fa-backward"></i>
+            <span i18n-key="back_to_list">Back to results list</span>
+        </a>
 </div>
 {% endblock content %}

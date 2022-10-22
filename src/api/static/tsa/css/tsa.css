@@ -263,6 +263,9 @@ label[disabled="true"] {
     font-style: italic;
     white-space: nowrap;
 }
+h1 .species {
+    font-size: 70%;
+}
 .results-wrapper .date {
     white-space: nowrap;
 }
@@ -293,4 +296,7 @@ audio.maxi {
 .details_header {
     display: block;
     font-weight: 700;    
+}
+.details_subheader {
+    font-style: italic;
 }
