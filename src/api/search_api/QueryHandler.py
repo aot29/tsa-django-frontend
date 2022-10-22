@@ -16,12 +16,13 @@ class QueryHandler():
     def __init__(self, params):
         # query parameters
         self.params = params
-        logging.info(self.params)
+
         # the requested language (default 'deutsch')
         if 'language' in self.params and self.params['language']:
             self.language = self.params['language']
         else:
             self.language = 'deutsch'            
+
         # a concatenation of filters
         self.filters = Q()
         # list all the fields in the Main model

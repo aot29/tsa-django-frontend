@@ -70,6 +70,8 @@ def showdetails_html(request):
     try:
         # put requested unique_id in the params dict
         params = dict({'unique_identifier': request.GET['unique_id']})
+        if 'language' in request.GET:
+            params['language'] = request.GET['language']
 
         # pass the parameters to a query handler object, run the query
         handler = DetailsQueryHandler(params)

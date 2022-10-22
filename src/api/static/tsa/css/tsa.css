@@ -298,5 +298,9 @@ audio.maxi {
     font-weight: 700;    
 }
 .details_subheader {
+    font-weight: bold;
+    margin-left: 1rem;
+}
+.details_warning {
     font-style: italic;
 }
