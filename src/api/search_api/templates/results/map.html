@@ -1,0 +1,36 @@
+<!--
+see 
+https://medium.com/@nargessmi87/how-to-embede-open-street-map-in-a-webpage-like-google-maps-8968fdad7fe4
+
+see
+https://leafletjs.com/
+-->
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'leaflet.css' %}" />
+
+<div id="map" style="width:400px; height:300px;"></div>
+
+<script src="{% static 'leaflet.js' %}"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    // Creating map options
+    var mapOptions = {
+        center: [{{result.latitude }}, {{result.longitude }}],
+        zoom: 10
+    }
+     
+    // Creating a map object
+    var map = new L.map('map', mapOptions);
+     
+    // Creating a Layer object
+    var layer = new L.TileLayer('http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png');
+     
+    // Adding layer to the map
+    map.addLayer(layer);
+    
+    // add marker
+    L.marker([{{result.latitude }}, {{result.longitude }}]).addTo(map)
+});
+</script>

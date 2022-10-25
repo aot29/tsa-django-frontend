@@ -130,6 +130,7 @@ STATICFILES_DIRS = [
     os.path.join(STATIC_ROOT, 'tsa/'),
     os.path.join(STATIC_ROOT, 'jQuery/'),
     os.path.join(STATIC_ROOT, 'fontawesome/'),
+    os.path.join(STATIC_ROOT, 'leaflet/'),
 ]
 
 # Default primary key field type

@@ -15,23 +15,25 @@
         <div class="col-12">
             {{result.unique_identifier}}
         </div>
+    </div>
+    <div class="row">
         <div class="col-12">
             <h1>{{result.species_full}} 
             <span class="species">(
             {% if result.subspecies %}
-                <a href="/search/query.html?species={{result.species}}&subspecies={{result.subspecies}}">{{result.species}} {{result.subspecies}}</a>
+                {{result.species}} {{result.subspecies}}
             {% else %}
-                <a href="/search/query.html?species={{result.species}}">{{result.species}}</a>
+                {{result.species}}
             {% endif %}
             )</span></h1>
         </div>
     </div>
     <div class="row">
-        <div class="col-4">
+        <div class="col-2">
             <p>
                 <!-- RECORDIST -->
                 <span class="details_header" i18n-key="result_author">Author</span>
-                <a href="/search/query.html?author={{result.author}}">{{result.author}}</a>
+                {{result.author}}
             </p><p>
             <!-- COLLECTION -->
                 <span class="details_header" i18n-key="search_collection">Collection</span>
@@ -67,42 +69,9 @@
                     {{result.habitat}}
                 {% else %} <span i18n-key="not_specified" class="details_warning"/>
                 {% endif %}
-            </p><p>
-                <!-- PLACE -->
-                <span class="details_header" i18n-key="result_place">Place</span>
-                {% if result.scenic_area %}
-                    {{result.scenic_area}}
-                {% endif %}
-                {% if result.locality %}
-                    <a href="/search/query.html?locality={{result.locality}}">{{result.locality}}</a>,
-                {% endif %}
-                {% if result.administrative_area %}
-                    <a href="/search/query.html?administrative_area={{result.administrative_area}}">{{result.administrative_area}}</a>,
-                {% endif %}
-                {% if result.state %}
-                    {{result.state}},
-                {% endif %}
-                {% if result.country_full %}
-                    {{result.country_full}}
-                {% endif %}
-            </p><p>
-                <!-- COORDINATES -->
-                <span class="details_header" i18n-key="details_coords">Coordinates</span>
-                <span class="details_subheader" i18n-key="details_longitude">Longitude</span>
-                {% if result.longitude %}
-                    {{result.longitude }}
-                {% else %} - 
-                {% endif %}
-                <br/>
-                <span class="details_subheader" i18n-key="details_latitude">Latitude</span>
-                {% if result.latitude %}
-                    {{result.latitude }}
-                {% else %} - 
-                {% endif %}
             </p>
-        </div>
-        
-        <div class="col-4">
+        </div>        
+        <div class="col-2">
             <p>
                 <!-- Age -->
                 <span class="details_header" i18n-key="search_age">Age</span>
@@ -164,7 +133,7 @@
                 {% endif %}
             </p>
         </div>
-        <div class="col-4">
+        <div class="col-3">
             <p>
             <!-- EQUIPMENT -->
                 <span class="details_header" i18n-key="search_equipment">Equipment</span>
@@ -221,18 +190,12 @@
                 {% else %} <span i18n-key="not_specified" class="details_warning"/> 
                 {% endif %}
                 <br/>
-                <span class="details_subheader" i18n-key="track">Track</span>
-                {% if result.track %}
-                    {{result.track}}
-                {% else %} <span i18n-key="not_specified" class="details_warning"/> 
-                {% endif %}
-                <br/>
                 <span class="details_subheader" i18n-key="start_position">Start</span>
                 {% if result.start_position %}
                     {{result.start_position|time:"H:i:s"}}
                 {% else %} <span i18n-key="not_specified" class="details_warning"/> 
                 {% endif %}
-                -
+                <br/>
                 <span class="details_subheader" i18n-key="end_position">End</span>
                 {% if result.end_position %}
                     {{result.end_position|time:"H:i:s"}}
@@ -257,7 +220,45 @@
                 {% else %} <span i18n-key="not_specified" class="details_warning"/> 
                 {% endif %}
             </p>
-            
+        </div>
+        <div class="col-5">
+                <!-- PLACE -->
+                <span class="details_header" i18n-key="result_place">Place</span>
+                {% if result.scenic_area %}
+                    {{result.scenic_area}}
+                {% endif %}
+                {% if result.locality %}
+                    {{result.locality}},
+                {% endif %}
+                {% if result.administrative_area %}
+                    {{result.administrative_area}},
+                {% endif %}
+                {% if result.state %}
+                    {{result.state}},
+                {% endif %}
+                {% if result.country_full %}
+                    {{result.country_full}}
+                {% endif %}
+            </p><p>
+                <!-- MAP -->
+                {% if result.longitude and result.latitude %}
+                    {% include "results/map.html" %}
+                {% endif %}
+            </p><p>
+                <!-- COORDINATES -->
+                <span class="details_header" i18n-key="details_coords">Coordinates</span>
+                <span class="details_subheader" i18n-key="details_longitude">Longitude</span>
+                {% if result.longitude %}
+                    {{result.longitude }}
+                {% else %} - 
+                {% endif %}
+                <br/>
+                <span class="details_subheader" i18n-key="details_latitude">Latitude</span>
+                {% if result.latitude %}
+                    {{result.latitude }}
+                {% else %} - 
+                {% endif %}
+            </p>
         </div>
     </div>
     <div class="row-12">
