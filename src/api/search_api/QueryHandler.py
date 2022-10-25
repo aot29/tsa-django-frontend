@@ -17,11 +17,23 @@ class QueryHandler():
         # query parameters
         self.params = params
 
+        # the requested order (default by species)
+        if 'order_by' in self.params:
+            self.order = self.params['order_by']
+        else:
+            self.order = 'species'
+
+        # the requested sorting direction
+        if 'sort' in self.params:
+            if self.params['sort'] == 'desc':
+                self.order = '-' + self.order
+
         # the requested language (default 'deutsch')
         if 'language' in self.params and self.params['language']:
             self.language = self.params['language']
         else:
-            self.language = 'deutsch'            
+            self.language = 'deutsch'
+        
 
         # a concatenation of filters
         self.filters = Q()
@@ -39,8 +51,7 @@ class QueryHandler():
         # so as not to return the whole database
         if self.filters != Q():            
             # fetch the results
-            q_set = Main.objects.filter(self.filters)
-            
+            q_set = Main.objects.filter(self.filters).order_by(self.order)
         return q_set
 
     def _register_all_filters(self):
@@ -48,10 +59,11 @@ class QueryHandler():
         for param_name in self.field_list:
             if param_name == 'description':
                 self._register_description_filter()
-            if param_name == 'country':
+            elif param_name == 'country':
                 self._register_country_filter()
             else:
                 self._register_filter(param_name)
+
         # additional filters for species common names
         if 'Deutscher_Name' in self.params:
             self._register_species_filter('Deutscher_Name')
@@ -66,7 +78,6 @@ class QueryHandler():
         if 'country' in self.params and self.params['country']:
             # query Laender table for iso 2 char code of country
             # (self.language is set in __init__)
-            logging.info(self.language)
             if self.language == 'deutsch':
                 iso_two_chars = Laender.objects.filter(bundesland=self.params['country']).values_list('iso_two_chars', flat=True)[0]
             else:
@@ -76,30 +87,20 @@ class QueryHandler():
             # add a filter for the Main table with country iso 2 char code
             # in the Main table, 'country' is the iso 2 char code
             self.filters &= Q(country=iso_two_chars)
-        
+
+
     def _register_description_filter(self):
         """
         Description filter searches the description and description_en fields,
         no matter which language is selected, as descriptions are often 
         in one language only.
         """
-        q_set = None
-        q_set_de = None
         if 'description' in self.params:
-            q_set_de = Main.objects.filter(
-                description__icontains=self.params['description'])
-            q_set = q_set_de
-        q_set_en = None
-        if 'description_en' in self.params:
-            q_set_en = Main.objects.filter(
-                description_en__icontains=self.params['description'])
-            q_set = q_set_en
-        # merge if necessary
-        if q_set_de and q_set_en:
-            q_set = q_set_de | q_set_en
-        if q_set:
-            self.filters &= Q(unique_identifier__in=q_set)
-
+            if self.language == 'english':
+                self.filters &= Q(description_en__icontains=self.params['description'])
+            else:
+                self.filters &= Q(description_en__icontains=self.params['description'])
+        
     def _register_species_filter(self, param_name):
         """
         Species common names have to be resolved 
@@ -212,6 +213,7 @@ class PagedQueryHandler(QueryHandler):
         """
         Add filters for given GET parameters.
         Fetch results from database.
+        Overrides method in parent class
         """
         self._register_all_filters()
         page_obj = None
@@ -219,7 +221,7 @@ class PagedQueryHandler(QueryHandler):
         # so as not to return the whole database
         if self.filters != Q():            
             # fetch the results
-            q_set = Main.objects.filter(self.filters)
+            q_set = Main.objects.filter(self.filters).order_by(self.order)
             paginator = Paginator(q_set, self.results_per_page)
             page_obj = paginator.get_page(self.page_number)
             page_obj = self._set_country(page_obj)

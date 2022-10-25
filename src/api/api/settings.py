@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-v1-+23em0j^wo@gkqwb_6y86r$+#%ini#17%bu502kxp5j%o#(
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['localhost', 'tierstimmenarchiv.de']
 
 
 # Application definition

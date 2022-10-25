@@ -288,7 +288,15 @@ audio.mini {
 .table tr:hover audio.mini {
     filter: sepia(0%) saturate(100%) grayscale(1) contrast(99%) invert(0%);
 }
-
+.table th {
+    white-space: nowrap;
+}
+.table th {
+    color: #666;
+}
+.table th.sortable a, .table th.sortable i {
+    color: black;
+}
 audio.maxi {
     margin-top: 1rem;
     width: 100%;

@@ -48,6 +48,26 @@ http://localhost:8000/search/query.html
 JSON API
 http://localhost:8000/search/showdetails.json?unique_id=TSA:Accipiter_gentilis_CoMC_28_3_1
 
+## Deploy
+The image contains a copy of the ./src and ./settings dirs, 
+so if you edited those, rebuild the image: 
+`docker build -t tsa-django-frontend .`
+
+Login to Harbor in Docker:
+* Open https://docker-registry.naturkundemuseum.berlin/
+* Under your name, select profile
+* Copy the OICD secret by clicking on the copy icon
+On the command line, do
+
+`docker login -u your.name docker-registry.naturkundemuseum.berlin`
+
+When prompted for a password, paste the OICD secret.
+
+Push the new image to MfN Harbour 
+```
+docker tag tsa-django-frontend:latest docker-registry.naturkundemuseum.berlin/tsa/tsa-django-frontend:latest
+docker push docker-registry.naturkundemuseum.berlin/tsa/tsa-django-frontend:latest
+
 ## Extra: re-create the Django app
 The Django app is mounted by docker-compose from the directory ./src 
 in the Git repository.

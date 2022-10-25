@@ -4,19 +4,19 @@
 {% block content %}
 <div class="container results-wrapper">
     <div class="row">
-        <table class="table table-hover table-sm">
+        <table class="table table-hover table-sm" id="results_table">
             <thead">
                 <tr class="table_header_tr">
-                    <th scope="col" class="th-sm"><span i18n-key="result_species">Species</span></th>
-                    <th scope="col"><span i18n-key="result_duration">Duration</span></th>
-                    <th scope="col"><span i18n-key="result_author">Author</span></th>
-                    <th scope="col"><span i18n-key="result_date">Date</span></th>
-                    <th scope="col"><span i18n-key="result_place">Place</span></th>
-                    <th scope="col"><span i18n-key="result_country">Country</span></th>
-                    <th scope="col"><span i18n-key="result_sound_type">Sound</span></th>
-                    <th scope="col"><span i18n-key="result_description">Description</span></th>
-                    <th scope="col"><span i18n-key="result_digital">Digital</span></th>
-                    <th scope="col"><span i18n-key="result_details">Details</span></th>
+                    <th scope="col" class="sortable" id="th_species"><span i18n-key="result_species">Species</span></th>
+                    <th scope="col" class="sortable" id="th_duration"><span i18n-key="result_duration">Duration</span></th>
+                    <th scope="col" class="sortable" id="th_author"><span i18n-key="result_author">Author</span></th>
+                    <th scope="col" class="sortable" id="th_recording_date"><span i18n-key="result_date">Date</span></th>
+                    <th scope="col" class="sortable" id="th_locality"><span i18n-key="result_place">Place</span></th>
+                    <th scope="col" class="sortable" id="th_country"><span i18n-key="result_country">Country</span></th>
+                    <th scope="col" class="sortable" id="th_sound_type"><span i18n-key="result_sound_type">Sound</span></th>
+                    <th scope="col" id="th_description"><span i18n-key="result_description">Description</span></th>
+                    <th scope="col" id="th_digital"><span i18n-key="result_digital">Digital</span></th>
+                    <th scope="col" id="th_details"><span i18n-key="result_details">Details</span></th>
                 </tr>
             </thead>
             <tbody>
@@ -24,13 +24,13 @@
                 <tr>
                     <!-- SPECIES -->
                     <td class="species">
-                        <a href="/search/query.html?species={{result.species}}">{{result.species_full}}</a><br/>
-                        (<span class="species">{{result.species}}</span>)
+                        <a href="/search/query.html?species={{result.species}}"><span class="species">{{result.species}}</span></a><br/>
+                        ({{result.species_full}})
                     </td>
                     
                     <!-- DURATION -->
                     <td>
-                        {{result.duration|time:"H:i:s"}}
+                        {{result.duration|time:"H:i:s"}}                        
                     </td>
 
                     <!-- RECORDIST -->
@@ -41,7 +41,7 @@
                     <!-- DATE -->
                     <td class="date">
                         {% if result.recording_date %}
-                            {{result.recording_date | date:"d.m.Y" }}
+                            {{result.recording_date|date:'d M Y'}}
                         {% endif %}
                     </td>
 
@@ -60,9 +60,7 @@
                     
                     <!-- COUNTRY -->
                     <td>
-                        {% if result.country_full %}
-                            {{result.country_full}}
-                        {% endif %}
+                        {{result.country_full}}
                     </td>                
         
                     <!-- SOUND -->

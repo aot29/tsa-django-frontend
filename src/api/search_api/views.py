@@ -38,7 +38,7 @@ def query_html(request):
  
             # serialize the results as HTML
             if results:
-                context = {'results': results}
+                context = {'results': results, 'locale': 'de'}
                 # return results HTML
                 return render(request, 'results/list.html', context)
             # if the only parameter is language, return search form

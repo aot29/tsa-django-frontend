@@ -2,7 +2,6 @@
 /** GUI elements localizations */
 locale = readLocale();
 
-
 // Read locale from URL 
 function readLocale() {
     var url = new URL(window.location);
@@ -104,3 +103,54 @@ document.addEventListener("DOMContentLoaded", () => {
     last_url.searchParams.set('page', $('#num_pages').val());
     $('#last_page_link').attr('href', last_url)
 });
+
+/* ORDER results table*/
+document.addEventListener("DOMContentLoaded", () => {
+    if ( $('#results_table')) {
+        var url = new URL(window.location);
+
+        // get the 'order' param
+        var order = url.searchParams.get('order_by');
+        if (!order)
+            order = 'species';
+            
+        // get the 'sort' param
+        var sort = url.searchParams.get('sort');
+        if (!sort)
+            sort = 'asc';
+               
+        // add links to header, but only to those with class 'sortable'
+        $('#results_table th.sortable').each(
+            function(i) {
+                // get the order out of the th id,
+                // e.g. get the 'species' out of id="th_species"
+                var th_order = $('#results_table th')[i].id.split('th_', 2)[1]
+
+                // make a new url with the order param corresponding to the header
+                var url = new URL(window.location);
+                url.searchParams.set('order_by', th_order);
+
+                // if the table is already ordered by this th, 
+                // inverse the sorting, else sort is 'asc' by default
+                var th_sort = 'asc';
+                if (th_order == order) {
+                    if (sort == 'asc') th_sort='desc';
+                console.log(th_sort)
+                }
+                url.searchParams.set('sort', th_sort);
+
+                // add link to th
+                var inner = $('#results_table th')[i].innerHTML;
+                inner = `<a href="${url.href}">${inner}</a>`;
+                $('#results_table th')[i].innerHTML = inner;
+        });
+
+        // add an arrow to the header
+        var arrow_fas = 'fa-long-arrow-up'; // fontawesome class
+        if (sort == 'desc')
+            arrow_fas = 'fa-long-arrow-down';
+        var arrow = `<i class="fa ${arrow_fas}" aria-hidden="true"></i>`;
+        $(`#th_${order}`).html($(`#th_${order}`).html() + '&nbsp;' + arrow);
+    }
+});
+
