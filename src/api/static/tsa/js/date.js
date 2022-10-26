@@ -4,9 +4,11 @@
 Set dates for year slider.
 */
 document.addEventListener("DOMContentLoaded", () => {
-    if ($('#fromSlider') & $('#toSlider')) {
+    if ($('#fromSlider') != null && $('#toSlider') != null) {
         var max = new Date().getFullYear();
         $('#fromSlider').attr('max', max);
+        $('#toInput').attr('max', max);
+        $('#toInput').attr('value', max);
         $('#toSlider').attr('max', max);
         $('#toSlider').attr('value', max);
     }
@@ -88,7 +90,7 @@ function setToggleAccessible(currentTarget) {
   }
 }
 document.addEventListener("DOMContentLoaded", () => {
-    if ($('#fromSlider') & $('#toSlider') & $('#fromInput') & $('#toInput')) {
+    if ($('#fromSlider') != null && $('#toSlider') != null && $('#fromInput') != null && $('#toInput') != null) {
         const fromSlider = document.querySelector('#fromSlider');
         const toSlider = document.querySelector('#toSlider');
         const fromInput = document.querySelector('#fromInput');

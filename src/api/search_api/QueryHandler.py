@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import logging
+from datetime import datetime
 from search_api.models import Main, Laender, System
 from django.db.models import Q
 from django.core.paginator import Paginator
@@ -33,7 +34,6 @@ class QueryHandler():
             self.language = self.params['language']
         else:
             self.language = 'deutsch'
-        
 
         # a concatenation of filters
         self.filters = Q()
@@ -61,8 +61,19 @@ class QueryHandler():
                 self._register_description_filter()
             elif param_name == 'country':
                 self._register_country_filter()
+            elif param_name == 'has_coords':
+                self._register_has_coords_filter()
             else:
                 self._register_filter(param_name)
+
+        #########################################
+        # some filters do not map to model fields
+
+        # additional filters for date ranges
+        if 'from_year' in self.params:
+            self._register_year_filter()
+        if 'to_year' in self.params:
+            pass # handled by register_year_filter
 
         # additional filters for species common names
         if 'Deutscher_Name' in self.params:
@@ -70,6 +81,21 @@ class QueryHandler():
         if 'English_Name' in self.params:
             self._register_species_filter('English_Name')
 
+    def _register_year_filter(self):
+        if 'from_year' in self.params and 'to_year' in self.params:
+            from_date = datetime(int(self.params['from_year']), 1, 1)
+            self.filters &= Q(recording_date__gte=from_date) 
+            to_date = datetime(int(self.params['to_year']), 12, 31)
+            self.filters &= Q(recording_date__lte=to_date) 
+
+    def _register_has_coords_filter(self):
+        """
+        Geo coordinates are present.
+        """
+        if 'has_coords' in self.params and self.params['has_coords'] == True:
+            self.filters &= Q(latitude__isnull=False) 
+            self.filters &= Q(longitude__isnull=False)
+        
     def _register_country_filter(self):
         """
         Country names have to be resolved 

@@ -18,7 +18,19 @@
 </div>
 <div class="collapse" id="collapseObservation">
     <div class="row">
-        <div class="col-5">        
+        <div class="col-4">        
+            <!-- RECORDIST -->
+            <label for="search_recordist" i18n-key="search_recordist">Recordist</label>
+            <input type="search" id="search_recordist" name="author" class="form-control" autocomplete="off" />
+            <br/>
+            
+            <!-- Visual ID -->
+            <input id="search_visual_id" type="checkbox" value="visual_id" />
+            <label for="search_visual_id" name="visual identification" i18n-key="visual_id">Visual identification</label>
+
+        </div>
+        
+        <div class="col-4">        
             <!-- Habitat -->
             <label for="search_habitat" i18n-key="search_habitat">Habitat</label>
             <input type="search" id="search_habitat" name="habitat" class="form-control" autocomplete="off" />
@@ -28,14 +40,10 @@
             <label for="search_sound_type" i18n-key="search_sound_type">Sound type</label>
             <input type="search" id="search_sound_type" name="sound_type" class="form-control" autocomplete="off" />
             <br/>
-            
-            <!-- Visual ID -->
-            <input id="search_visual_id" type="checkbox" value="visual_id" />
-            <label for="search_visual_id" name="visual identification" i18n-key="visual_id">Visual identification</label>
 
         </div>
-        
-        <div class="col-5">        
+
+        <div class="col-4">
             <!-- Sex -->
             <label for="search_sex_sub" i18n-key="search_sex">Sex</label>
             <div id="search_sex_sub" class="checkbox_sub">
@@ -52,10 +60,6 @@
                 <input type="checkbox" name="age" value="juvenile"><span i18n-key="age_juvenile">Juvenile</span></input><br/>
                 <input type="checkbox" name="age" value="other"><span i18n-key="age_other">Other/Unknown</span></input><br/>
             </div>
-
-        </div>
-
-        <div class="col-2">
         </div>
 
     </div>
