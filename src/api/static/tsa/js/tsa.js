@@ -135,7 +135,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 var th_sort = 'asc';
                 if (th_order == order) {
                     if (sort == 'asc') th_sort='desc';
-                console.log(th_sort)
                 }
                 url.searchParams.set('sort', th_sort);
 
@@ -154,3 +153,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
+/* CSV */
+function downloadCSV() {
+    var url = new URL(window.location);
+    url.pathname = "/search/query.csv";
+    document.location.href = url.href;
+}

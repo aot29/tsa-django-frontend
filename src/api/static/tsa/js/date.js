@@ -90,11 +90,12 @@ function setToggleAccessible(currentTarget) {
   }
 }
 document.addEventListener("DOMContentLoaded", () => {
-    if ($('#fromSlider') != null && $('#toSlider') != null && $('#fromInput') != null && $('#toInput') != null) {
-        const fromSlider = document.querySelector('#fromSlider');
-        const toSlider = document.querySelector('#toSlider');
-        const fromInput = document.querySelector('#fromInput');
-        const toInput = document.querySelector('#toInput');
+    const fromSlider = document.querySelector('#fromSlider');
+    const toSlider = document.querySelector('#toSlider');
+    const fromInput = document.querySelector('#fromInput');
+    const toInput = document.querySelector('#toInput');
+    if ( fromSlider != null && toSlider != null && fromInput != null && toInput != null) {
+        console.log(toSlider);
         fillSlider(fromSlider, toSlider, '#C6C6C6', '#7da30b', toSlider);
         setToggleAccessible(toSlider);    
         fromSlider.oninput = () => controlFromSlider(fromSlider, toSlider, fromInput);

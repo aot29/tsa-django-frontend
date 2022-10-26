@@ -3,6 +3,13 @@
 
 {% block content %}
 <div class="container results-wrapper">
+    <div class="row list_header">
+        <div class="col-9">
+        </div>        
+        <div class="col-3">
+            <button class="btn btn-sm btn-light" onclick="downloadCSV()"><span i18n-key="download_csv">Download as CSV</span></button>
+        </div>
+    </div>
     <div class="row">
         <table class="table table-hover table-sm" id="results_table">
             <thead">
@@ -102,7 +109,8 @@
     
     <!--PAGER-->
     <div class="row pagination">
-        <div class="col-8"></div>
+        <div class="col-8">
+        </div>
         <div class="col-4 text-right">
             <span class="step-links">
                 {% if results.has_previous %}

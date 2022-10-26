@@ -107,6 +107,7 @@ const translations = {
         "bit_depth": "Bit depth", 
         "back_to_list": "Back to results list",
         "not_specified": "Not specified",
+        "download_csv": "Download as CSV",
     },
     "deutsch": {
         "tsa": "Tierstimmenarchiv",
@@ -215,6 +216,7 @@ const translations = {
         "bit_depth": "Bittiefe", 
         "back_to_list": "Zurück zur Ergebnisliste",
         "not_specified": "Keine Angabe",
+        "download_csv": "CSV-Datei herunterladen",
     },
 }
 

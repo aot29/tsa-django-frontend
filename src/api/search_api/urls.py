@@ -4,6 +4,7 @@ from search_api.views_json import query_json, showdetails_json
 from search_api.views import query_html, showdetails_html
 from search_api.autocomplete import species, countries, states, areas, scenes, localities
 from search_api.autocomplete import recordist, equipment, collection, habitats, sound_types
+from search_api.views_csv import query_csv
 
 urlpatterns = [
     path('query.json', query_json),
@@ -21,4 +22,5 @@ urlpatterns = [
     path('collection.json', collection),
     path('habitats.json', habitats),
     path('sound_types.json', sound_types),
+    path('query.csv', query_csv),
 ]
