@@ -1,9 +1,8 @@
 # -*- coding: utf-8 -*-
 import logging
-from django.shortcuts import render
 from django.http import JsonResponse
-from .QueryHandler import QueryHandler, PagedQueryHandler
-
+from .QueryHandler import QueryHandler
+from search_api.views import _params_empty
 logging.basicConfig(level='INFO')
 
 def query_json(request):
@@ -30,7 +29,7 @@ def query_json(request):
             return JsonResponse({'Warning': 'no search parameters found'})
 
         # pass the parameters to a query handler object, run the query
-        handler = QueryHandler(params)
+        handler = QueryHandler(request)
         results = handler.run()
         
         # serialize the results as JSON
@@ -51,18 +50,15 @@ def showdetails_json(request):
     which is the primary key of the table (note that the primary key used to be species).
 
     Example: 
-        http://localhost:8000/search/showdetails.json?unique_id=TSA:Accipiter_gentilis_CoMC_28_3_1
+        http://localhost:8000/search/showdetails.json?unique_identifier=TSA:Accipiter_gentilis_CoMC_28_3_1
 
     Returns response in JSON format:
     * If found: JSON of recording metadata with all the fields in the Main model.
     * If no unique_id is given: returns {"error": "'unique_id'"}
     """
     try:
-        # put requested unique_id in the params dict
-        params = dict({'unique_identifier': request.GET['unique_id']})
-
         # pass the parameters to a query handler object, run the query
-        handler = QueryHandler(params)
+        handler = QueryHandler(request)
         results = handler.run()
         
         # serialize the results as JSON

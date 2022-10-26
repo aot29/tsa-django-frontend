@@ -33,7 +33,7 @@ def query_html(request):
 
         else:
             # pass the parameters to a query handler object, run the query
-            handler = PagedQueryHandler(params)
+            handler = PagedQueryHandler(request)
             results = handler.run()
  
             # serialize the results as HTML
@@ -41,9 +41,11 @@ def query_html(request):
                 context = {'results': results, 'locale': 'de'}
                 # return results HTML
                 return render(request, 'results/list.html', context)
+
             # if the only parameter is language, return search form
             elif len(params)==1 and 'language' in params:
                 return render(request, 'search/search.html', None)
+
             # no results: return search form and warning
             else:
                 return render(request, 'search/search.html', {'warning': 'empty_set'})
@@ -68,13 +70,8 @@ def showdetails_html(request):
     * If no unique_id is given: returns {"error": "'unique_id'"}
     """
     try:
-        # put requested unique_id in the params dict
-        params = dict({'unique_identifier': request.GET['unique_id']})
-        if 'language' in request.GET:
-            params['language'] = request.GET['language']
-
         # pass the parameters to a query handler object, run the query
-        handler = DetailsQueryHandler(params)
+        handler = DetailsQueryHandler(request)
         results = handler.run()
         
         # serialize the results as HTML

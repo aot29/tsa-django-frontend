@@ -14,9 +14,11 @@ class QueryHandler():
     * If results found: A Django QuerySet of recordings metadata with all the fields in the Main model.
     * If no results found: None
     """
-    def __init__(self, params):
+    def __init__(self, request):
+        self.request = request
+        
         # query parameters
-        self.params = params
+        self.params = dict(request.GET.items())
 
         # the requested order (default by species)
         if 'order_by' in self.params:
@@ -55,25 +57,36 @@ class QueryHandler():
         return q_set
 
     def _register_all_filters(self):
-        # register all filters, one filter for each model field
+        #########################################
+        # most filters map to model fields
+
+        # one filter for each model field
         for param_name in self.field_list:
+            # which description field depends on language
             if param_name == 'description':
                 self._register_description_filter()
+            # country iso codes are resolved in Laender table
             elif param_name == 'country':
                 self._register_country_filter()
-            elif param_name == 'has_coords':
-                self._register_has_coords_filter()
+            # remaining filters look for fields in Main table
             else:
                 self._register_filter(param_name)
 
         #########################################
-        # some filters do not map to model fields
+        # some filters do not map to model fields, e.g. time ranges, coordinates
 
-        # additional filters for date ranges
+        # additional filter for coordinates
+        if 'has_coords' in self.params:
+            self._register_has_coords_filter()
+            
+        # additional filters for year ranges
         if 'from_year' in self.params:
             self._register_year_filter()
         if 'to_year' in self.params:
             pass # handled by register_year_filter
+
+        # additional filters for month
+        self._register_month_filter()        
 
         # additional filters for species common names
         if 'Deutscher_Name' in self.params:
@@ -81,7 +94,18 @@ class QueryHandler():
         if 'English_Name' in self.params:
             self._register_species_filter('English_Name')
 
+    def _register_month_filter(self):
+        """
+        Month (of the year, recurring) ae compared to model field recording_date.
+        The month parameter can have multiple values.
+        """
+        if 'month[]' in self.params:
+            months = self.request.GET.getlist('month[]')
+            self.filters &= Q(recording_date__month__in=months) 
+            
+        
     def _register_year_filter(self):
+        """From year and to year are compared to model field recording_date"""
         if 'from_year' in self.params and 'to_year' in self.params:
             from_date = datetime(int(self.params['from_year']), 1, 1)
             self.filters &= Q(recording_date__gte=from_date) 
@@ -92,7 +116,8 @@ class QueryHandler():
         """
         Geo coordinates are present.
         """
-        if 'has_coords' in self.params and self.params['has_coords'] == True:
+        logging.info(self.params['has_coords'])
+        if 'has_coords' in self.params and self.params['has_coords'] == 'true':
             self.filters &= Q(latitude__isnull=False) 
             self.filters &= Q(longitude__isnull=False)
         
@@ -195,8 +220,8 @@ class DetailsQueryHandler(QueryHandler):
     * If no results found: None
     """
 
-    def __init__(self, params):
-        super().__init__(params)
+    def __init__(self, request):
+        super().__init__(request)
 
     def run(self):
         """
@@ -225,8 +250,9 @@ class PagedQueryHandler(QueryHandler):
     * If no results found: None
     """
 
-    def __init__(self, params):
-        super().__init__(params)
+    def __init__(self, request):
+        super().__init__(request)
+        
         # pager: page requested
         if 'page' in self.params:
             self.page_number = self.params['page']

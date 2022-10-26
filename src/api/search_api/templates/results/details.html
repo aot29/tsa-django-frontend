@@ -52,13 +52,13 @@
                 <!-- TIME -->
                 <span class="details_header" i18n-key="details_time">Time</span>
                 {% if result.recording_time %}
-                    {{result.recording_time | time:"H:i:s" }}
+                    {{result.recording_time }}
                 {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
                 {% endif %}
             </p><p>
                 <!-- WEATHER -->
                 <span class="details_header" i18n-key="weather">Weather</span>
-                {% if result.weather %}
+                {% if result.weather|cut:" " %}
                     {{result.weather}}
                 {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
                 {% endif %}
