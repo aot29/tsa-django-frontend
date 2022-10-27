@@ -159,3 +159,18 @@ function downloadCSV() {
     url.pathname = "/search/query.csv";
     document.location.href = url.href;
 }
+
+/* TABS (Table, Map)*/
+document.addEventListener("DOMContentLoaded", () => {
+    if ($('#mapLink')) {
+        var url = new URL(window.location);
+        url.pathname = "/search/map.html";
+        $('#mapLink').attr('href', url)
+    }
+    
+    if ($('#tableLink')) {
+        var url = new URL(window.location);
+        url.pathname = "/search/query.html";
+        $('#tableLink').attr('href', url)
+    }
+});

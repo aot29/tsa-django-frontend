@@ -63,6 +63,7 @@ a:hover {
 }
 .dropdown-item:hover {
     background-color: #7da30b;
+    color: white!important;
 }
 .btn {
     padding: 1rem 2rem 0.5rem 2rem;
@@ -81,6 +82,9 @@ button.btn-primary:not(:disabled):not(.disabled):active,
 .show > .btn-primary.dropdown-toggle {
     background-color: #91bd0d;
     border-color: #91bd0d;
+}
+.btn-light {
+    border-color: #e2e6ea;
 }
 #buttonSpecies {
     width: 100%;
@@ -310,4 +314,42 @@ audio.maxi {
 }
 .details_warning {
     font-style: italic;
+}
+
+/* Results list tabs */
+.list_header {
+    border-bottom: 1px solid #999;
+}
+.list_header button {
+    margin-bottom: 0.5rem;
+}
+.tabs ul {
+    display: flex;
+    position: absolute;
+    bottom: 0;
+    padding-left: 0;
+    margin-bottom: 0;
+}
+
+.tabs ul li {
+    list-style: none;
+    padding: 0.25rem 1rem 0 1rem;
+    line-height: 2rem;
+    font-size: large;
+    margin-right: 1rem;
+}
+.tabs ul li.selected {
+    font-weight: 700;
+    border-bottom: 3px solid #7da30d;
+}
+.tabs ul li:not(.selected):hover {
+    border-bottom: 3px solid #ccc;
+}
+.tabs ul li a, .tabs ul li a:hover {
+    text-decoration: none;
+}
+
+/* MAP */
+.map {
+    padding: 1rem;
 }

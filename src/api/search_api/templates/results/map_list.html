@@ -1,0 +1,76 @@
+<!--
+see 
+https://medium.com/@nargessmi87/how-to-embede-open-street-map-in-a-webpage-like-google-maps-8968fdad7fe4
+
+see
+https://leafletjs.com/
+-->
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'leaflet.css' %}" />
+<script src="{% static 'leaflet.js' %}"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    /* Make a map and add markers for all requests thta have coords. */
+
+    // create a map
+    var map = new L.map(
+        'map', 
+        {
+            center: [{{mean_latitude}}, {{mean_longitude}}],
+            zoom: 5
+        }
+    );
+    var bounds = L.latLngBounds(
+        L.latLng( {{min_latitude}}, {{min_longitude}} ),
+        L.latLng( {{max_latitude}}, {{max_longitude}} )
+    );
+    map.fitBounds(bounds);
+    var layer = new L.TileLayer('http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png');     
+    map.addLayer(layer);
+    
+    // add markers
+    {% for result in results %}
+        {% if result.latitude and result.longitude %}
+            L.marker(
+                [ {{result.latitude}}, {{result.longitude}} ],
+                {
+                    'title': '{{result.unique_identifier}}',
+                }
+            ).addTo(map).on('click', showDetails)
+        {% endif %}
+    {% endfor %}
+});
+
+/* 
+Open the details page when click on map marker 
+The unique identifier is the onmouseover text of the marker (the parameter 'title')
+*/
+function showDetails(e) {
+    var unique_identifier = e.target._icon.title; 
+    location.href = `showdetails.html?unique_identifier=${unique_identifier}`;
+}
+</script>
+
+<div class="container results-wrapper">
+    <div class="container list_header">
+        <div class="row">
+            <div class="col-9 tabs">
+                <ul>
+                    <li><a id="tableLink"><span i18n-key="table">Table</span></a></li>
+                    <li class="selected"><span i18n-key="map">Map</span></a></li>
+                </ul>
+            </div>
+            <div class="col-3">
+                <button class="btn btn-sm btn-light" onclick="downloadCSV()"><span i18n-key="download_csv">Download as CSV</span></button>
+            </div>
+        </div>
+    </div>
+    <div class="row justify-content-center map">
+        <div id="map" style="width: 800px; height: 480px;"></div>
+    </div>
+    
+</div>
+{% endblock content %}

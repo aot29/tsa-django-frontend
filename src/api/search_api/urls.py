@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 from django.urls import path
 from search_api.views_json import query_json, showdetails_json
-from search_api.views import query_html, showdetails_html
+from search_api.views import query_html, showdetails_html, map_html
 from search_api.autocomplete import species, countries, states, areas, scenes, localities
 from search_api.autocomplete import recordist, equipment, collection, habitats, sound_types
 from search_api.views_csv import query_csv
@@ -11,6 +11,7 @@ urlpatterns = [
     path('showdetails.json', showdetails_json),
     path('showdetails.html', showdetails_html),
     path('query.html', query_html),
+    path('map.html', map_html),
     path('species.json', species),
     path('countries.json', countries),
     path('states.json', states),

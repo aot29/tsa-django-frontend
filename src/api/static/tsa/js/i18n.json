@@ -108,6 +108,9 @@ const translations = {
         "back_to_list": "Back to results list",
         "not_specified": "Not specified",
         "download_csv": "Download as CSV",
+        "table": "Table",
+        "map": "Map",
+        "warning_truncated": "Too many results, showing the first 200",
     },
     "deutsch": {
         "tsa": "Tierstimmenarchiv",
@@ -217,6 +220,9 @@ const translations = {
         "back_to_list": "Zurück zur Ergebnisliste",
         "not_specified": "Keine Angabe",
         "download_csv": "CSV-Datei herunterladen",
+        "table": "Tabelle",
+        "map": "Karte",
+        "warning_truncated": "Zu viele Ergebnisse, die ersten 200 werden angezeigt",
     },
 }
 

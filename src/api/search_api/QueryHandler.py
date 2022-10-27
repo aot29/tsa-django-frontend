@@ -116,7 +116,6 @@ class QueryHandler():
         """
         Geo coordinates are present.
         """
-        logging.info(self.params['has_coords'])
         if 'has_coords' in self.params and self.params['has_coords'] == 'true':
             self.filters &= Q(latitude__isnull=False) 
             self.filters &= Q(longitude__isnull=False)

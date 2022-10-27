@@ -2,6 +2,7 @@ import logging
 from django.shortcuts import render
 from django.http import JsonResponse
 from .QueryHandler import QueryHandler, PagedQueryHandler, DetailsQueryHandler
+import statistics
 
 logging.basicConfig(level='INFO')
 
@@ -38,9 +39,78 @@ def query_html(request):
  
             # serialize the results as HTML
             if results:
-                context = {'results': results, 'locale': 'de'}
+                context = {'results': results}
                 # return results HTML
                 return render(request, 'results/list.html', context)
+
+            # if the only parameter is language, return search form
+            elif len(params)==1 and 'language' in params:
+                return render(request, 'search/search.html', None)
+
+            # no results: return search form and warning
+            else:
+                return render(request, 'search/search.html', {'warning': 'empty_set'})
+
+    except Exception as error:
+        logging.exception(error)
+        return render(request, 'search/search.html', {'error': 'Server-side error'})
+
+
+def map_html(request):
+    """
+    Show a map of recording locations.
+    Maps are plotted using Leaflet (https://leafletjs.com/) and OpenStreetMap (https://osm.org).
+
+    Maps don't use a pager, but returnat most max_results (default 200).
+    
+    Example: 
+        http://localhost:8000/search/map.html?species=Garrulus+glandarius&state=Brandenburg
+
+    Returns response in HTML format:
+    * If results found: Map display of recordings locations.
+    * If no parameters are given: returns input form HTML
+    * If no results: returns input form HTML and warning.
+    """
+    try:
+        # maximum number of results returned
+        max_results = 200
+        
+        # put GET parameters in a dict
+        params = dict(request.GET.items())
+
+        if _params_empty(params):
+            # return empty form
+            return render(request, 'search/search.html', None)
+        else:
+            # always filter for coords 
+            params['has_coords'] = 'true'
+            # pass the parameters to a query handler object, run the query
+            # don't use a pager for the map
+            handler = QueryHandler(request)
+            results = handler.run()
+             
+            # serialize the results as HTML
+            if results:
+                results_returned = results.values()[:min(max_results, len(results))]
+                # extract coordinates from results
+                latitudes = [result['latitude'] for result in results_returned if result['latitude'] is not None]
+                longitudes = [result['longitude'] for result in results_returned if result['latitude'] is not None]
+                context = {
+                    'results': results_returned,
+                    'result_total': len(results),
+                    'results_returned': len(results_returned),
+                    'mean_latitude': statistics.mean(latitudes),
+                    'mean_longitude': statistics.mean(longitudes),
+                    'max_latitude': max(latitudes),
+                    'max_longitude': max(longitudes),
+                    'min_latitude': min(latitudes),
+                    'min_longitude': min(longitudes),
+                }
+                # add a warning if results have been truncated
+                if len(results_returned) < len(results):
+                    context['warning'] = 'warning_truncated'
+                # plot results on map
+                return render(request, 'results/map_list.html', context)
 
             # if the only parameter is language, return search form
             elif len(params)==1 and 'language' in params:
