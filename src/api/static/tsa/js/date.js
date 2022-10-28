@@ -95,7 +95,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const fromInput = document.querySelector('#fromInput');
     const toInput = document.querySelector('#toInput');
     if ( fromSlider != null && toSlider != null && fromInput != null && toInput != null) {
-        console.log(toSlider);
         fillSlider(fromSlider, toSlider, '#C6C6C6', '#7da30b', toSlider);
         setToggleAccessible(toSlider);    
         fromSlider.oninput = () => controlFromSlider(fromSlider, toSlider, fromInput);

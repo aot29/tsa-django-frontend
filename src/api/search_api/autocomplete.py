@@ -3,7 +3,7 @@ import logging
 from django.http import JsonResponse
 from search_api.AutocompleteHandler import SpeciesAutocompleteHandler, EnglishNameAutocompleteHandler, GermanNameAutocompleteHandler
 from search_api.AutocompleteHandler import CountriesHandler, StatesHandler, AreasHandler, SceneHandler, LocalitiesHandler
-from search_api.AutocompleteHandler import RecordistHandler, EquipmentHandler, CollectionHandler, HabitatHandler, SoundTypeHandler
+from search_api.AutocompleteHandler import RecordistHandler, EquipmentHandler, CollectionHandler, HabitatHandler, SoundTypeHandler, UidHandler
 
 def species(request):
     """
@@ -235,6 +235,28 @@ def collection(request):
             })
         
         handler = CollectionHandler(params)
+        results = handler.run()
+        return JsonResponse(list(results), safe=False)
+
+    except Exception as error:
+        logging.exception(error)
+        return JsonResponse({'Error': str(error)})
+
+def uid(request):
+    """
+    Search unique_identifiers in the "Main" table of the database
+    
+    Example: 
+        http://localhost:8000/search/UID.json?q=FRA
+ 
+    Return a JSON list.
+    """
+    try:
+        params = dict({
+                'unique_identifier': request.GET['q']
+            })
+        
+        handler = UidHandler(params)
         results = handler.run()
         return JsonResponse(list(results), safe=False)
 

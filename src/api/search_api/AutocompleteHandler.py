@@ -206,6 +206,18 @@ class CollectionHandler(BaseHandler):
             results = Main.objects.filter(collection__icontains=self.params['collection']).values_list('collection', flat=True).distinct()
         return results
 
+class UidHandler(BaseHandler):
+    def __init__(self, params):
+        # query parameters
+        self.params = params
+        
+    def run(self):
+        """Fetch results from database."""
+        results = []
+        if self.check('unique_identifier'):
+            results = Main.objects.filter(unique_identifier__icontains=self.params['unique_identifier']).values_list('unique_identifier', flat=True).distinct()
+        return results
+
 class HabitatHandler(BaseHandler):
     def __init__(self, params):
         # query parameters

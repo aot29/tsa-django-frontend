@@ -21,6 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setAutocomplete('#search_recordist', '/search/recordist.json');
     setAutocomplete('#search_equipment', '/search/equipment.json');
     setAutocomplete('#search_collection', '/search/collection.json');
+    setAutocomplete('#search_uid', '/search/uid.json');
 });
 
 /**

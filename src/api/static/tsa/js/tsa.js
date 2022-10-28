@@ -174,3 +174,10 @@ document.addEventListener("DOMContentLoaded", () => {
         $('#tableLink').attr('href', url)
     }
 });
+
+/* unique file id popup */
+function openById() {
+    var id = $('#search_uid').val();
+    var href = `/search/showdetails.html?unique_identifier=${id}`;
+    document.location.href = href;
+};

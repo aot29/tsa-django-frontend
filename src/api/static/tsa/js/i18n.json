@@ -48,7 +48,7 @@ const translations = {
         "search_user_id": "User ID",
         "search_filename": "Filename",
         "search_tape": "Tape identifier",
-        "open_file_by_id": "Filename",
+        "open_file_by_id": "Open file by unique ID",
         "search_license": "Terms of use",
         "search_recording_type_p": "Postprocessed",
         "search_recording_type_w": "Field",
@@ -111,6 +111,9 @@ const translations = {
         "table": "Table",
         "map": "Map",
         "warning_truncated": "Too many results, showing the first 200",
+        "cancel": "Cancel",
+        "open": "Open",
+        "uid": "unique ID",
     },
     "deutsch": {
         "tsa": "Tierstimmenarchiv",
@@ -171,7 +174,7 @@ const translations = {
         "search_recording_type_d": "Gelöscht",
         "search_recording_type_m": "Monitoring",
         "search_recording_type_t": "Tape",
-        "open_file_by_id": "Dateiname",
+        "open_file_by_id": "Datei nach ID suchen",
         "search_observation": "Beobachtung",
         "search_sound_type": "Rufform",
         "search_habitat": "Habitat",
@@ -223,6 +226,9 @@ const translations = {
         "table": "Tabelle",
         "map": "Karte",
         "warning_truncated": "Zu viele Ergebnisse, die ersten 200 werden angezeigt",
+        "cancel": "Abbrechen",
+        "open": "Öffnen",
+        "uid": "unique ID",
     },
 }
 
