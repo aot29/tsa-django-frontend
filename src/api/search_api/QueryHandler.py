@@ -99,16 +99,25 @@ class QueryHandler():
         Month (of the year, recurring) ae compared to model field recording_date.
         The month parameter can have multiple values.
         """
-        if 'month[]' in self.params:
-            months = self.request.GET.getlist('month[]')
-            self.filters &= Q(recording_date__month__in=months) 
+        if 'month' in self.params:
+            months = self.request.GET.getlist('month')
+            if months != ['']:
+                self.filters &= Q(recording_date__month__in=months) 
             
         
     def _register_year_filter(self):
         """From year and to year are compared to model field recording_date"""
         if 'from_year' in self.params and 'to_year' in self.params:
+
+            # param from_year is empty
+            if not self.params['from_year']: 
+                self.params['from_year'] = '1900'
             from_date = datetime(int(self.params['from_year']), 1, 1)
             self.filters &= Q(recording_date__gte=from_date) 
+            
+            # param to_year is empty
+            if not self.params['to_year']: 
+                self.params['to_year'] =datetime.now().year
             to_date = datetime(int(self.params['to_year']), 12, 31)
             self.filters &= Q(recording_date__lte=to_date) 
 

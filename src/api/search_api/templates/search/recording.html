@@ -7,7 +7,7 @@
                 aria-controls="collapseRecording"
                 onClick="return(false)" 
                 accesskey="m">
-              <span i18n-key="search_recording">Recording</span>
+              <span i18n-key="recording">Recording</span>
               <span class="collapse-arrow">&#x25BE;</span>
             </button>
         </div>
@@ -21,19 +21,19 @@
         <!-- dropdown (and autocompletion) -->
         <div class="col-5">
             <!-- EQUIPMENT -->
-            <label for="search_equipment" i18n-key="search_equipment">Equipment</label>
+            <label for="search_equipment" i18n-key="recording_equipment">Equipment</label>
             <input type="search" id="search_equipment" name="recording_equipment" class="form-control" autocomplete="off" />
             <br/>
 
             <!-- COLLECTION -->
-            <label for="search_collection" i18n-key="search_collection">Collection</label>
+            <label for="search_collection" i18n-key="collection">Collection</label>
             <input type="search" id="search_collection" name="collection" class="form-control" autocomplete="off" />
             <br/>
         </div>
 
         <div class="col-3">
             <!-- TYPE -->
-            <label for="search_recording_type_sub" i18n-key="search_recording_type">Recording type</label>
+            <label for="search_recording_type_sub" i18n-key="recording_type">Recording type</label>
             <div id="search_recording_type_sub" class="checkbox_sub">
                 <input type="checkbox" name="recording_type" value="p"><span i18n-key="search_recording_type_p">Nachbearbeitet</span> (P)</input><br/>
                 <input type="checkbox" name="recording_type" value="w"><span i18n-key="search_recording_type_w">Freiland</span> (W)</input><br/>
@@ -50,7 +50,7 @@
         <div class="col-2">
 
             <!-- QUALITY -->
-            <label for="search_sound_quality_sub" i18n-key="search_sound_quality">Sound quality</label>
+            <label for="search_sound_quality_sub" i18n-key="sound_quality">Sound quality</label>
             <div id="search_sound_quality_sub" class="checkbox_sub">
                 <input type="checkbox" name="sound_quality" value="a"/>A</input><br/>
                 <input type="checkbox" name="sound_quality" value="b"/>B</input><br/>
@@ -58,7 +58,7 @@
             </div>
 
             <!-- LICENSE -->
-            <label for="search_license" i18n-key="search_license">Terms of use</label>
+            <label for="search_license" i18n-key="license">Terms of use</label>
             <div id="search_license_sub" class="checkbox_sub">
                 <input type="checkbox" name="usage_permission" value="cc-by"/>CC BY</input><br/>
                 <input type="checkbox" name="usage_permission" value="cc-by-sa"/>CC BY-SA</input><br/>

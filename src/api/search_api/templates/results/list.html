@@ -2,6 +2,11 @@
 {% load static %}
 
 {% block content %}
+<div class="container">
+    <div class="row">
+        <div id="tags"></div>
+    </div>
+</div>
 <div class="container results-wrapper">
     <div class="container list_header">
         <div class="row">
@@ -11,8 +16,8 @@
                     <li><a id="mapLink"><span i18n-key="map">Map</span></a></li>
                 </ul>
             </div>
-            <div class="col-3">
-                <button class="btn btn-sm btn-light" onclick="downloadCSV()"><span i18n-key="download_csv">Download as CSV</span></button>
+            <div class="col-3 d-flex justify-content-end">
+                <button class="btn btn-sm btn-outline-dark" onclick="downloadCSV()"><span i18n-key="download_csv">Download as CSV</span></button>
             </div>
         </div>
     </div>
@@ -20,16 +25,16 @@
         <table class="table table-hover table-sm" id="results_table">
             <thead">
                 <tr class="table_header_tr">
-                    <th scope="col" class="sortable" id="th_species"><span i18n-key="result_species">Species</span></th>
-                    <th scope="col" class="sortable" id="th_duration"><span i18n-key="result_duration">Duration</span></th>
-                    <th scope="col" class="sortable" id="th_author"><span i18n-key="result_author">Author</span></th>
-                    <th scope="col" class="sortable" id="th_recording_date"><span i18n-key="result_date">Date</span></th>
-                    <th scope="col" class="sortable" id="th_locality"><span i18n-key="result_place">Place</span></th>
-                    <th scope="col" class="sortable" id="th_country"><span i18n-key="result_country">Country</span></th>
-                    <th scope="col" class="sortable" id="th_sound_type"><span i18n-key="result_sound_type">Sound</span></th>
-                    <th scope="col" id="th_description"><span i18n-key="result_description">Description</span></th>
-                    <th scope="col" id="th_digital"><span i18n-key="result_digital">Digital</span></th>
-                    <th scope="col" id="th_details"><span i18n-key="result_details">Details</span></th>
+                    <th scope="col" class="sortable" id="th_species"><span i18n-key="species">Species</span></th>
+                    <th scope="col" class="sortable" id="th_duration"><span i18n-key="duration">Duration</span></th>
+                    <th scope="col" class="sortable" id="th_author"><span i18n-key="author">Author</span></th>
+                    <th scope="col" class="sortable" id="th_recording_date"><span i18n-key="date">Date</span></th>
+                    <th scope="col" class="sortable" id="th_locality"><span i18n-key="place">Place</span></th>
+                    <th scope="col" class="sortable" id="th_country"><span i18n-key="country">Country</span></th>
+                    <th scope="col" class="sortable" id="th_sound_type"><span i18n-key="sound_type">Sound</span></th>
+                    <th scope="col" id="th_description"><span i18n-key="description">Description</span></th>
+                    <th scope="col" id="th_digital"><span i18n-key="digital">Digital</span></th>
+                    <th scope="col" id="th_details"><span i18n-key="details">Details</span></th>
                 </tr>
             </thead>
             <tbody>

@@ -53,7 +53,7 @@ def query_html(request):
 
     except Exception as error:
         logging.exception(error)
-        return render(request, 'search/search.html', {'error': 'Server-side error'})
+        return render(request, 'search/search.html', {'error': 'server_error'})
 
 
 def map_html(request):
@@ -122,7 +122,7 @@ def map_html(request):
 
     except Exception as error:
         logging.exception(error)
-        return render(request, 'search/search.html', {'error': 'Server-side error'})
+        return render(request, 'search/search.html', {'error': 'server_error'})
 
 
 def showdetails_html(request):
@@ -157,7 +157,7 @@ def showdetails_html(request):
         
     except Exception as error:
         logging.exception(error)
-        return render(request, 'search/search.html', {'error': 'Server-side error'})
+        return render(request, 'search/search.html', {'error': 'server_error'})
     
 def _params_empty(params):
     """Checks if params list is empty or contains no values."""

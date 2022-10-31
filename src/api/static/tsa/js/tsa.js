@@ -181,3 +181,32 @@ function openById() {
     var href = `/search/showdetails.html?unique_identifier=${id}`;
     document.location.href = href;
 };
+
+/* search result tags */
+document.addEventListener("DOMContentLoaded", () => {
+    // these parameters are not useful search result tags
+    var skipKeys = ['language', 'page']
+    if ($('#tags')) {
+        var tagsHTML = '';
+        var url = new URL(window.location);
+        url.searchParams.forEach((value, key) => {
+            if (value && !skipKeys.includes(key) ) {
+                tagLabel = document.createElement('span');
+                tagLabel.setAttribute('i18n-key', key);
+                translateElement(tagLabel);
+                tagsHTML += `
+                    <button type="button" class="btn btn-outline-secondary btn-sm tag"
+                     onClick="removeTag('${key}');">
+                        ${tagLabel.innerHTML}: ${value} <i class="fas fa-times"></i>
+                    </button>
+                `;
+            }
+        })
+        $('#tags').html(tagsHTML)
+    }
+});
+function removeTag(key) {
+    var tagLink = new URL(window.location);
+    tagLink.searchParams.set(key, '');
+    location.href = tagLink;
+}
