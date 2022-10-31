@@ -178,7 +178,7 @@ class QueryHandler():
         concatenate it to filters.
         """
         if param_name in self.params and self.params[param_name]:
-            self.filters &= Q(**{param_name:self.params[param_name]})
+            self.filters &= Q(**{param_name + '__icontains':self.params[param_name]})
 
     def _set_common_name(self, page_obj):
         """
