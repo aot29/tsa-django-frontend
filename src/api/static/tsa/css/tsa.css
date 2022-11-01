@@ -358,3 +358,32 @@ audio.maxi {
 .tag {
     margin-right: 0.5rem;
 }
+
+/* taxa tree*/
+#tree {
+    text-align: left;
+}
+#tree i {
+    cursor: pointer;
+    color: #999;
+    background-color: white;
+}
+#tree i:hover {
+    cursor: pointer;
+    color: black;
+}
+.taxon_level_1 {
+    margin-left: 1rem;
+}
+.taxon_level_2 {
+    margin-left: 2rem;
+}
+.taxon_level_3 {
+    margin-left: 3rem;
+    font-style: italic;
+}
+.taxon_level_4 {
+    margin-left: 4rem;
+    font-style: italic;
+}
+

@@ -1,5 +1,6 @@
 <!-- SPECIES-->
-<div class="row search_sub top-row">
+<div class="row search_sub top-row">&nbsp;
+<!--
     <div class="col-10">
         <div>
             <button class="btn btn-collapse" data-toggle="collapse" 
@@ -15,9 +16,10 @@
     <div class="col-2 text-right">
         <span class="shortcut-collapse">(shift+alt+a)</span>
     </div>
+-->
 </div>
 <div class="collapse show" id="collapseSpecies">
-    <div class="row">
+    <div class="row" id="search_species">
         <!-- dropdown (and autocompletion) -->
         <div class="col-4 text-right">
             <div class="dropdown">
@@ -50,7 +52,24 @@
             </div>
         </div>
         <div class="col-2  text-center">
-            <button class="btn btn-secondary" disabled><span i18n-key="search_taxonomy">Browse systematics</span></button>
+            <button class="btn-sm btn-outline-secondary"
+                onClick="initTaxa(); return(false);" 
+                >
+                <span i18n-key="browse_taxonomy">Browse systematics</span>
+            </button>
         </div>
     </div>
+    <div class="row" id="browse_taxa">
+        <div class="col-10 text-center">
+            <div id="tree"></div>
+        </div>
+        <div class="col-2  text-center">
+            <button class="btn-sm btn-outline-secondary"
+                onClick="initSpecies(); return(false);" >
+                <span i18n-key="search_species_name">Search by species name</span>
+            </button>
+        </div>
+    
+    </div>
 </div>
+
