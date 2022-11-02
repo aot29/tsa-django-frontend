@@ -37,7 +37,7 @@ class TaxonHandler():
     def _get_class(self):
         """Return classes in system table"""
         vals = System.objects.filter(klasse__isnull=False).values('klasse').distinct().order_by('klasse')
-        results = {taxon['klasse']:None for taxon in vals}
+        results = {taxon['klasse']:{'children': None} for taxon in vals}
         return results
 
     def _get_ordo(self, class_name):
@@ -47,18 +47,37 @@ class TaxonHandler():
         * orders in this class 
         """
         tree = self._get_class()
-        vals = System.objects.filter(klasse__icontains=class_name, ordo__isnull=False).values('ordo').distinct().order_by('ordo')
-        results = {taxon['ordo']:None for taxon in vals}
-        tree[class_name] = results
+        vals = System.objects\
+                .filter(klasse=class_name, ordo__isnull=False)\
+                .values('ordo', 'ordnung_dt_field')\
+                .distinct().order_by('ordo')
+        results =   {
+                        taxon['ordo']:{
+                            'children': None, 
+                            'de': taxon['ordnung_dt_field']
+                        } 
+                        for taxon in vals
+                    }
+        tree[class_name]['children'] = results
         return tree
 
     def _get_familia(self, order_name):      
         """Return families in this order in system table"""
         class_name = self.params['class']
         tree = self._get_ordo(class_name)
-        vals = System.objects.filter(ordo__icontains=order_name, familia__isnull=False).values('familia').distinct().order_by('familia')
-        results = {taxon['familia']:None for taxon in vals}
-        tree[class_name][order_name] = results
+        vals = System.objects\
+                .filter(ordo=order_name, familia__isnull=False)\
+                .values('familia', 'familie_dt_field', 'familia_en')\
+                .distinct().order_by('familia')
+        results =   {
+                        taxon['familia']:{
+                            'children': None, 
+                            'de': taxon['familie_dt_field'],
+                            'en': taxon['familia_en']
+                        } 
+                        for taxon in vals
+                    }
+        tree[class_name]['children'][order_name]['children'] = results
         return tree
 
     def _get_genus(self, family_name):
@@ -66,9 +85,12 @@ class TaxonHandler():
         class_name = self.params['class']
         order_name = self.params['ordo']
         tree = self._get_familia(order_name)
-        vals = System.objects.filter(familia__icontains=family_name, genus__isnull=False).values('genus').distinct().order_by('genus')
-        results = {taxon['genus']:None for taxon in vals}
-        tree[class_name][order_name][family_name] = results
+        vals = System.objects\
+                .filter(familia=family_name, genus__isnull=False)\
+                .values('genus')\
+                .distinct().order_by('genus')
+        results = {taxon['genus']:{'children': None} for taxon in vals}
+        tree[class_name]['children'][order_name]['children'][family_name]['children'] = results
         return tree
 
     def _get_species(self, genus_name):
@@ -77,7 +99,17 @@ class TaxonHandler():
         order_name = self.params['ordo']
         family_name = self.params['familia']
         tree = self._get_genus(family_name)
-        vals = System.objects.filter(genus__icontains=genus_name, species__isnull=False).values('species').distinct().order_by('species')
-        results = {"%s %s" % (genus_name, taxon['species']):None for taxon in vals}
-        tree[class_name][order_name][family_name][genus_name] = results
+        vals = System.objects\
+                .filter(genus=genus_name, species__isnull=False)\
+                .values('species', 'deutscher_name', 'english_name')\
+                .distinct().order_by('species')
+        results =   {
+                        "%s %s" % (genus_name, taxon['species']):{
+                            'children': None, 
+                            'de': taxon['deutscher_name'],
+                            'en': taxon['english_name']
+                        } 
+                        for taxon in vals
+                    }
+        tree[class_name]['children'][order_name]['children'][family_name]['children'][genus_name]['children'] = results
         return tree

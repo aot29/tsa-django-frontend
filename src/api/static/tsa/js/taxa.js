@@ -19,7 +19,7 @@ function initTaxa() {
 }
 
 /* 
-Called when click on + in tree
+Called when click on '+' in tree
 level is one of class, ordo, familia, genus
 taxon is the name of the taxon as in the systems table in the database
 */
@@ -41,7 +41,7 @@ function openTaxon(taxon_level, taxon) {
 }
 
 /* 
-Called when click on + in tree
+Called when click on '-' in tree
 */
 function closeTaxon(taxon_level, taxon) {
     var level_name = level[taxon_level-1];
@@ -72,15 +72,32 @@ function drawTaxon(data, taxon_level) {
     var html = '';
     Object.keys(data).forEach(
         function(taxon, i) {
-            if (!data[taxon]) {
-                html += makeTaxonEl(taxon, taxon_level, false);
+ 
+            if (!data[taxon]) {            
+                // node is closed and has no additional attributes
+                html += makeTaxonEl(taxon, null, null, taxon_level, false);
+ 
             } else {
-                html += makeTaxonEl(taxon, taxon_level, true);
-                children_data = data[taxon];
-                if (level[taxon_level+1] == 'species')
-                    html += drawSpecies(children_data);
-                else
-                    html += drawTaxon(children_data, taxon_level+1);
+                // node has additional attributes
+                var taxon_de = data[taxon]['de'];
+                var taxon_en = data[taxon]['en'];
+            
+                if (!data[taxon]['children']) {
+                    // node is closed
+                   html += makeTaxonEl(taxon, taxon_de, taxon_en, taxon_level, false);
+
+                } else {                
+                    // node is opened
+                    html += makeTaxonEl(taxon, taxon_de, taxon_en, taxon_level, true);
+                    children_data = data[taxon]['children'];
+                    
+                    if (level[taxon_level+1] == 'species')
+                        // node represents a species, stop recursion
+                        html += drawSpecies(children_data);
+                    else
+                        // recurse to children nodes
+                        html += drawTaxon(children_data, taxon_level+1);
+                }
             }
         }
     )
@@ -96,7 +113,9 @@ function drawSpecies(data) {
     var html = '';
     Object.keys(data).forEach(
         function(taxon, i) {
-            html += makeLeafEl(taxon);
+            var taxon_de = data[taxon]['de'];
+            var taxon_en = data[taxon]['en'];
+            html += makeLeafEl(taxon, taxon_de, taxon_en);
         }
     )
     return html;
@@ -109,17 +128,23 @@ taxon_name: string name of a taxon, e.g. 'Aves'
 taxon_level: int index for the level array
 opened: bool is the tree element opened ('+') or closed ('-')
 */
-function makeTaxonEl(taxon_name, taxon_level, opened) {
+function makeTaxonEl(taxon, taxon_de, taxon_en, taxon_level, opened) {
+    // localize taxon name, 'locale' is determined in tsa.js    
+    if (locale == 'deutsch') { 
+        var taxon_name = (taxon_de)? `${taxon} (${taxon_de})`: taxon;
+    } else {
+        var taxon_name = (taxon_en)? `${taxon} (${taxon_en})`: taxon;
+    }
     if (!opened) {
         // taxon is 'closed', i.e. has no children in the JSON returned from the server
         response = `<div class="taxon taxon_level_${taxon_level}">
-            <i class="fa fa-plus-square-o" onClick="openTaxon('${taxon_level}', '${taxon_name}')"></i>
+            <i class="fa fa-plus-square-o" onClick="openTaxon('${taxon_level}', '${taxon}')"></i>
             ${taxon_name}
         </div>`;
     } else {
         // taxon is 'opened'
         response = `<div class="taxon taxon_level_${taxon_level}">
-            <i class="fa fa-minus-square-o" onClick="closeTaxon('${taxon_level}', '${taxon_name}')"></i>
+            <i class="fa fa-minus-square-o" onClick="closeTaxon('${taxon_level}', '${taxon}')"></i>
             ${taxon_name}
         </div>`;
     }
@@ -127,13 +152,18 @@ function makeTaxonEl(taxon_name, taxon_level, opened) {
 }
 /*
 Draws a HTML element for a single species.
-species_name: string name of a taxon, e.g. 'Aves'
+taxon: string name of a taxon, e.g. 'Aves'
 */
-function makeLeafEl(species_name) {
+function makeLeafEl(taxon, taxon_de, taxon_en) {
+    // species are the last entry in global 'level' array defined above
     var taxon_level = 4;
-    response = `<div class="taxon taxon_level_${taxon_level}">
-        ${species_name}
-    </div>`;
+    // localize taxon name, 'locale' is determined in tsa.js    
+    if (locale == 'deutsch') {
+        var taxon_name = (taxon_de)? `<span class="species">${taxon}</span> (${taxon_de})`: `<span class="species">${taxon}</span>`;
+    } else {
+        var taxon_name = (taxon_en)? `<span class="species">${taxon}</span> (${taxon_en})`: `<span class="species">${taxon}</span>`;
+    }
+    response = `<div class="taxon taxon_level_${taxon_level}">${taxon_name}</div>`;
     return response;
 }
 
