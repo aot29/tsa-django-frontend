@@ -70,7 +70,7 @@ class Main(models.Model):
         db_table = 'main'
 
 class System(models.Model):
-    artname = models.CharField(db_column='Artname', max_length=60)  # Field name made lowercase.
+    artname = models.CharField(primary_key=True, db_column='Artname', max_length=60)  # Field name made lowercase.
     synonyme = models.CharField(db_column='Synonyme', max_length=150, blank=True, null=True)  # Field name made lowercase.
     genus = models.CharField(db_column='Genus', max_length=45, blank=True, null=True)  # Field name made lowercase.
     species = models.CharField(db_column='Species', max_length=45, blank=True, null=True)  # Field name made lowercase.
@@ -82,7 +82,8 @@ class System(models.Model):
     ordo = models.CharField(db_column='Ordo', max_length=45, blank=True, null=True)  # Field name made lowercase.
     ordnung_dt_field = models.CharField(db_column='Ordnung_dt_', max_length=45, blank=True, null=True)  # Field name made lowercase. Field renamed because it ended with '_'.
     klasse = models.CharField(db_column='Klasse', max_length=45, blank=True, null=True)  # Field name made lowercase.
-    id = models.AutoField(unique=True, primary_key=True)
+    #id = models.AutoField(unique=True, primary_key=True)
+    #id = models.AutoField(unique=True)
     europa = models.CharField(db_column='Europa', max_length=7, blank=True, null=True)  # Field name made lowercase.
     status_germany = models.CharField(db_column='Status_Germany', max_length=7, blank=True, null=True)  # Field name made lowercase.
     familia_en = models.CharField(db_column='Familia_en', max_length=45, blank=True, null=True)  # Field name made lowercase.

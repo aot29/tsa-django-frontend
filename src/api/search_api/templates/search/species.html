@@ -51,6 +51,7 @@
                 </div>
             </div>
         </div>
+        <!-- SYTEMATICS Button -->
         <div class="col-2  text-center">
             <button class="btn-sm btn-outline-secondary"
                 onClick="initTaxa(); return(false);" 
@@ -59,11 +60,32 @@
             </button>
         </div>
     </div>
+    <!-- SYTEMATICS Tree (see static/tsa/js/taxa.js) -->
     <div class="row" id="browse_taxa">
-        <div class="col-10 text-center">
+        <div class="col-4 text-left">
+            <div class="btn-group btn-group-toggle" data-toggle="buttons">
+              <label class="btn btn-sm btn-secondary active" onClick="initTaxa(show_all=false); return(false);">
+                <input type="radio" name="show" id="show_only_records" autocomplete="off" checked="true"/>
+                    <span i18n-key="show_only_records">Show taxa with recordings</span>
+              </label>
+              <label class="btn btn-sm btn-secondary" onClick="initTaxa(show_all=true); return(false);">
+                <input type="radio" name="show" id="show_all" autocomplete="off" />
+                    <span i18n-key="show_all_taxa">Show all taxa</span>
+              </label>              
+            </div>
+
+            <button class="btn-sm btn-light" id="collapse_tree"
+                onClick="initTaxa(); return(false);" >
+                <span i18n-key="collapse_tree">Collapse tree</span>
+            </button>
+        </div>
+        
+        <div class="col-6 text-left" style="border-right: 1px solid #ddd;">
+            <label i18n-key="browse_taxonomy">Browse taxonomy</label>
             <div id="tree"></div>
         </div>
-        <div class="col-2  text-center">
+        <!-- Back to search by species button -->
+        <div class="col-2  text-right">
             <button class="btn-sm btn-outline-secondary"
                 onClick="initSpecies(); return(false);" >
                 <span i18n-key="search_species_name">Search by species name</span>

@@ -11,11 +11,12 @@ function initSpecies() {
 Called when the tree is initialized. 
 Calling taxon.json without any parameters returms a list of taxon classes
 */
-function initTaxa() {
+var show_all = false;
+function initTaxa(show_all=false) {
     $('#search_species').hide();
     $('#browse_taxa').show();
-    
-    $.ajax('/search/taxon.json', {success: drawTree});
+    show_all = show_all;
+    $.ajax(`/search/taxon.json?show_all=${show_all}`, {success: drawTree});
 }
 
 /* 
@@ -72,23 +73,20 @@ function drawTaxon(data, taxon_level) {
     var html = '';
     Object.keys(data).forEach(
         function(taxon, i) {
- 
-            if (!data[taxon]) {            
-                // node is closed and has no additional attributes
-                html += makeTaxonEl(taxon, null, null, taxon_level, false);
- 
-            } else {
-                // node has additional attributes
-                var taxon_de = data[taxon]['de'];
-                var taxon_en = data[taxon]['en'];
-            
-                if (!data[taxon]['children']) {
-                    // node is closed
-                   html += makeTaxonEl(taxon, taxon_de, taxon_en, taxon_level, false);
+            // node has additional attributes
+            var taxon_de = data[taxon]['de'];
+            var taxon_en = data[taxon]['en'];
+            var count = data[taxon]['count'];
+        
+            if (!data[taxon]['children']) {
+                // node is closed
+                if (show_all || count > 0)
+                    html += makeTaxonEl(taxon, taxon_de, taxon_en, taxon_level, count, false);
 
-                } else {                
-                    // node is opened
-                    html += makeTaxonEl(taxon, taxon_de, taxon_en, taxon_level, true);
+            } else {                
+                // node is opened
+                if (show_all || count > 0) {
+                    html += makeTaxonEl(taxon, taxon_de, taxon_en, taxon_level, count, true);
                     children_data = data[taxon]['children'];
                     
                     if (level[taxon_level+1] == 'species')
@@ -115,7 +113,9 @@ function drawSpecies(data) {
         function(taxon, i) {
             var taxon_de = data[taxon]['de'];
             var taxon_en = data[taxon]['en'];
-            html += makeLeafEl(taxon, taxon_de, taxon_en);
+            var count = data[taxon]['count'];
+            if (show_all || count > 0) 
+                html += makeLeafEl(taxon, taxon_de, taxon_en, count);
         }
     )
     return html;
@@ -128,12 +128,12 @@ taxon_name: string name of a taxon, e.g. 'Aves'
 taxon_level: int index for the level array
 opened: bool is the tree element opened ('+') or closed ('-')
 */
-function makeTaxonEl(taxon, taxon_de, taxon_en, taxon_level, opened) {
+function makeTaxonEl(taxon, taxon_de, taxon_en, taxon_level, count, opened) {
     // localize taxon name, 'locale' is determined in tsa.js    
     if (locale == 'deutsch') { 
-        var taxon_name = (taxon_de)? `${taxon} (${taxon_de})`: taxon;
+        var taxon_name = (taxon_de)? `${taxon} (${taxon_de}, ${count})`: `${taxon} (${count})`;
     } else {
-        var taxon_name = (taxon_en)? `${taxon} (${taxon_en})`: taxon;
+        var taxon_name = (taxon_en)? `${taxon} (${taxon_en}, ${count})`: `${taxon} (${count})`;
     }
     if (!opened) {
         // taxon is 'closed', i.e. has no children in the JSON returned from the server
@@ -154,14 +154,14 @@ function makeTaxonEl(taxon, taxon_de, taxon_en, taxon_level, opened) {
 Draws a HTML element for a single species.
 taxon: string name of a taxon, e.g. 'Aves'
 */
-function makeLeafEl(taxon, taxon_de, taxon_en) {
+function makeLeafEl(taxon, taxon_de, taxon_en, count) {
     // species are the last entry in global 'level' array defined above
     var taxon_level = 4;
     // localize taxon name, 'locale' is determined in tsa.js    
     if (locale == 'deutsch') {
-        var taxon_name = (taxon_de)? `<span class="species">${taxon}</span> (${taxon_de})`: `<span class="species">${taxon}</span>`;
+        var taxon_name = (taxon_de)? `<span class="species">${taxon}</span> (${taxon_de}, ${count})`: `<span class="species">${taxon} (${count})</span>`;
     } else {
-        var taxon_name = (taxon_en)? `<span class="species">${taxon}</span> (${taxon_en})`: `<span class="species">${taxon}</span>`;
+        var taxon_name = (taxon_en)? `<span class="species">${taxon}</span> (${taxon_en}, ${count})`: `<span class="species">${taxon} (${count})</span>`;
     }
     response = `<div class="taxon taxon_level_${taxon_level}">${taxon_name}</div>`;
     return response;

@@ -385,4 +385,9 @@ audio.maxi {
 .taxon_level_4 {
     margin-left: 4rem;
 }
-
+#collapse_tree {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    border: 1px solid #999;
+}

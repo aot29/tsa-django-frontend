@@ -115,6 +115,9 @@ const translations = {
         "open": "Open",
         "uid": "unique ID",
         "species": "Species",
+        "collapse_tree": "Collapse tree",
+        "show_only_records": "Show only records",
+        "show_all_taxa": "Show all taxa",
     },
     "deutsch": {
         "tsa": "Tierstimmenarchiv",
@@ -232,6 +235,9 @@ const translations = {
         "open": "Öffnen",
         "uid": "unique ID",
         "species": "Artname",
+        "collapse_tree": "Baum einklappen",
+        "show_only_records": "Nur Aufnahmen anzeigen",
+        "show_all_taxa": "Alles anzeigen",
     },
 }
 

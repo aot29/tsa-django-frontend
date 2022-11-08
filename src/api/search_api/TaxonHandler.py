@@ -33,11 +33,29 @@ class TaxonHandler():
             results = self._get_class()
             
         return results
-    
+
+    def _count(self, snippet):
+        """
+        The database doesn't have usable primary keys, so have to bypass the model
+
+        snippet is a piece of SQL, e.g. "system.klasse='Mammalia'"
+        """
+        from django.db import connection
+        with connection.cursor() as cursor:
+            cursor.execute("select count(main.unique_identifier) from system,main where main.species=system.artname and %s and main.recording_type in ('w', 'z')" % snippet)
+            row = cursor.fetchone()
+        return row[0]
+        
     def _get_class(self):
         """Return classes in system table"""
         vals = System.objects.filter(klasse__isnull=False).values('klasse').distinct().order_by('klasse')
-        results = {taxon['klasse']:{'children': None} for taxon in vals}
+        for taxon in vals:
+            taxon['count'] = self._count("system.klasse='%s'" % taxon['klasse'])
+            
+        results =   {taxon['klasse']:{
+                        'children': None,
+                        'count': taxon['count']
+                    } for taxon in vals}
         return results
 
     def _get_ordo(self, class_name):
@@ -51,10 +69,13 @@ class TaxonHandler():
                 .filter(klasse=class_name, ordo__isnull=False)\
                 .values('ordo', 'ordnung_dt_field')\
                 .distinct().order_by('ordo')
+        for taxon in vals:
+            taxon['count'] = self._count("system.ordo='%s'" % taxon['ordo'])
         results =   {
                         taxon['ordo']:{
                             'children': None, 
-                            'de': taxon['ordnung_dt_field']
+                            'de': taxon['ordnung_dt_field'],
+                            'count': taxon['count']
                         } 
                         for taxon in vals
                     }
@@ -69,11 +90,14 @@ class TaxonHandler():
                 .filter(ordo=order_name, familia__isnull=False)\
                 .values('familia', 'familie_dt_field', 'familia_en')\
                 .distinct().order_by('familia')
+        for taxon in vals:
+            taxon['count'] = self._count("system.familia='%s'" % taxon['familia'])
         results =   {
                         taxon['familia']:{
                             'children': None, 
                             'de': taxon['familie_dt_field'],
-                            'en': taxon['familia_en']
+                            'en': taxon['familia_en'],
+                            'count': taxon['count']
                         } 
                         for taxon in vals
                     }
@@ -89,7 +113,13 @@ class TaxonHandler():
                 .filter(familia=family_name, genus__isnull=False)\
                 .values('genus')\
                 .distinct().order_by('genus')
-        results = {taxon['genus']:{'children': None} for taxon in vals}
+        for taxon in vals:
+            taxon['count'] = self._count("system.genus='%s'" % taxon['genus'])
+        results = {
+                taxon['genus']:{
+                    'children': None,
+                    'count': taxon['count']
+                } for taxon in vals}
         tree[class_name]['children'][order_name]['children'][family_name]['children'] = results
         return tree
 
@@ -103,11 +133,14 @@ class TaxonHandler():
                 .filter(genus=genus_name, species__isnull=False)\
                 .values('species', 'deutscher_name', 'english_name')\
                 .distinct().order_by('species')
+        for taxon in vals:
+            taxon['count'] = self._count("system.artname='%s %s'" % (genus_name, taxon['species']))
         results =   {
                         "%s %s" % (genus_name, taxon['species']):{
                             'children': None, 
                             'de': taxon['deutscher_name'],
-                            'en': taxon['english_name']
+                            'en': taxon['english_name'],
+                            'count': taxon['count']
                         } 
                         for taxon in vals
                     }
