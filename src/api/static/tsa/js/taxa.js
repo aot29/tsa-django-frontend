@@ -1,10 +1,23 @@
+/**
+Functions for the taxonomic tree under 
+"Broswe by systematics" button
+**/
+
 document.addEventListener("DOMContentLoaded", () => {
     initSpecies();
 });
 
 function initSpecies() {
+    uncheck_all_taxa();
     $('#search_species').show();
     $('#browse_taxa').hide();
+}
+
+function uncheck_all_taxa() {
+    var all_checkboxes = $('input[name=taxon]');
+    for (var i = 0; i < all_checkboxes.length; i++) {
+        all_checkboxes[i].checked = false;
+    }
 }
 
 /*
@@ -129,12 +142,19 @@ taxon_level: int index for the level array
 opened: bool is the tree element opened ('+') or closed ('-')
 */
 function makeTaxonEl(taxon, taxon_de, taxon_en, taxon_level, count, opened) {
-    // localize taxon name, 'locale' is determined in tsa.js    
+    // localize taxon name, 'locale' is determined in tsa.js, print count
     if (locale == 'deutsch') { 
         var taxon_name = (taxon_de)? `${taxon} (${taxon_de}, ${count})`: `${taxon} (${count})`;
     } else {
         var taxon_name = (taxon_en)? `${taxon} (${taxon_en}, ${count})`: `${taxon} (${count})`;
     }
+
+    // taxon checkbox
+    if (count > 0) {
+        checkbox = `<input type="checkbox" name="taxon" value="${level[taxon_level]}_${taxon}"/>`;
+        var taxon_name = `${taxon_name} ${checkbox}`;  
+    }
+
     if (!opened) {
         // taxon is 'closed', i.e. has no children in the JSON returned from the server
         response = `<div class="taxon taxon_level_${taxon_level}">
@@ -162,6 +182,11 @@ function makeLeafEl(taxon, taxon_de, taxon_en, count) {
         var taxon_name = (taxon_de)? `<span class="species">${taxon}</span> (${taxon_de}, ${count})`: `<span class="species">${taxon} (${count})</span>`;
     } else {
         var taxon_name = (taxon_en)? `<span class="species">${taxon}</span> (${taxon_en}, ${count})`: `<span class="species">${taxon} (${count})</span>`;
+    }
+    // taxon checkbox
+    if (count > 0) {
+        checkbox = `<input type="checkbox" name="taxon" value="${level[taxon_level]}_${taxon}"/>`;
+        var taxon_name = `${taxon_name} ${checkbox}`;  
     }
     response = `<div class="taxon taxon_level_${taxon_level}">${taxon_name}</div>`;
     return response;

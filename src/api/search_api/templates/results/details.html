@@ -36,7 +36,7 @@
                 {{result.author}}
             </p><p>
             <!-- COLLECTION -->
-                <span class="details_header" i18n-key="search_collection">Collection</span>
+                <span class="details_header" i18n-key="collection">Collection</span>
                 {% if result.collection %}
                     {{result.collection}}
                 {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
@@ -50,7 +50,7 @@
                 {% endif %}
             </p><p>
                 <!-- TIME -->
-                <span class="details_header" i18n-key="details_time">Time</span>
+                <span class="details_header" i18n-key="time">Time</span>
                 {% if result.recording_time %}
                     {{result.recording_time }}
                 {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
@@ -64,7 +64,7 @@
                 {% endif %}
             </p><p>
                 <!-- Habitat -->
-                <span class="details_header" i18n-key="search_habitat">Habitat</span>
+                <span class="details_header" i18n-key="habitat">Habitat</span>
                 {% if result.habitat %}
                     {{result.habitat}}
                 {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
@@ -74,21 +74,21 @@
         <div class="col-2">
             <p>
                 <!-- Age -->
-                <span class="details_header" i18n-key="search_age">Age</span>
+                <span class="details_header" i18n-key="age">Age</span>
                 {% if result.age %}
                     <span i18n-key="age_{{result.age}}"/>
                 {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
                 {% endif %}
             </p><p>
                 <!-- Sex -->
-                <span class="details_header" i18n-key="search_sex">Sex</span>
+                <span class="details_header" i18n-key="sex">Sex</span>
                 {% if result.sex %}
                     <span i18n-key="sex_{{result.sex}}"/>
                 {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
                 {% endif %}
            </p><p>
                <!-- SOUND TYPE -->
-                <span class="details_header" i18n-key="result_sound_type">Sound</span>
+                <span class="details_header" i18n-key="sound_type">Sound</span>
                 {% if result.sound_type %}
                     {{result.sound_type}}
                 {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
@@ -119,21 +119,21 @@
         <div class="col-3">
             <p>
             <!-- TYPE -->
-                <span class="details_header" i18n-key="search_recording_type">Recording type</span>
+                <span class="details_header" i18n-key="recording_type">Recording type</span>
                 {% if result.recording_type %}
                     <span i18n-key="search_recording_type_{{result.recording_type}}"/>
                 {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
                 {% endif %}
             </p><p>
             <!-- QUALITY -->
-                <span class="details_subheader" i18n-key="search_sound_quality">Sound quality</span>
+                <span class="details_subheader" i18n-key="sound_quality">Sound quality</span>
                 {% if result.sound_quality %}
                     {{result.sound_quality|upper}}
                 {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
                 {% endif %}
             </p><p>
             <!-- LICENSE -->
-                <span class="details_header" i18n-key="search_license">Terms of use</span>
+                <span class="details_header" i18n-key="license">Terms of use</span>
                 {% if result.usage_permission %}
                     {{result.usage_permission}}
                 {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
@@ -176,7 +176,7 @@
                 {% endif %}
             </p><p>
             <!-- EQUIPMENT -->
-                <span class="details_header" i18n-key="search_equipment">Equipment</span>
+                <span class="details_header" i18n-key="recording_equipment">Equipment</span>
                 {% if result.recording_equipment %}
                     {{result.recording_equipment}}
                 {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
@@ -204,7 +204,7 @@
         </div>
         <div class="col-5">
                 <!-- PLACE -->
-                <span class="details_header" i18n-key="result_place">Place</span>
+                <span class="details_header" i18n-key="place">Place</span>
                 {% if result.scenic_area %}
                     {{result.scenic_area}}
                 {% endif %}
@@ -246,7 +246,7 @@
         <div class="col-12">
             <p>
                 <!-- DESCRIPTION -->
-                <span class="details_header" i18n-key="result_description">Description</span>
+                <span class="details_header" i18n-key="description">Description</span>
                 {% if result.description %}
                     {{result.description}}
                 {% endif %}

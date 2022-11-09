@@ -93,7 +93,56 @@ class QueryHandler():
             self._register_species_filter('Deutscher_Name')
         if 'English_Name' in self.params:
             self._register_species_filter('English_Name')
+            
+        # additional filter for taxa from systematics tree
+        self._register_taxa_filter()
 
+    def _register_taxa_filter(self):
+        """
+        Taxa from checkboxes in browse systematics
+        Single parameter values are in the form level_name, e.g. taxon=class_Actinopterygii 
+        There can be multiple values, e.g. taxon=ordo_Gadiformes&taxon=ordo_Siluriformes
+        """
+        if 'taxon' not in self.params: return
+        taxa = self.request.GET.getlist('taxon')
+        if taxa == ['']: return
+        species = []
+        for taxon in taxa:
+            level,name = taxon.split('_')
+            species.extend(self._get_species_in_taxon(level,name))
+        self.filters &= Q(species__in=species)
+
+    def _get_species_in_taxon(self, level, name):
+        """
+        Returns a list of species latin names in the given taxon.
+        Only species in the main table are returned.
+        The database doesn't have usable primary keys, so have to bypass the model
+
+        level: a taxonomic level, e.g. "class"
+        name: the name of a taxon, e.g. "Actinopterygii"
+        """
+        from django.db import connection
+        species = []
+
+        # make a sql query template for the query, 
+        # convert "level" parameter to fields in "system" model
+        query_level_tpl = {
+            'class': "system.klasse=%(name)s", 
+            'ordo': "system.ordo=%(name)s", 
+            'familia': "system.familia=%(name)s",  
+            'genus': "system.genus=%(name)s", 
+            'species': "system.artname=%(name)s"
+        }
+        if level not in query_level_tpl.keys(): raise Exception('unknown taxon level')
+        query_tpl = "select unique(main.species) from system,main where main.species=system.artname and %s and main.recording_type in ('w', 'z')" % query_level_tpl[level]
+
+        # params passed as named parameters, so safe
+        with connection.cursor() as cursor:
+            cursor.execute(query_tpl, {'name': name})
+            results = cursor.fetchall()
+        species = [result[0] for result in results]
+        return species
+    
     def _register_month_filter(self):
         """
         Month (of the year, recurring) ae compared to model field recording_date.

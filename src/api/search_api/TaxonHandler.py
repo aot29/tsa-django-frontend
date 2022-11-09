@@ -34,15 +34,30 @@ class TaxonHandler():
             
         return results
 
-    def _count(self, snippet):
+    def _count(self, level, name):
         """
+        Counts the number of species recordings under this taxon in the main table
         The database doesn't have usable primary keys, so have to bypass the model
 
-        snippet is a piece of SQL, e.g. "system.klasse='Mammalia'"
+        level is a taxonomical level as in the "system" model, e.g. "class"
+        name is the name of a taxon, e.g. "Actinopterygii"
         """
         from django.db import connection
+        # make a sql query template for the query, 
+        # convert "level" parameter to fields in "system" model
+        # do not use string replacement here, to prevent sql injection.
+        query_level_tpl = {
+            'class': "system.klasse=%(name)s", 
+            'ordo': "system.ordo=%(name)s", 
+            'familia': "system.familia=%(name)s",  
+            'genus': "system.genus=%(name)s", 
+            'species': "system.artname=%(name)s"
+        }
+        if level not in query_level_tpl.keys(): raise Exception('unknown taxon level')
+        query_tpl = "select count(main.unique_identifier) from system,main where main.species=system.artname and %s and main.recording_type in ('w', 'z')" % query_level_tpl[level]
+
         with connection.cursor() as cursor:
-            cursor.execute("select count(main.unique_identifier) from system,main where main.species=system.artname and %s and main.recording_type in ('w', 'z')" % snippet)
+            cursor.execute(query_tpl, {'name': name})
             row = cursor.fetchone()
         return row[0]
         
@@ -50,7 +65,7 @@ class TaxonHandler():
         """Return classes in system table"""
         vals = System.objects.filter(klasse__isnull=False).values('klasse').distinct().order_by('klasse')
         for taxon in vals:
-            taxon['count'] = self._count("system.klasse='%s'" % taxon['klasse'])
+            taxon['count'] = self._count("class", taxon['klasse'])
             
         results =   {taxon['klasse']:{
                         'children': None,
@@ -70,7 +85,7 @@ class TaxonHandler():
                 .values('ordo', 'ordnung_dt_field')\
                 .distinct().order_by('ordo')
         for taxon in vals:
-            taxon['count'] = self._count("system.ordo='%s'" % taxon['ordo'])
+            taxon['count'] = self._count("ordo", taxon['ordo'])
         results =   {
                         taxon['ordo']:{
                             'children': None, 
@@ -91,7 +106,7 @@ class TaxonHandler():
                 .values('familia', 'familie_dt_field', 'familia_en')\
                 .distinct().order_by('familia')
         for taxon in vals:
-            taxon['count'] = self._count("system.familia='%s'" % taxon['familia'])
+            taxon['count'] = self._count("familia", taxon['familia'])
         results =   {
                         taxon['familia']:{
                             'children': None, 
@@ -114,7 +129,7 @@ class TaxonHandler():
                 .values('genus')\
                 .distinct().order_by('genus')
         for taxon in vals:
-            taxon['count'] = self._count("system.genus='%s'" % taxon['genus'])
+            taxon['count'] = self._count("genus", taxon['genus'])
         results = {
                 taxon['genus']:{
                     'children': None,
@@ -134,7 +149,7 @@ class TaxonHandler():
                 .values('species', 'deutscher_name', 'english_name')\
                 .distinct().order_by('species')
         for taxon in vals:
-            taxon['count'] = self._count("system.artname='%s %s'" % (genus_name, taxon['species']))
+            taxon['count'] = self._count("species", "%s %s" % (genus_name, taxon['species']))
         results =   {
                         "%s %s" % (genus_name, taxon['species']):{
                             'children': None, 

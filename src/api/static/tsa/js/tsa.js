@@ -185,19 +185,26 @@ function openById() {
 /* search result tags */
 document.addEventListener("DOMContentLoaded", () => {
     // these parameters are not useful search result tags
-    var skipKeys = ['language', 'page']
+    var skipKeys = ['language', 'page', 'show']
     if ($('#tags')) {
         var tagsHTML = '';
         var url = new URL(window.location);
         url.searchParams.forEach((value, key) => {
             if (value && !skipKeys.includes(key) ) {
                 tagLabel = document.createElement('span');
-                tagLabel.setAttribute('i18n-key', key);
+                var attName = key;
+                var attVal = value;
+                if (key == 'taxon') {
+                    attName = value.split('_')[0];
+                    attVal = value.split('_')[1];
+                }
+                console.log(attName)
+                tagLabel.setAttribute('i18n-key', attName);
                 translateElement(tagLabel);
                 tagsHTML += `
                     <button type="button" class="btn btn-outline-secondary btn-sm tag"
                      onClick="removeTag('${key}');">
-                        ${tagLabel.innerHTML}: ${value} <i class="fas fa-times"></i>
+                        ${tagLabel.innerHTML}: ${attVal} <i class="fas fa-times"></i>
                     </button>
                 `;
             }

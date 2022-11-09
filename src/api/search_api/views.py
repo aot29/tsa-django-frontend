@@ -95,22 +95,26 @@ def map_html(request):
                 # extract coordinates from results
                 latitudes = [result['latitude'] for result in results_returned if result['latitude'] is not None]
                 longitudes = [result['longitude'] for result in results_returned if result['latitude'] is not None]
-                context = {
-                    'results': results_returned,
-                    'result_total': len(results),
-                    'results_returned': len(results_returned),
-                    'mean_latitude': statistics.mean(latitudes),
-                    'mean_longitude': statistics.mean(longitudes),
-                    'max_latitude': max(latitudes),
-                    'max_longitude': max(longitudes),
-                    'min_latitude': min(latitudes),
-                    'min_longitude': min(longitudes),
-                }
-                # add a warning if results have been truncated
-                if len(results_returned) < len(results):
-                    context['warning'] = 'warning_truncated'
-                # plot results on map
-                return render(request, 'results/map_list.html', context)
+                if len(latitudes) > 0 and len(longitudes) > 0:
+                    context = {
+                        'results': results_returned,
+                        'result_total': len(results),
+                        'results_returned': len(results_returned),
+                        'mean_latitude': statistics.mean(latitudes),
+                        'mean_longitude': statistics.mean(longitudes),
+                        'max_latitude': max(latitudes),
+                        'max_longitude': max(longitudes),
+                        'min_latitude': min(latitudes),
+                        'min_longitude': min(longitudes),
+                    }
+                    # add a warning if results have been truncated
+                    if len(results_returned) < len(results):
+                        context['warning'] = 'warning_truncated'
+                    # plot results on map
+                    return render(request, 'results/map_list.html', context)
+                else:
+                    # there are results, but none with geographical coordinates
+                    return render(request, 'results/map_list.html', {'warning': 'no_coords'})
 
             # if the only parameter is language, return search form
             elif len(params)==1 and 'language' in params:
