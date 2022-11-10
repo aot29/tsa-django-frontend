@@ -283,27 +283,15 @@ h1 .species {
     margin-right: 1rem;
     font-size: 1rem;
 }
-
-audio.mini {
-    filter: sepia(0%) saturate(100%) grayscale(1) contrast(99%) invert(100%);
-    width: 200px;
-    height: 25px;
-}
-.table tr:hover audio.mini {
-    filter: sepia(0%) saturate(100%) grayscale(1) contrast(99%) invert(0%);
-}
 .table th {
     white-space: nowrap;
 }
 .table th {
     color: #666;
 }
+
 .table th.sortable a, .table th.sortable i {
     color: black;
-}
-audio.maxi {
-    margin-top: 1rem;
-    width: 100%;
 }
 .details_header {
     display: block;
@@ -314,6 +302,33 @@ audio.maxi {
 }
 .details_warning {
     font-style: italic;
+}
+
+/* AUDIO PLAYER in results table */
+audio.mini {
+    filter: sepia(0%) saturate(100%) grayscale(1) contrast(99%) invert(100%);
+    width: 200px;
+    height: 25px;
+}
+.table tr:hover audio.mini {
+    filter: sepia(0%) saturate(100%) grayscale(1) contrast(99%) invert(0%);
+}
+audio.maxi {
+    margin-top: 1rem;
+    width: 100%;
+}
+.hidden {
+    display: none!important;
+}
+td.play {
+    vertical-align: middle;
+}
+.play-btn {
+    color: #7da30b;
+    cursor: pointer;
+}
+.table tr:hover .play-btn {
+    color: #6c757d;
 }
 
 /* Results list tabs */
@@ -391,3 +406,4 @@ audio.maxi {
     left: 1rem;
     border: 1px solid #999;
 }
+

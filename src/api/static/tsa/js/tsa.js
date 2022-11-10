@@ -185,7 +185,7 @@ function openById() {
 /* search result tags */
 document.addEventListener("DOMContentLoaded", () => {
     // these parameters are not useful search result tags
-    var skipKeys = ['language', 'page', 'show']
+    var skipKeys = ['language', 'page', 'show', 'order_by', 'sort']
     if ($('#tags')) {
         var tagsHTML = '';
         var url = new URL(window.location);
@@ -198,7 +198,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     attName = value.split('_')[0];
                     attVal = value.split('_')[1];
                 }
-                console.log(attName)
                 tagLabel.setAttribute('i18n-key', attName);
                 translateElement(tagLabel);
                 tagsHTML += `
@@ -217,3 +216,4 @@ function removeTag(key) {
     tagLink.searchParams.set(key, '');
     location.href = tagLink;
 }
+

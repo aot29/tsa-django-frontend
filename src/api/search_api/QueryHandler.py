@@ -86,7 +86,7 @@ class QueryHandler():
             pass # handled by register_year_filter
 
         # additional filters for month
-        self._register_month_filter()        
+        self._register_month_filter()
 
         # additional filters for species common names
         if 'Deutscher_Name' in self.params:
@@ -159,16 +159,20 @@ class QueryHandler():
         if 'from_year' in self.params and 'to_year' in self.params:
 
             # param from_year is empty
-            if not self.params['from_year']: 
-                self.params['from_year'] = '1900'
-            from_date = datetime(int(self.params['from_year']), 1, 1)
-            self.filters &= Q(recording_date__gte=from_date) 
+            #if not self.params['from_year']: 
+            #    self.params['from_year'] = '1900'
+            #logging.info(self.params['from_year']=='1900')
+            if self.params['from_year'] != '1900':
+                from_date = datetime(int(self.params['from_year']), 1, 1)
+                self.filters &= Q(recording_date__gte=from_date) 
             
             # param to_year is empty
-            if not self.params['to_year']: 
-                self.params['to_year'] =datetime.now().year
-            to_date = datetime(int(self.params['to_year']), 12, 31)
-            self.filters &= Q(recording_date__lte=to_date) 
+            #if not self.params['to_year']: 
+            #    self.params['to_year'] =datetime.now().year
+            #logging.info(self.params['to_year']==str(datetime.now().year))
+            if self.params['to_year'] != str(datetime.now().year):
+                to_date = datetime(int(self.params['to_year']), 12, 31)
+                self.filters &= Q(recording_date__lte=to_date) 
 
     def _register_has_coords_filter(self):
         """

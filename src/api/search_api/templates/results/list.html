@@ -28,6 +28,7 @@
         <table class="table table-hover table-sm" id="results_table">
             <thead">
                 <tr class="table_header_tr">
+                    <th scope="col" class="th_player"></th>
                     <th scope="col" class="sortable" id="th_species"><span i18n-key="species">Species</span></th>
                     <th scope="col" class="sortable" id="th_duration"><span i18n-key="duration">Duration</span></th>
                     <th scope="col" class="sortable" id="th_author"><span i18n-key="author">Author</span></th>
@@ -43,6 +44,19 @@
             <tbody>
                 {% for result in results %}
                 <tr>
+                    <td class="play">
+                    <!-- PLAYER -->
+                        {% if result.filename %}
+                        <audio class="hidden" 
+                            id="audio_{{result.filename}}" 
+                            src="https://www.tierstimmenarchiv.de/recordings/{{result.filename}}_short.mp3" 
+                            controls preload="none"
+                            onEnded="toggleAudio(); return(false);"></audio>
+                        <i id="btn_{{result.filename}}" 
+                            class="fas fa-play-circle fa-2x play-btn" 
+                            onClick="toggleAudio('{{result.filename}}'); return(false);"></i>
+                        {% endif %}
+                    </td>
                     <!-- SPECIES -->
                     <td class="species">
                         <a href="/search/query.html?species={{result.species}}"><span class="species">{{result.species}}</span></a><br/>
@@ -105,15 +119,11 @@
                         {% endif %}
                     </td>
         
-                    <!-- DETAILS -->
                     <td>
+                    <!-- DETAILS LINK -->
                         <a href="showdetails.html?unique_identifier={{result.unique_identifier}}">
                             {{result.unique_identifier}}
                         </a><br/>
-                    <!-- PLAYER -->
-                        {% if result.filename %}
-                        <audio class="mini" src="https://www.tierstimmenarchiv.de/recordings/{{result.filename}}_short.mp3" controls preload="none"/>
-                        {% endif %}
                     </td>
                 </tr>
                 {% endfor %}
