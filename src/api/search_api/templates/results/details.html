@@ -5,15 +5,37 @@
 <div class="container details-wrapper">
     <!-- PLAYER -->
     {% if result.filename %}
-    <div class="row audio-wrapper">
-        <div class="col">
-            <audio class="maxi" src="https://www.tierstimmenarchiv.de/recordings/{{result.filename}}_short.mp3" controls preload="metadata"/> 
+    <div class="row align-items-end audio-wrapper">
+        <div class="col-6">
+            <audio 
+                class="maxi" 
+                src="https://www.tierstimmenarchiv.de/recordings/{{result.filename}}_short.mp3" 
+                controls preload="metadata"            
+                />
+        </div>
+        <div class="col-3">
+            <!-- download button -->
+            <button 
+                class="btn btn-sm btn-outline-light" 
+                style="margin-bottom: 0.5rem;"
+                onclick="downloadWAV()"
+                disabled>
+                <span i18n-key="download_wav">Download audio file</span>
+            </button>
+        </div>
+        <div class="col-3">
+            <!-- LICENSE -->
+                <span class="details_header" i18n-key="license">Terms of use</span>
+                {% if result.usage_permission %}
+                    {{result.usage_permission}}
+                {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
+                {% endif %}
         </div>
     </div>
     {% endif %}
     <div class="row">
         <div class="col-12">
-            {{result.unique_identifier}}
+            <b>{{result.unique_identifier}}</b>
         </div>
     </div>
     <div class="row">
@@ -32,7 +54,7 @@
         <div class="col-2">
             <p>
                 <!-- RECORDIST -->
-                <span class="details_header" i18n-key="result_author">Author</span>
+                <span class="details_header" i18n-key="author">Author</span>
                 {{result.author}}
             </p><p>
             <!-- COLLECTION -->
@@ -43,7 +65,7 @@
                 {% endif %}
             </p><p>
                 <!-- DATE -->
-                <span class="details_header" i18n-key="result_date">Date</span>
+                <span class="details_header" i18n-key="date">Date</span>
                 {% if result.recording_date %}
                     {{result.recording_date | date:"d.m.Y" }}
                 {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
@@ -126,54 +148,65 @@
                 {% endif %}
             </p><p>
             <!-- QUALITY -->
-                <span class="details_subheader" i18n-key="sound_quality">Sound quality</span>
-                {% if result.sound_quality %}
-                    {{result.sound_quality|upper}}
-                {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
-                {% endif %}
+                <div class="property">
+                    <span class="details_subheader" i18n-key="sound_quality">Sound quality</span>
+                </div>
+                <div class="value">
+                    {% if result.sound_quality %}
+                        {{result.sound_quality|upper}}
+                    {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
+                    {% endif %}
+                </div>
             </p><p>
-            <!-- LICENSE -->
-                <span class="details_header" i18n-key="license">Terms of use</span>
-                {% if result.usage_permission %}
-                    {{result.usage_permission}}
-                {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
-                {% endif %}
+                <div class="property">
+                    <span class="details_subheader" i18n-key="recording_number">Recording number</span>
+                </div>
+                <div class="value">
+                    {% if result.recording_number %}
+                        {{result.recording_number}}
+                    {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
+                    {% endif %}
+                </div>
+                <div class="property">
+                    <span class="details_subheader" i18n-key="start_position">Start</span>
+                    <br/>
+                    <span class="details_subheader" i18n-key="end_position">End</span>
+                    <br/>
+                    <span class="details_subheader" i18n-key="duration">Duration</span>
+                </div>
+                <div class="value">
+                    {% if result.start_position %}
+                        {{result.start_position|time:"H:i:s"}}
+                    {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
+                    {% endif %}
+                    <br/>
+                    {% if result.end_position %}
+                        {{result.end_position|time:"H:i:s"}}
+                    {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
+                    {% endif %}
+                    <br/>
+                    {% if result.duration %}
+                        {{result.duration|time:"H:i:s"}}
+                    {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
+                    {% endif %}
+                </div>
             </p><p>
-                <span class="details_subheader" i18n-key="recording_number">Recording number</span>
-                {% if result.recording_number %}
-                    {{result.recording_number}}
-                {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
-                {% endif %}
-            </p><p>
-                <span class="details_subheader" i18n-key="start_position">Start</span>
-                {% if result.start_position %}
-                    {{result.start_position|time:"H:i:s"}}
-                {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
-                {% endif %}
-                <br/>
-                <span class="details_subheader" i18n-key="end_position">End</span>
-                {% if result.end_position %}
-                    {{result.end_position|time:"H:i:s"}}
-                {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
-                {% endif %}
-                <br/>
-                <span class="details_subheader" i18n-key="duration">Duration</span>
-                {% if result.duration %}
-                    {{result.duration|time:"H:i:s"}}
-                {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
-                {% endif %}
-            </p><p>
-                <span class="details_subheader" i18n-key="sample_rate">Sample rate</span>
-                {% if result.sample_rate %}
-                    {{result.sample_rate}}
-                {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
-                {% endif %}
-                <br/>
-                <span class="details_subheader" i18n-key="bit_depth">Bit depth</span>
-                {% if result.bit_depth %}
-                    {{result.bit_depth}}
-                {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
-                {% endif %}
+                <div class="property">
+                    <span class="details_subheader" i18n-key="sample_rate">Sample rate</span>
+                    <br/>
+                    <span class="details_subheader" i18n-key="bit_depth">Bit depth</span>
+                </div>
+                <div class="value">
+                    {% if result.sample_rate %}
+                        {{result.sample_rate}}
+                    {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
+                    {% endif %}
+                    <br/>
+                    {% if result.bit_depth %}
+                        {{result.bit_depth}}
+                    {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
+                    {% endif %}
+                </div>
             </p><p>
             <!-- EQUIPMENT -->
                 <span class="details_header" i18n-key="recording_equipment">Equipment</span>
@@ -183,23 +216,29 @@
                 {% endif %}
             </p><p>
             <!-- TAPE -->
-                <span class="details_subheader" i18n-key="tape_identifier">Identifier</span>
-                {% if result.tape_identifier %}
-                    {{result.tape_identifier}}
-                {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
-                {% endif %}
-                <br/>
-                <span class="details_subheader" i18n-key="tape_number">Number</span>
-                {% if result.tape_number %}
-                    {{result.tape_number}}
-                {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
-                {% endif %}
-                <br/>
-                <span class="details_subheader" i18n-key="tape_speed">Speed</span>
-                {% if result.tape_speed %}
-                    {{result.tape_speed}}
-                {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
-                {% endif %}
+                <div class="property">
+                    <span class="details_subheader" i18n-key="tape_identifier">Identifier</span>
+                    <br/>
+                    <span class="details_subheader" i18n-key="tape_number">Number</span>
+                    <br/>
+                    <span class="details_subheader" i18n-key="tape_speed">Speed</span>
+                </div>
+                <div class="value">
+                    {% if result.tape_identifier %}
+                        {{result.tape_identifier}}
+                    {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
+                    {% endif %}
+                    <br/>
+                    {% if result.tape_number %}
+                        {{result.tape_number}}
+                    {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
+                    {% endif %}
+                    <br/>
+                    {% if result.tape_speed %}
+                        {{result.tape_speed}}
+                    {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
+                    {% endif %}
+                </div>
             </p>
         </div>
         <div class="col-5">

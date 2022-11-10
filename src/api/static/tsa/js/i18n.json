@@ -124,6 +124,7 @@ const translations = {
         "familia": "Family",
         "genus": "Genus",
         "species": "Species",
+        "download_wav": "Download audio file",
     },
     "deutsch": {
         "tsa": "Tierstimmenarchiv",
@@ -221,7 +222,7 @@ const translations = {
         "specimen": "Belegexemplar",
         "weather": "Wetter",
         "tape": "Band",
-        "tape_speed": "Bandgeschwindigkeit",
+        "tape_speed": "Bandgeschw.",
         "tape_identifier": "Bandkennung",
         "tape_number": "Bandnummer",
         "recording": "Aufnahme",
@@ -250,6 +251,7 @@ const translations = {
         "familia": "Familie",
         "genus": "Gattung",
         "species": "Art",
+        "download_wav": "Audiodatei herunterladen",
     },
 }
 
