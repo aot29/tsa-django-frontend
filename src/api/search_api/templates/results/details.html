@@ -33,6 +33,7 @@
         </div>
     </div>
     {% endif %}
+    <div class="container">
     <div class="row">
         <div class="col-12">
             <b>{{result.unique_identifier}}</b>
@@ -147,6 +148,13 @@
                 {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
                 {% endif %}
             </p><p>
+            <!-- EQUIPMENT -->
+                <span class="details_header" i18n-key="recording_equipment">Equipment</span>
+                {% if result.recording_equipment %}
+                    {{result.recording_equipment}}
+                {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
+                {% endif %}
+            </p><p>
             <!-- QUALITY -->
                 <div class="property">
                     <span class="details_subheader" i18n-key="sound_quality">Sound quality</span>
@@ -208,13 +216,6 @@
                     {% endif %}
                 </div>
             </p><p>
-            <!-- EQUIPMENT -->
-                <span class="details_header" i18n-key="recording_equipment">Equipment</span>
-                {% if result.recording_equipment %}
-                    {{result.recording_equipment}}
-                {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
-                {% endif %}
-            </p><p>
             <!-- TAPE -->
                 <div class="property">
                     <span class="details_subheader" i18n-key="tape_identifier">Identifier</span>
@@ -272,7 +273,7 @@
                     {{result.longitude }}
                 {% else %} - 
                 {% endif %}
-                <br/>
+                &nbsp;
                 <span class="details_subheader" i18n-key="details_latitude">Latitude</span>
                 {% if result.latitude %}
                     {{result.latitude }}
@@ -289,9 +290,6 @@
                 {% if result.description %}
                     {{result.description}}
                 {% endif %}
-                {% if result.description_en %}
-                    {{result.description_en}}
-                {% endif %}
             </p><p>
                 <!-- NOTES -->
                 <span class="details_header" i18n-key="notes">Notes</span>
@@ -307,5 +305,6 @@
             <i class="fas fa-backward"></i>
             <span i18n-key="back_to_list">Back to results list</span>
         </a>
-</div>
+    </div>
+    </div>
 {% endblock content %}

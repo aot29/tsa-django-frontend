@@ -96,6 +96,19 @@ class QueryHandler():
             
         # additional filter for taxa from systematics tree
         self._register_taxa_filter()
+        
+        # additional filters for search on map
+        self._register_map_filter()
+        
+    def _register_map_filter(self):
+        if  'map_sw_lat' in self.params and self.params['map_sw_lat'] != '' and \
+            'map_sw_lon' in self.params and \
+            'map_ne_lat' in self.params and \
+            'map_ne_lon' in self.params:
+                self.filters &= Q(latitude__gte=self.params['map_sw_lat']) 
+                self.filters &= Q(longitude__gte=self.params['map_sw_lon']) 
+                self.filters &= Q(latitude__lte=self.params['map_ne_lat']) 
+                self.filters &= Q(longitude__lte=self.params['map_ne_lon']) 
 
     def _register_taxa_filter(self):
         """
@@ -159,18 +172,12 @@ class QueryHandler():
         if 'from_year' in self.params and 'to_year' in self.params:
 
             # param from_year is empty
-            #if not self.params['from_year']: 
-            #    self.params['from_year'] = '1900'
-            #logging.info(self.params['from_year']=='1900')
-            if self.params['from_year'] != '1900':
+            if self.params['from_year'] != '1900' and self.params['from_year'] != '':
                 from_date = datetime(int(self.params['from_year']), 1, 1)
                 self.filters &= Q(recording_date__gte=from_date) 
             
             # param to_year is empty
-            #if not self.params['to_year']: 
-            #    self.params['to_year'] =datetime.now().year
-            #logging.info(self.params['to_year']==str(datetime.now().year))
-            if self.params['to_year'] != str(datetime.now().year):
+            if self.params['to_year'] != str(datetime.now().year) and self.params['to_year'] != '':
                 to_date = datetime(int(self.params['to_year']), 12, 31)
                 self.filters &= Q(recording_date__lte=to_date) 
 
@@ -272,12 +279,20 @@ class QueryHandler():
 
         return results
 
+    def _set_description(self, results):
+        for result in results:
+            if self.language == 'deutsch':
+                results.description = results.description
+            else:
+                results.description = results.description_en
+        
+
 class DetailsQueryHandler(QueryHandler):
     """
     A QueryHandler for paged views. 
 
     Returns
-    * If results found: A Django QuerySet containing 1 recording metadata with all the fields in the Main model.
+    * If results found: A Django QuerySet containing recording metadata with all the fields in the Main model.
     * If no results found: None
     """
 
@@ -301,6 +316,34 @@ class DetailsQueryHandler(QueryHandler):
             
         return page_obj
 
+class MapQueryHandler(QueryHandler):
+    """
+    A QueryHandler for map views. Filters results with no coordinates.
+
+    Returns
+    * If results found: A Django QuerySet containing recording metadata with all the fields in the Main model.
+    * If no results found: None
+    """
+    def __init__(self, request):
+        super().__init__(request)
+
+    def run(self):
+        """
+        Add filters for given GET parameters.
+        Fetch results from database.
+        """
+        # always filter for coords 
+        self.params['has_coords'] = 'true'
+        self._register_has_coords_filter()
+        self._register_all_filters()
+        logging.info(self.filters)
+        q_set = None
+        # make sure at least one param was set
+        # so as not to return the whole database
+        if self.filters != Q():            
+            # fetch the results
+            q_set = Main.objects.filter(self.filters).order_by(self.order)
+        return q_set
 
 class PagedQueryHandler(QueryHandler):
     """

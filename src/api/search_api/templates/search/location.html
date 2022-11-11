@@ -1,3 +1,9 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'leaflet.css' %}" />
+<script src="{% static 'leaflet_1.0.2.js' %}"></script>
+<script src="{% static 'leaflet-areaselect.js' %}"></script>
+<link rel="stylesheet" href="{% static 'leaflet-areaselect.css' %}" />
+
 <!--LOCATION-->
 <div class="row search_sub">
     <div class="col-10">
@@ -17,7 +23,7 @@
     </div>
 </div>
 <div class="collapse" id="collapseLocation">
-    <div class="row">
+    <div class="row" id="searchByLocation">
         <div class="col-5">
             <!-- Country -->
             <label for="search_country" i18n-key="country">Country</label>
@@ -51,7 +57,38 @@
             <input type="search" id="search_locality" name="locality" class="form-control" autocomplete="off" />
         </div>
         <div class="col-2 text-center">
-            <button class="btn btn-secondary" disabled><span i18n-key="search_map">Search on map</span></button>
+            <!-- Open map button -->
+            <button class="btn btn-secondary" onClick="initMap(); return(false);">
+                <span i18n-key="search_map">Search on map</span>
+            </button>
         </div>
     </div>
+
+    <!-- SEARCH MAP-->
+    <div class="row" id="searchMap">
+        <div class="row">
+            <div class="col-10">
+                <!-- MAP -->
+                <div class="row justify-content-center map">
+                    <div id="map" style="width: 600px; height: 400px;"></div>
+                    <!-- hidden fields with selected area coords -->
+                    <input type="hidden" id="map_sw_lat" name="map_sw_lat"/>
+                    <input type="hidden" id="map_sw_lon" name="map_sw_lon"/>
+                    <input type="hidden" id="map_ne_lat" name="map_ne_lat"/>
+                    <input type="hidden" id="map_ne_lon" name="map_ne_lon"/>
+                </div>
+            </div>
+            <div class="col-2">
+                <!-- Back to search by location button -->
+                <div class="col-2 text-right">
+                    <button class="btn btn-secondary"
+                        onClick="initLocation(); return(false);" >
+                        <span i18n-key="search_by_location">Search by location</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </div>
+

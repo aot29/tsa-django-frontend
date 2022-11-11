@@ -185,7 +185,10 @@ function openById() {
 /* search result tags */
 document.addEventListener("DOMContentLoaded", () => {
     // these parameters are not useful search result tags
-    var skipKeys = ['language', 'page', 'show', 'order_by', 'sort']
+    var skipKeys = [
+        'language', 'page', 'show', 'order_by', 'sort',
+    ]
+
     if ($('#tags')) {
         var tagsHTML = '';
         var url = new URL(window.location);
@@ -194,26 +197,61 @@ document.addEventListener("DOMContentLoaded", () => {
                 tagLabel = document.createElement('span');
                 var attName = key;
                 var attVal = value;
+
+                // skip year tags when the default values are shown, e.g. from year: 1900 
+                if (key == 'from_year' && value == '1900') return;
+                if (key == 'to_year' && value == new Date().getFullYear()) return;
+
+                // taxon tag are in the form level_taxon, e.g. class_Aves, split these
                 if (key == 'taxon') {
                     attName = value.split('_')[0];
                     attVal = value.split('_')[1];
                 }
+
+
+                // translate tags
                 tagLabel.setAttribute('i18n-key', attName);
                 translateElement(tagLabel);
-                tagsHTML += `
-                    <button type="button" class="btn btn-outline-secondary btn-sm tag"
-                     onClick="removeTag('${key}');">
-                        ${tagLabel.innerHTML}: ${attVal} <i class="fas fa-times"></i>
-                    </button>
-                `;
+                                
+                // handle tag for map search
+                if (key == "map_sw_lat") {
+                    // draw tag as button. Click on it to remove search parameter
+                    tagsHTML += `
+                        <button type="button" class="btn btn-outline-secondary btn-sm tag"
+                         onClick="removeMapTags();">
+                            ${tagLabel.innerHTML} <i class="fas fa-times"></i>
+                        </button>
+                    `;
+                                        
+                } else if (["map_sw_lon", "map_ne_lat", "map_ne_lon"].includes(key)) {
+                    return;
+
+                } else {
+                    // draw tag as button. Click on it to remove search parameter
+                    tagsHTML += `
+                        <button type="button" class="btn btn-outline-secondary btn-sm tag"
+                         onClick="removeTag('${key}');">
+                            ${tagLabel.innerHTML}: ${attVal} <i class="fas fa-times"></i>
+                        </button>
+                    `;
+                }
             }
         })
         $('#tags').html(tagsHTML)
     }
 });
+
 function removeTag(key) {
     var tagLink = new URL(window.location);
     tagLink.searchParams.set(key, '');
     location.href = tagLink;
 }
 
+function removeMapTags() {
+    var tagLink = new URL(window.location);
+    tagLink.searchParams.set("map_sw_lat", '');
+    tagLink.searchParams.set("map_sw_lon", '');
+    tagLink.searchParams.set("map_ne_lat", '');
+    tagLink.searchParams.set("map_ne_lon", '');
+    location.href = tagLink;
+}

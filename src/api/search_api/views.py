@@ -1,8 +1,8 @@
 import logging
 from django.shortcuts import render
-from django.http import JsonResponse
-from .QueryHandler import QueryHandler, PagedQueryHandler, DetailsQueryHandler
+from .QueryHandler import PagedQueryHandler, DetailsQueryHandler, MapQueryHandler
 import statistics
+from datetime import datetime
 
 logging.basicConfig(level='INFO')
 
@@ -61,7 +61,8 @@ def map_html(request):
     Show a map of recording locations.
     Maps are plotted using Leaflet (https://leafletjs.com/) and OpenStreetMap (https://osm.org).
 
-    Maps don't use a pager, but returnat most max_results (default 200).
+    Maps don't use a pager, but return at most max_results (default 200).
+    Only results with coordinates are considered.
     
     Example: 
         http://localhost:8000/search/map.html?species=Garrulus+glandarius&state=Brandenburg
@@ -72,7 +73,7 @@ def map_html(request):
     * If no results: returns input form HTML and warning.
     """
     try:
-        # maximum number of results returned
+        # maximum number of results returned in a map
         max_results = 200
         
         # put GET parameters in a dict
@@ -83,12 +84,12 @@ def map_html(request):
             return render(request, 'search/search.html', None)
         else:
             # always filter for coords 
-            params['has_coords'] = 'true'
+            #request.GET['has_coords'] = 'true'
             # pass the parameters to a query handler object, run the query
             # don't use a pager for the map
-            handler = QueryHandler(request)
+            handler = MapQueryHandler(request)
             results = handler.run()
-             
+
             # serialize the results as HTML
             if results:
                 results_returned = results.values()[:min(max_results, len(results))]
@@ -107,7 +108,7 @@ def map_html(request):
                         'min_latitude': min(latitudes),
                         'min_longitude': min(longitudes),
                     }
-                    # add a warning if results have been truncated
+                    # add a warning if results have been truncated to max_results
                     if len(results_returned) < len(results):
                         context['warning'] = 'warning_truncated'
                     # plot results on map
@@ -168,7 +169,13 @@ def _params_empty(params):
     is_empty = True
     if not params or len(params) == 0:
         is_empty = True
+    
     for key, val in params.items():
+        # ignore these parameters when checkeing for empty parameter string
+        if key in ['show', 'language']: continue
+        elif key == 'from_year' and params['from_year'] == '1900': continue
+        elif key == 'to_year' and params['to_year'] == str(datetime.now().year): continue
+        
         if len(val) > 0:
             is_empty = False
             break

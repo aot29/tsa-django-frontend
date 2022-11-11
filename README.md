@@ -67,6 +67,7 @@ Push the new image to MfN Harbour
 ```
 docker tag tsa-django-frontend:latest docker-registry.naturkundemuseum.berlin/tsa/tsa-django-frontend:latest
 docker push docker-registry.naturkundemuseum.berlin/tsa/tsa-django-frontend:latest
+```
 
 ## Extra: re-create the Django app
 The Django app is mounted by docker-compose from the directory ./src 

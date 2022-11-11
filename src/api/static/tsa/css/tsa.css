@@ -20,6 +20,16 @@ a {
 a:hover {
     color: #91bd0d;
 }
+#searchMenuButton {
+    margin-bottom: 0.2rem;
+    margin-left: 2rem;
+}
+#searchMenuButton:hover {
+    background-color: #7da30b;
+}
+#searchMenuButton:hover i {
+    color: white;
+}
 .search-wrapper .row {
     margin-right: 0;
     margin-left: 0;
@@ -50,12 +60,8 @@ a:hover {
 }
 .search-wrapper, .results-wrapper, .details-wrapper {
     margin-top: 1em;
-    padding: 0.5rem 0rem 1rem 0rem;
+    padding: 0rem 0rem 1rem 0rem;
     background-color: white;
-    border-radius: 0.5em;
-}
-.details-wrapper {
-    padding: 1rem;
 }
 .form-outline {
     width: 100%;
@@ -194,6 +200,7 @@ button.btn-primary:not(:disabled):not(.disabled):active,
     margin-top: 5rem;
     background-color: #1a1a1a;
     bottom: 0;
+    min-height: 200px;
 }
 .mfn-footer__container {
     margin: 0;
@@ -345,6 +352,9 @@ h1 .species {
 .map {
     padding: 1rem;
 }
+.leaflet-control-attribution {
+    display: none;
+}
 
 /* Search result tags */
 .tag {
@@ -413,7 +423,6 @@ td.play {
     background-color: #666;
     padding: 1rem;
     margin: 0 0.1rem 1rem 0.1rem;
-    border-radius: 10PX;
 }
 
 /* Details grids */
@@ -429,4 +438,9 @@ td.play {
     padding-left: 10px;
     display: inline-block;
     box-sizing: border-box;
+}
+
+/* SEARCH MAP */
+#searchMap {
+    display: none;
 }
