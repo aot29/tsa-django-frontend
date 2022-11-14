@@ -127,6 +127,10 @@ const translations = {
         "genus": "Genus",
         "species": "Species",
         "download_wav": "Download audio file",
+        "Deutscher_Name": "Deutscher Name",
+        "English_Name": "English Name",
+        "start_date": "Start date",
+        "end_date": "End date",
     },
     "deutsch": {
         "tsa": "Tierstimmenarchiv",
@@ -256,6 +260,10 @@ const translations = {
         "genus": "Gattung",
         "species": "Art",
         "download_wav": "Audiodatei herunterladen",
+        "Deutscher_Name": "Deutscher Name",
+        "English_Name": "English Name",
+        "start_date": "Anfangsdatum",
+        "end_date": "Enddatum",
     },
 }
 

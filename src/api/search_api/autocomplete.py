@@ -25,7 +25,10 @@ def species(request):
         
         # species latin name was requested
         if field == 'species':
-            params = dict({'species': request.GET['q']})
+            params = dict({
+                    'species': request.GET['q'],
+                    'language': request.GET['language']
+                })
             # pass the parameters to a query handler object, run the query        
             handler = SpeciesAutocompleteHandler(params)
 

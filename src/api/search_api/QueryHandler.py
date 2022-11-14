@@ -48,6 +48,7 @@ class QueryHandler():
         Fetch results from database.
         """
         self._register_all_filters()
+
         q_set = None
         # make sure at least one param was set
         # so as not to return the whole database
@@ -62,8 +63,11 @@ class QueryHandler():
 
         # one filter for each model field
         for param_name in self.field_list:
+            # species latin names
+            if param_name == 'species':
+                self._register_species_filter()
             # which description field depends on language
-            if param_name == 'description':
+            elif param_name == 'description':
                 self._register_description_filter()
             # country iso codes are resolved in Laender table
             elif param_name == 'country':
@@ -88,18 +92,21 @@ class QueryHandler():
         # additional filters for month
         self._register_month_filter()
 
+        # additional filters for start/end dates
+        self._register_dates_filter()
+        
         # additional filters for species common names
         if 'Deutscher_Name' in self.params:
-            self._register_species_filter('Deutscher_Name')
+            self._register_common_name_filter('Deutscher_Name')
         if 'English_Name' in self.params:
-            self._register_species_filter('English_Name')
+            self._register_common_name_filter('English_Name')
             
         # additional filter for taxa from systematics tree
         self._register_taxa_filter()
         
         # additional filters for search on map
         self._register_map_filter()
-        
+
     def _register_map_filter(self):
         if  'map_sw_lat' in self.params and self.params['map_sw_lat'] != '' and \
             'map_sw_lon' in self.params and \
@@ -155,6 +162,16 @@ class QueryHandler():
             results = cursor.fetchall()
         species = [result[0] for result in results]
         return species
+
+    def _register_dates_filter(self):
+        date_format = "%d %B %Y"
+        if 'start_date' in self.params and self.params['start_date'] != '':
+            start_date = datetime.strptime(self.params['start_date'], date_format)
+            self.filters &= Q(recording_date__gte=start_date) 
+        if 'end_date' in self.params and self.params['end_date'] != '':
+            end_date = datetime.strptime(self.params['end_date'], date_format)
+            self.filters &= Q(recording_date__lte=end_date)
+            self.filters &= Q(recording_date__isnull=False)
     
     def _register_month_filter(self):
         """
@@ -220,13 +237,33 @@ class QueryHandler():
             else:
                 self.filters &= Q(description_en__icontains=self.params['description'])
         
-    def _register_species_filter(self, param_name):
+    def _register_species_filter(self):
         """
+        Latin names are passed in the form "Latin name (DE or EN common name)",
+        remove the common name part from what has been passed fronm the form
+        before registering the filter
+        """
+        if 'species' in self.params:
+            # remove the latin name between (), 
+            # e.g. Accipiter gentilis (Habicht) -> Accipiter gentilis
+            value = self.params['species'].split('(')[0].strip()
+            self.filters &= Q(species__icontains=value)
+
+    def _register_common_name_filter(self, param_name):
+        """
+        Common names are passed in the form "Common name (Latin name)",
+        first remove the part between ().
+        
         Species common names have to be resolved 
-        by first querying the System table.
+        by querying the System table.
         """
+        # remove the latin name between (), 
+        # e.g. Habicht (Accipiter gentilis) -> Habicht
+        value = self.params[param_name].split('(')[0].strip()
+        # get the latin name from the common name
+        # param_name is "deutscher_name" or "english_name"
         q_set = System.objects.filter(
-            Q(**{param_name.lower():self.params[param_name]})
+            Q(**{param_name.lower():value})
         ).values_list('artname', flat=True)
         # register a new filter with the resolved species name
         self.filters &= Q(species=q_set[0])
@@ -372,6 +409,7 @@ class PagedQueryHandler(QueryHandler):
         Overrides method in parent class
         """
         self._register_all_filters()
+
         page_obj = None
         # make sure at least one param was set
         # so as not to return the whole database

@@ -28,7 +28,15 @@ class SpeciesAutocompleteHandler(BaseHandler):
         """Fetch results from database."""
         results = []
         if self.check('species'):
-            results = Main.objects.filter(species__istartswith=self.params['species']).values_list('species', flat=True).distinct()
+            resolved_names = Main.objects.filter(species__icontains=self.params['species']).values_list('species', flat=True).distinct()
+            # get the german names of species in the db 
+            # from the system table, append the common name to the latin name,
+            # e.g. "Accipiter gentilis (northern goshawk)"
+            results = System.objects.filter(artname__in=resolved_names).values_list('deutscher_name', flat=True)
+            if 'language' in self.params and self.params['language'] == 'deutsch':
+                results = ["%s (%s)" % (result['artname'], result['deutscher_name']) for result in results.values()]
+            else:
+                results = ["%s (%s)" % (result['artname'], result['english_name']) for result in results.values()]
         return results
         
 
@@ -76,6 +84,7 @@ class EnglishNameAutocompleteHandler(Abstract_CommonNameAutocompleHandler):
             # get the english names of species in the db 
             # from the system table
             results = System.objects.filter(artname__in=resolved_names).values_list('english_name', flat=True)
+            results = ["%s (%s)" % (result['english_name'], result['artname']) for result in results.values()]
         return results
 
         
@@ -100,10 +109,10 @@ class GermanNameAutocompleteHandler(Abstract_CommonNameAutocompleHandler):
             latin_names = System.objects.filter(deutscher_name__icontains=self.params['common_name']).values_list('artname', flat=True)
             # filter out names not in db
             resolved_names = self._filter_names(latin_names)
-            logging.info(resolved_names)
-            # get the english names of species in the db 
+            # get the german names of species in the db 
             # from the system table
             results = System.objects.filter(artname__in=resolved_names).values_list('deutscher_name', flat=True)
+            results = ["%s (%s)" % (result['deutscher_name'], result['artname']) for result in results.values()]
         return results
         
 class CountriesHandler(BaseHandler):

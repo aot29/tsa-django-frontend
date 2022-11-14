@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
         $('#toInput').attr('max', max);
         $('#toInput').attr('value', max);
         $('#toSlider').attr('max', max);
-        $('#toSlider').attr('value', max);
+//        $('#toSlider').attr('value', max);
     }
 });
 
@@ -29,12 +29,24 @@ function controlToInput(toSlider, fromInput, toInput, controlSlider) {
     const [from, to] = getParsed(fromInput, toInput);
     fillSlider(fromInput, toInput, '#C6C6C6', '#7da30b', controlSlider);
     setToggleAccessible(toInput);
+    var now_year = new Date().getFullYear();
+    if (to > now_year) {
+        toSlider.value = now_year;
+        toInput.value = now_year;
+    } else if(from <= to) {
+        toSlider.value = to;
+        toInput.value = to;
+    }
+    /*
+    // These are commented out, otherwise it's not possible 
+    // to write directly into the number field
     if (from <= to) {
         toSlider.value = to;
         toInput.value = to;
     } else {
         toInput.value = from;
     }
+    */
 }
 
 function controlFromSlider(fromSlider, toSlider, fromInput) {

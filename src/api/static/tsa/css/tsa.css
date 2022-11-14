@@ -444,3 +444,9 @@ td.play {
 #searchMap {
     display: none;
 }
+
+/* date picker (see also static/datepicker) */
+#startDate, #endDate {
+    width: auto;
+    display: inline;
+}
