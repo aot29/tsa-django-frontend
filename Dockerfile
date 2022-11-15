@@ -10,6 +10,9 @@ RUN \
 pip3 install django && \
 pip3 install djangorestframework && \
 pip3 install markdown && \
-pip3 install mysqlclient
+pip3 install mysqlclient && \
+pip3 install simplekml && \
+pip3 install geojson
+
 
 COPY ./src /src

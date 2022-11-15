@@ -5,6 +5,7 @@ from search_api.views import query_html, showdetails_html, map_html
 from search_api.autocomplete import species, countries, states, areas, scenes, localities
 from search_api.autocomplete import recordist, equipment, collection, habitats, sound_types, uid
 from search_api.views_csv import query_csv
+from search_api.views_geo import geo_kml, geo_json
 from search_api.taxon import taxon_json
 
 urlpatterns = [
@@ -27,4 +28,6 @@ urlpatterns = [
     path('sound_types.json', sound_types),
     path('query.csv', query_csv),
     path('taxon.json', taxon_json),
+    path('geo.kml', geo_kml),
+    path('geo.json', geo_json),
 ]

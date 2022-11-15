@@ -153,13 +153,29 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
-/* CSV */
+/* Download formats */
 function downloadCSV() {
     var url = new URL(window.location);
     url.pathname = "/search/query.csv";
     document.location.href = url.href;
 }
-
+function downloadJSON() {
+    var url = new URL(window.location);
+    url.pathname = "/search/query.json";
+    // open json in new window, as browser will try to display it
+    window.open(url.href, "_blank");
+}
+function downloadKML() {
+    var url = new URL(window.location);
+    url.pathname = "/search/geo.kml";
+    document.location.href = url.href;
+}
+function downloadGeoJSON() {
+    var url = new URL(window.location);
+    url.pathname = "/search/geo.json";
+    // open json in new window, as browser will try to display it
+    window.open(url.href, "_blank");
+}
 /* TABS (Table, Map)*/
 document.addEventListener("DOMContentLoaded", () => {
     if ($('#mapLink')) {

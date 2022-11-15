@@ -19,7 +19,16 @@
                 </ul>
             </div>
             <div class="col-3 d-flex justify-content-end">
-                <button class="btn btn-sm btn-outline-dark" onclick="downloadCSV()"><span i18n-key="download_csv">Download as CSV</span></button>
+                <!-- Download -->
+                <div class = "btn-group">
+                    <button type = "button" class = "btn btn-outline-secondary dropdown-toggle" data-toggle = "dropdown">
+                        <span i18n-key="download">Download</span>
+                    </button>
+                    <ul class="dropdown-menu" role="menu">
+                        <li class="dropdown-item"><a href="#" onclick="downloadCSV();return(false);"><span i18n-key="download_csv">CSV file</span></a></li>
+                        <li class="dropdown-item"><a href="#" onclick="downloadJSON();return(false);"><span i18n-key="download_json">JSON file</span></a></li>
+                    </ul>
+                </div>
             </div>
         </div>
     </div>

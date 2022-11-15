@@ -71,7 +71,16 @@ function showDetails(e) {
                 </ul>
             </div>
             <div class="col-3">
-                <button class="btn btn-sm btn-light" onclick="downloadCSV()"><span i18n-key="download_csv">Download as CSV</span></button>
+                <!-- Download -->
+                <div class = "btn-group">
+                    <button type = "button" class = "btn btn-outline-secondary dropdown-toggle" data-toggle = "dropdown">
+                        <span i18n-key="download_geo">Download geospatial data</span>
+                    </button>
+                    <ul class="dropdown-menu" role="menu">
+                        <li class="dropdown-item" onclick="downloadKML();return(false);"><span i18n-key="download_kml">KML file</span></li>
+                        <li class="dropdown-item" onclick="downloadGeoJSON();return(false);"><span i18n-key="download_geojson">JSON file</span></li>
+                    </ul>
+                </div>
             </div>
         </div>
     </div>
