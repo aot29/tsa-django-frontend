@@ -41,14 +41,27 @@
     </div>
     <div class="row">
         <div class="col-12">
-            <h1>{{result.species_full}} 
-            <span class="species">(
-            {% if result.subspecies %}
-                {{result.species}} {{result.subspecies}}
-            {% else %}
-                {{result.species}}
+            {%if result.species_full %}
+            <!-- Common name and latin name -->
+                <h1>{{result.species_full}} 
+                <span class="species">(
+                {% if result.subspecies %}
+                    {{result.species}} {{result.subspecies}}
+                {% else %}
+                    {{result.species}}
+                {% endif %}
+                )</span></h1>
+            {%else%}
+            <!-- Latin name only -->
+                <h1> 
+                <span class="species">
+                {% if result.subspecies %}
+                    {{result.species}} {{result.subspecies}}
+                {% else %}
+                    {{result.species}}
+                {% endif %}
+                </span></h1>            
             {% endif %}
-            )</span></h1>
         </div>
     </div>
     <div class="row">
