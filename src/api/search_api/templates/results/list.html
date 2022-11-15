@@ -60,7 +60,9 @@
                     <!-- SPECIES -->
                     <td class="species">
                         <a href="/search/query.html?species={{result.species}}"><span class="species">{{result.species}}</span></a><br/>
-                        ({{result.species_full}})
+                        {%if result.species_full%}
+                            ({{result.species_full}})
+                        {%endif%}
                     </td>
                     
                     <!-- DURATION -->

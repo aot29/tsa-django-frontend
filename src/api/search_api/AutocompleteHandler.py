@@ -34,9 +34,19 @@ class SpeciesAutocompleteHandler(BaseHandler):
             # e.g. "Accipiter gentilis (northern goshawk)"
             results = System.objects.filter(artname__in=resolved_names).values_list('deutscher_name', flat=True)
             if 'language' in self.params and self.params['language'] == 'deutsch':
-                results = ["%s (%s)" % (result['artname'], result['deutscher_name']) for result in results.values()]
+                results = [
+                    "%s (%s)" % (result['artname'], result['deutscher_name']) 
+                    if result['deutscher_name']
+                    else result['artname']
+                    for result in results.values() 
+                ]
             else:
-                results = ["%s (%s)" % (result['artname'], result['english_name']) for result in results.values()]
+                results = [
+                    "%s (%s)" % (result['artname'], result['english_name']) 
+                    if result['english_name']
+                    else result['artname']
+                    for result in results.values()
+                ]
         return results
         
 
