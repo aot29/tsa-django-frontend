@@ -24,10 +24,14 @@ function uncheck_all_taxa() {
 Called when the tree is initialized. 
 Calling taxon.json without any parameters returms a list of taxon classes
 */
-var show_all = false;
+var show_all = false; // whether to show all or only species with recordings
 function initTaxa(show_all=false) {
     $('#search_species').hide();
     $('#browse_taxa').show();
+    // clear species search
+    $('#search-main').val('')
+    $('#search_background').prop('checked', false)
+    // draw tree
     show_all = show_all;
     $.ajax(`/search/taxon.json?show_all=${show_all}`, {success: drawTree});
 }
