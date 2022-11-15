@@ -255,3 +255,13 @@ function removeMapTags() {
     tagLink.searchParams.set("map_ne_lon", '');
     location.href = tagLink;
 }
+
+/* open search in new tab */
+var new_tab = false;
+function toggleOpenTab() {
+    new_tab = $('#new_tab').prop('checked');
+    if (new_tab)
+        $('#search_form').prop('target', '_blank');
+    else 
+        $('#search_form').prop('target', '');
+}

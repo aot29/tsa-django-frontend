@@ -23,16 +23,24 @@
     <!-- SEARCH BUTTONS -->
     <div class="container">
         <div class="row">
-            <div class="col-4"></div>
-            <div class="col-8 search_buttons">
+            <div class="col-4">
+                <!-- erase search button -->
                 <button type="button" class="btn btn-light" onClick="clearForm()">
                     <i class="fas fa-times"></i>
                     <span i18n-key="clear_button"">Clear</span>
                 </button>
-                <button type="submit" class="btn btn-primary">
+            </div>
+            <div class="col-8 search_buttons">
+                <!-- main search button -->
+                <button type="submit" class="btn btn-primary" id="main_search_button">
                     <i class="fas fa-search"></i>
                     <span i18n-key="search_button">Search</span>
                 </button>
+                <!-- open in new tab checkbox -->
+                <div class="field_selector">
+                    <input id="new_tab" type="checkbox" onClick="toggleOpenTab();"/>
+                    <label for="new_tab" i18n-key="new_tab">Open in new tab</label>
+                </div>
             </div>
         </div>
     </div>

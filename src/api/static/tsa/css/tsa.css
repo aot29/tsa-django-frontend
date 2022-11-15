@@ -161,6 +161,13 @@ button.btn-primary:not(:disabled):not(.disabled):active,
 .search_buttons {
     text-align: right;
 }
+#main_search_button {
+    padding-left: 1rem;
+    padding-right: 2rem;
+}
+#main_search_button i {
+    margin-right: 1rem;
+}
 .top-row {
     border-top: none;
 }
