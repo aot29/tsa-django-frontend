@@ -247,7 +247,12 @@ class QueryHandler():
             # remove the latin name between (), 
             # e.g. Accipiter gentilis (Habicht) -> Accipiter gentilis
             value = self.params['species'].split('(')[0].strip()
-            self.filters &= Q(species__icontains=value)
+            if 'search_background' in self.params:
+                # include background species in the search
+                self.filters &= Q(species__icontains=value) | Q(background_species__icontains=value)
+            else:
+                # search only species in the foreground
+                self.filters &= Q(species__icontains=value)
 
     def _register_common_name_filter(self, param_name):
         """

@@ -172,7 +172,7 @@ def _params_empty(params):
     
     for key, val in params.items():
         # ignore these parameters when checkeing for empty parameter string
-        if key in ['show', 'language']: continue
+        if key in ['show', 'language', 'search_background']: continue
         elif key == 'from_year' and params['from_year'] == '1900': continue
         elif key == 'to_year' and params['to_year'] == str(datetime.now().year): continue
         
