@@ -13,21 +13,33 @@ https://leafletjs.com/
 <script src="{% static 'leaflet.js' %}"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-    /* Make a map and add markers for all requests thta have coords. */
+    /* Make a map and add markers for all requests that have coords. */
 
     // create a map
-    var map = new L.map(
-        'map', 
-        {
-            center: [{{mean_latitude}}, {{mean_longitude}}],
-            zoom: 5
-        }
-    );
-    var bounds = L.latLngBounds(
-        L.latLng( {{min_latitude}}, {{min_longitude}} ),
-        L.latLng( {{max_latitude}}, {{max_longitude}} )
-    );
-    map.fitBounds(bounds);
+    var map;
+    
+    // the points are not all at the same location: 
+    // fit the map to the points    
+    if ( {{min_latitude}}!={{max_latitude}} && {{min_longitude}} != {{max_longitude}} ) {
+        map = new L.map('map');
+        var bounds = L.latLngBounds(
+            L.latLng( {{min_latitude}}, {{min_longitude}} ),
+            L.latLng( {{max_latitude}}, {{max_longitude}} )
+        );
+        map.fitBounds(bounds);
+
+    // all the points are at the same location:
+    // center the map and zoom real close
+    } else {
+        map = new L.map(
+            'map', {
+                center: [{{mean_latitude}}, {{mean_longitude}}],
+                zoom: 10
+            }
+        );
+    }
+
+    // add OSM layer by default
     var layer = new L.TileLayer('http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png');     
     map.addLayer(layer);
     

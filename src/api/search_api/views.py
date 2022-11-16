@@ -123,7 +123,7 @@ def map_html(request):
 
             # no results: return search form and warning
             else:
-                return render(request, 'search/search.html', {'warning': 'empty_set'})
+                return render(request, 'search/search.html', {'warning': 'no_coords'})
 
     except Exception as error:
         logging.exception(error)

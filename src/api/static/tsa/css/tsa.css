@@ -21,8 +21,9 @@ a:hover {
     color: #91bd0d;
 }
 #searchMenuButton {
-    margin-bottom: 0.2rem;
+    margin-bottom: 0.3rem;
     margin-left: 2rem;
+    padding-bottom: 0.2rem;
 }
 #searchMenuButton:hover {
     background-color: #7da30b;
@@ -152,6 +153,9 @@ button.btn-primary:not(:disabled):not(.disabled):active,
     bottom: 0;
     margin-top: 0;
     margin-bottom: 0.5rem;
+}
+.search_main_menu .btn-link {
+    color: #7da30b;
 }
 .form_label {
     line-height: 1.2em;

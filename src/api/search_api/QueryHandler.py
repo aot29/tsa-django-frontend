@@ -378,7 +378,6 @@ class MapQueryHandler(QueryHandler):
         self.params['has_coords'] = 'true'
         self._register_has_coords_filter()
         self._register_all_filters()
-        logging.info(self.filters)
         q_set = None
         # make sure at least one param was set
         # so as not to return the whole database
