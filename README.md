@@ -109,9 +109,17 @@ cd /src/api
 python manage.py startapp search_api
 python manage.py inspectdb > ./search_api/models.py
 ```
+for the user tables
+```
+python manage.py inspectdb --database user > ./api/user_models.py
+```
 
 Now back on the host, correct the access permissions (if necessary)
 `sudo chown -R $USER src`
 
 Restart the containers.
+
+Migrate the tables for the Django middlewares
+`./manage.py migrate`
+
 Django should be accessible at http://localhost:8000

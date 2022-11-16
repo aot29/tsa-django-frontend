@@ -1,8 +1,10 @@
 import logging
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from .QueryHandler import PagedQueryHandler, DetailsQueryHandler, MapQueryHandler
 import statistics
 from datetime import datetime
+from api.TSAAuthBackend import TSAGuestBackend
+from django.contrib.sessions.models import Session
 
 logging.basicConfig(level='INFO')
 
@@ -25,6 +27,13 @@ def query_html(request):
     * If no results: returns input form HTML and warning.
     """
     try:
+        #logging.info(TSAGuestBackend().get_user(1).is_authenticated)
+        #logging.info([s for s in Session.objects.all()])
+        logging.info(request.session['user_id'])
+        if not request.user:
+            # no authenticated or anonymous guest user, redirect to login page
+            return redirect('/login/')
+        
         # put GET parameters in a dict
         params = dict(request.GET.items())
 

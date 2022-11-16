@@ -1,0 +1,10 @@
+<!-- 
+Django admin login 
+TSA Login is in api/templates/login.html
+-->
+<h2>Log In</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Log In</button>
+</form>

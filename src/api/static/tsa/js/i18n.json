@@ -137,6 +137,11 @@ const translations = {
         "start_date": "Start date",
         "end_date": "End date",
         "new_tab": "Open in new tab",
+        "login_name": "User name",
+        "login_password": "Password",
+        "login": "Login",
+        "guest_text": "No account? Login as user \"guest\" with password \"guest\".",
+        "user_authentication_failed": "Your credentials were not recognised",
     },
     "deutsch": {
         "tsa": "Tierstimmenarchiv",
@@ -276,6 +281,11 @@ const translations = {
         "start_date": "Anfangsdatum",
         "end_date": "Enddatum",
         "new_tab": "In neuem Tab öffnen",
+        "login_name": "Benutzername",
+        "login_password": "Passwort",
+        "login": "Anmelden",
+        "guest_text": "Kein Konto? Melden Sie sich bitte als Nutzer \"guest\" mit Passwort \"guest\" an.",
+        "user_authentication_failed": "Ihre Anmeldedaten waren nicht korrekt",
     },
 }
 

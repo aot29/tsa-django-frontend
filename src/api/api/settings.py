@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-v1-+23em0j^wo@gkqwb_6y86r$+#%ini#17%bu502kxp5j%o#(
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['localhost', 'tierstimmenarchiv.de']
+ALLOWED_HOSTS = ['localhost', 'tierstimmenarchiv.de', 'test01.tierstimmenarchiv.de']
 
 
 # Application definition
@@ -38,7 +38,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'search_api'
+    'search_api',
+    'api'
 ]
 
 MIDDLEWARE = [
@@ -79,6 +80,14 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': os.getenv('MYSQL_DATABASE'),
+        'USER': os.getenv('MYSQL_USER'),
+        'PASSWORD': os.getenv('MYSQL_PASSWORD'),
+        'HOST': os.getenv('MYSQL_SERVER'),
+        'PORT': '3306',
+    },
+    'user': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': os.getenv('MYSQL_USER_DATABASE'),
         'USER': os.getenv('MYSQL_USER'),
         'PASSWORD': os.getenv('MYSQL_PASSWORD'),
         'HOST': os.getenv('MYSQL_SERVER'),
@@ -137,3 +146,7 @@ STATICFILES_DIRS = [
 # https://docs.djangoproject.com/en/4.1/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+AUTHENTICATION_BACKENDS = ['api.TSAAuthBackend.TSAGuestBackend']  #, 'TSAAuthBackend']
+LOGIN_REDIRECT_URL = "/"
+LOGOUT_REDIRECT_URL = "/login/"
