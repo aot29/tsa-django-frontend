@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 import logging
 from django.http import JsonResponse
-from search_api.AutocompleteHandler import \
+from .AutocompleteHandler import \
     SpeciesAutocompleteHandler, EnglishNameAutocompleteHandler, \
     GermanNameAutocompleteHandler, CountriesHandler, StatesHandler, \
     AreasHandler, SceneHandler, LocalitiesHandler, RecordistHandler, \
     EquipmentHandler, CollectionHandler, HabitatHandler, SoundTypeHandler, \
     UidHandler
-from .TSAView import TSAView
+from search_api.TSAView import TSAView
 
 class SpeciesView(TSAView):
     def get(self, request):

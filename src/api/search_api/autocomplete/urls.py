@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 from django.urls import path
-from search_api.autocomplete import \
+from .autocomplete import \
     SpeciesView, CountriesView, StatesView, AreasView, ScenesView, \
     LocalitiesView, RecordistView, EquipmentView, CollectionView, \
     HabitatsView, SoundTypesView, UidView
