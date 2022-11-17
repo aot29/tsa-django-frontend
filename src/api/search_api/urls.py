@@ -4,7 +4,7 @@ from search_api.views_json import QueryJsonView, DetailsJsonView
 from search_api.views import QueryView, DetailsView, MapView
 from search_api.views_csv import QueryCsvView
 from search_api.views_geo import GeoKmlView, GeoJsonView
-from search_api.taxon import taxon_json
+from search_api.taxon import TaxonJsonView
 
 urlpatterns = [
     path('query.json', QueryJsonView.as_view()),
@@ -13,7 +13,7 @@ urlpatterns = [
     path('query.html', QueryView.as_view()),
     path('map.html', MapView.as_view()),
     path('query.csv', QueryCsvView.as_view()),
-    path('taxon.json', taxon_json),
+    path('taxon.json', TaxonJsonView.as_view()),
     path('geo.kml', GeoKmlView.as_view()),
     path('geo.json', GeoJsonView.as_view()),
 ]
