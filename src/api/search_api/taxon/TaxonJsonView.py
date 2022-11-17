@@ -2,7 +2,7 @@
 import logging
 from django.http import JsonResponse
 from .TaxonHandler import TaxonHandler
-from .TSAView import TSAView
+from search_api.TSAView import TSAView
 
 logging.basicConfig(level='INFO')
 
