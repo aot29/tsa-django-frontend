@@ -22,5 +22,5 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('accounts/', include('django.contrib.auth.urls')), # Django admin login
     path('search/', include('search_api.urls')),
-    path('autocomplete/', include('search_api.autocomplete.urls')),
+    path('autocomplete/', include('search_api.tsa.autocomplete.urls')),
 ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

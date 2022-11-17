@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 from django.http import JsonResponse
-from .QueryHandler import QueryHandler
-from .TSAView import TSAView
+from .handlers import QueryHandler
+from search_api.tsa.TSAView import TSAView
 
 import logging
 logging.basicConfig(level='INFO')

@@ -9,8 +9,8 @@ from simplekml import Kml
 from geojson import Point, Feature, FeatureCollection
 from django.http import HttpResponse
 from django.http import JsonResponse
-from .QueryHandler import QueryHandler
-from .TSAView import TSAView
+from .handlers import QueryHandler
+from search_api.tsa.TSAView import TSAView
 
 
 class GeoKmlView(TSAView):

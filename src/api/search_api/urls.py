@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 from django.urls import path
-from search_api.views_json import QueryJsonView, DetailsJsonView
-from search_api.views import QueryView, DetailsView, MapView
-from search_api.views_csv import QueryCsvView
-from search_api.views_geo import GeoKmlView, GeoJsonView
-from search_api.taxon.TaxonJsonView import TaxonJsonView
+from .tsa.query.views_json import QueryJsonView, DetailsJsonView
+from .tsa.query.views import QueryView, DetailsView, MapView
+from .tsa.query.views_csv import QueryCsvView
+from .tsa.query.views_geo import GeoKmlView, GeoJsonView
+from .tsa.taxon.TaxonJsonView import TaxonJsonView
 
 urlpatterns = [
     path('query.json', QueryJsonView.as_view()),

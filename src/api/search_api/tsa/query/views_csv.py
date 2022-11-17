@@ -7,8 +7,8 @@
 import logging
 import csv
 from django.http import HttpResponse
-from .QueryHandler import QueryHandler
-from .TSAView import TSAView
+from .handlers import QueryHandler
+from search_api.tsa.TSAView import TSAView
 
 class QueryCsvView(TSAView):
     def get(self, request):

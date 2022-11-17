@@ -1,8 +1,8 @@
 from django.shortcuts import render, redirect
-from .QueryHandler import PagedQueryHandler, DetailsQueryHandler, MapQueryHandler
+from .handlers import PagedQueryHandler, DetailsQueryHandler, MapQueryHandler
 import statistics
 from django.conf import settings
-from .TSAView import TSAView
+from search_api.tsa.TSAView import TSAView
 
 import logging
 logging.basicConfig(level='INFO')
