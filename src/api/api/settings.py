@@ -148,5 +148,5 @@ STATICFILES_DIRS = [
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 AUTHENTICATION_BACKENDS = ['api.TSAAuthBackend.TSAGuestBackend']  #, 'TSAAuthBackend']
-LOGIN_REDIRECT_URL = "/"
-LOGOUT_REDIRECT_URL = "/login/"
+LOGIN_REDIRECT_URL = "/search/query.html"
+LOGOUT_REDIRECT_URL = "/accounts/login/"

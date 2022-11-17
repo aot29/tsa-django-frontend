@@ -6,8 +6,10 @@ see: https://docs.djangoproject.com/en/4.1/topics/auth/customizing/
 """
 
 from django.contrib.auth.backends import BaseBackend
-from django.contrib.auth.models import User, AnonymousUser 
+from django.contrib.auth.models import User
+
 import logging
+
 
 class TSAGuestBackend(BaseBackend):
     """

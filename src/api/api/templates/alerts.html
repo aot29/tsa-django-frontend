@@ -14,12 +14,27 @@
 <!-- ERROR banner -->
 <div class="container alert-container">
     <div class="alert alert-danger alert-dismissible fade show" role="alert">
-        {% if error %}
-            <span i18n-key="{{error}}">{{error}}</span>&nbsp;
-        {% endif %}
+        <span i18n-key="{{error}}">{{error}}</span>&nbsp;
         <button type="button" class="close" data-dismiss="alert" aria-label="Close">
             <span aria-hidden="true">&times;</span>
         </button>
     </div>
 </div>
 {% endif %}
+
+{% if form.non_field_errors %}
+<!-- FORM ERROR banner -->
+<div class="container alert-container">
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        {% for error in form.non_field_errors %}
+        <p class="errornote">
+            <span i18n-key="user_authentication_failed">Your credentials were not recognised</span>&nbsp;
+        </p>
+        {% endfor %}
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+</div>
+{% endif %}
+

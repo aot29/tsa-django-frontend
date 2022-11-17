@@ -1,27 +1,27 @@
 // set autocomplete on load
 document.addEventListener("DOMContentLoaded", () => {
     // SPECIES
-    // set value of selected field from pulldown (e.g. "species nale (latin)")
+    // set value of selected field from pulldown (e.g. "species name (latin)")
     $('#selectedField').val('species')
     // set autocomplete callback
     setAutocompleteSpecies();
 
     // LOCATION
-    setAutocomplete('#search_country', '/search/countries.json');
-    setAutocomplete('#search_state', '/search/states.json');
-    setAutocomplete('#search_area', '/search/areas.json');
-    setAutocomplete('#search_scene', '/search/scenes.json');
-    setAutocomplete('#search_locality', '/search/localities.json');
+    setAutocomplete('#search_country', '/autocomplete/countries.json');
+    setAutocomplete('#search_state', '/autocomplete/states.json');
+    setAutocomplete('#search_area', '/autocomplete/areas.json');
+    setAutocomplete('#search_scene', '/autocomplete/scenes.json');
+    setAutocomplete('#search_locality', '/autocomplete/localities.json');
 
     // OBSERVATION
-    setAutocomplete('#search_habitat', '/search/habitats.json');
-    setAutocomplete('#search_sound_type', '/search/sound_types.json');
+    setAutocomplete('#search_habitat', '/autocomplete/habitats.json');
+    setAutocomplete('#search_sound_type', '/autocomplete/sound_types.json');
 
     // RECORDING
-    setAutocomplete('#search_recordist', '/search/recordist.json');
-    setAutocomplete('#search_equipment', '/search/equipment.json');
-    setAutocomplete('#search_collection', '/search/collection.json');
-    setAutocomplete('#search_uid', '/search/uid.json');
+    setAutocomplete('#search_recordist', '/autocomplete/recordist.json');
+    setAutocomplete('#search_equipment', '/autocomplete/equipment.json');
+    setAutocomplete('#search_collection', '/autocomplete/collection.json');
+    setAutocomplete('#search_uid', '/autocomplete/uid.json');
 });
 
 /**
@@ -57,7 +57,7 @@ function setAutocompleteSpecies(autocomplete) {
         events: {
             search: function (qry, callback) {
                 $.ajax(
-                    '/search/species.json',
+                    '/autocomplete/species.json',
                     {
                         data:{
                             'q': qry, /* the query string */

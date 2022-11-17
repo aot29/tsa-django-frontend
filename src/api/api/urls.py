@@ -17,13 +17,10 @@ from django.contrib import admin
 from django.urls import include, path
 from django.conf import settings
 from django.conf.urls.static import static
-from api.views import login_html, logout_html
-from django.contrib.auth.views import LogoutView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('accounts/', include('django.contrib.auth.urls')), # Django admin login
-    path('login/', login_html),
-    path("logout/", logout_html),
     path('search/', include('search_api.urls')),
+    path('autocomplete/', include('search_api.autocomplete_urls')),
 ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
