@@ -1,13 +1,15 @@
 # -*- coding: utf-8 -*-
 from django.http import JsonResponse
 from .handlers import QueryHandler
-from search_api.tsa.TSAView import TSAView
+from search_api.tsa.TSAView import TSAView, require_authentication
 
 import logging
 logging.basicConfig(level='INFO')
 
 
 class QueryJsonView(TSAView):
+
+    @require_authentication
     def get(self, request):
         """
         Query the recordings database. 
@@ -47,6 +49,8 @@ class QueryJsonView(TSAView):
 
 
 class DetailsJsonView(TSAView):
+
+    @require_authentication
     def get(self, request):
         """
         Show details of a single recording identified by unique_id, passed as GET parameter. 

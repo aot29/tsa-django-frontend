@@ -7,9 +7,11 @@ from .handlers import \
     AreasHandler, SceneHandler, LocalitiesHandler, RecordistHandler, \
     EquipmentHandler, CollectionHandler, HabitatHandler, SoundTypeHandler, \
     UidHandler
-from search_api.tsa.TSAView import TSAView
+from search_api.tsa.TSAView import TSAView, require_authentication
 
 class SpeciesView(TSAView):
+
+    @require_authentication
     def get(self, request):
         """
         Provide a list of autocomplete options 
@@ -64,6 +66,8 @@ class SpeciesView(TSAView):
             return JsonResponse({'Error': str(error)})
 
 class CountriesView(TSAView):
+
+    @require_authentication
     def get(self, request):
         """
         Search countries (or regions) 
@@ -89,6 +93,8 @@ class CountriesView(TSAView):
             return JsonResponse({'Error': str(error)})
 
 class StatesView(TSAView):
+
+    @require_authentication
     def get(self, request):
         """
         Search states (or regions) 
@@ -114,6 +120,8 @@ class StatesView(TSAView):
             return JsonResponse({'Error': str(error)})
 
 class AreasView(TSAView):
+
+    @require_authentication
     def get(self, request):
         """
         Search administrative areas 
@@ -139,6 +147,8 @@ class AreasView(TSAView):
             return JsonResponse({'Error': str(error)})
 
 class ScenesView(TSAView):
+
+    @require_authentication
     def get(self, request):
         """
         Search scenic areas 
@@ -164,6 +174,8 @@ class ScenesView(TSAView):
             return JsonResponse({'Error': str(error)})
 
 class LocalitiesView(TSAView):
+
+    @require_authentication
     def get(self, request):
         """
         Search localities 
@@ -189,6 +201,8 @@ class LocalitiesView(TSAView):
             return JsonResponse({'Error': str(error)})
 
 class RecordistView(TSAView):
+
+    @require_authentication
     def get(self, request):
         """
         Search recordists (authors / persons) in the "Main" table of the database
@@ -212,6 +226,8 @@ class RecordistView(TSAView):
             return JsonResponse({'Error': str(error)})
 
 class EquipmentView(TSAView):
+
+    @require_authentication
     def get(self, request):
         """
         Search recording equipment in the "Main" table of the database
@@ -235,6 +251,8 @@ class EquipmentView(TSAView):
             return JsonResponse({'Error': str(error)})
 
 class CollectionView(TSAView):
+
+    @require_authentication
     def get(self, request):
         """
         Search collection (acronyms) in the "Main" table of the database
@@ -258,6 +276,8 @@ class CollectionView(TSAView):
             return JsonResponse({'Error': str(error)})
 
 class UidView(TSAView):
+
+    @require_authentication
     def get(self, request):
         """
         Search unique_identifiers in the "Main" table of the database
@@ -282,6 +302,8 @@ class UidView(TSAView):
 
 
 class HabitatsView(TSAView):
+
+    @require_authentication
     def get(self, request):
         """
         Search habitat in the "Main" table of the database
@@ -305,6 +327,8 @@ class HabitatsView(TSAView):
             return JsonResponse({'Error': str(error)})
 
 class SoundTypesView(TSAView):
+
+    @require_authentication
     def get(self, request):
         """
         Search sound_type in the "Main" table of the database

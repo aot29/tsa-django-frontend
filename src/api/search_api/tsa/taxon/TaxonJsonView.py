@@ -2,12 +2,14 @@
 import logging
 from django.http import JsonResponse
 from .TaxonHandler import TaxonHandler
-from search_api.tsa.TSAView import TSAView
+from search_api.tsa.TSAView import TSAView, require_authentication
 
 logging.basicConfig(level='INFO')
 
 
 class TaxonJsonView(TSAView):
+
+    @require_authentication
     def get(self, request):
         """
         Query taxa in the database. Taxa are stored in the System table.

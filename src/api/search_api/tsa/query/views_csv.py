@@ -8,9 +8,11 @@ import logging
 import csv
 from django.http import HttpResponse
 from .handlers import QueryHandler
-from search_api.tsa.TSAView import TSAView
+from search_api.tsa.TSAView import TSAView, require_authentication
 
 class QueryCsvView(TSAView):
+
+    @require_authentication
     def get(self, request):
         """
         Query the recordings database. 

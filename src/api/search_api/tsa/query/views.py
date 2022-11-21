@@ -1,15 +1,14 @@
-from django.shortcuts import render, redirect
-from django.core.exceptions import PermissionDenied
+from django.shortcuts import render
 from .handlers import PagedQueryHandler, DetailsQueryHandler, MapQueryHandler
 import statistics
-from django.conf import settings
-from search_api.tsa.TSAView import TSAView
+from search_api.tsa.TSAView import TSAView, require_authentication
 
 import logging
 logging.basicConfig(level='INFO')
 
-
 class QueryView(TSAView):
+
+    @require_authentication
     def get(self, request):
         """
         Query the recordings database using a HTML form. 
@@ -29,10 +28,6 @@ class QueryView(TSAView):
         """
         try:
 
-            # check permissions or redirect to login page                        
-            if not self._get_permissions(request):
-                raise PermissionDenied()
-            
             # put GET parameters in a dict
             params = dict(request.GET.items())
     
@@ -59,17 +54,14 @@ class QueryView(TSAView):
                 else:
                     return render(request, 'search/search.html', {'warning': 'empty_set'})
 
-        except PermissionDenied as error:
-            # no permission -> redirect to login page                        
-            logging.exception(error)
-            return redirect(settings.LOGOUT_REDIRECT_URL)
-
         except Exception as error:
             logging.exception(error)
             return render(request, 'search/search.html', {'error': 'server_error'})
 
 
 class MapView(TSAView):
+
+    @require_authentication
     def get(self, request):
         """
         Show a map of recording locations.
@@ -145,6 +137,8 @@ class MapView(TSAView):
 
 
 class DetailsView(TSAView):
+
+    @require_authentication
     def get(self, request):
         """
         Show details of a single recording identified by unique_id, passed as GET parameter. 
