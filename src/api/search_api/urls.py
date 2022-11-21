@@ -7,6 +7,7 @@ from .tsa.query.views_geo import GeoKmlView, GeoJsonView
 from .tsa.taxon.TaxonJsonView import TaxonJsonView
 
 urlpatterns = [
+    path('', QueryView.as_view()),
     path('query.json', QueryJsonView.as_view()),
     path('showdetails.json', DetailsJsonView.as_view()),
     path('showdetails.html', DetailsView.as_view()),

@@ -13,7 +13,15 @@ class TSAView(View, ABC):
     @abstractmethod
     def get(self, request):
         raise NotImplementedError
-        
+    
+    def _get_permissions(self, request):
+        #logging.info(TSAGuestBackend().get_user(1).is_authenticated)
+        #logging.info([s for s in Session.objects.all()])
+        #logging.info(request.session['user_id'])
+        #logging.info(request.user.is_authenticated)
+        return request.user.is_authenticated
+
+    
     def _params_empty(self, params):
         """Checks if params list is empty or contains no values."""
         is_empty = True

@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect
+from django.core.exceptions import PermissionDenied
 from .handlers import PagedQueryHandler, DetailsQueryHandler, MapQueryHandler
 import statistics
 from django.conf import settings
@@ -27,13 +28,10 @@ class QueryView(TSAView):
         * If no results: returns input form HTML and warning.
         """
         try:
-            #logging.info(TSAGuestBackend().get_user(1).is_authenticated)
-            #logging.info([s for s in Session.objects.all()])
-            #logging.info(request.session['user_id'])
-            logging.info(request.user.is_authenticated)
-            if not request.user.is_authenticated:
-                # no authenticated or anonymous guest user, redirect to login page
-                return redirect(settings.LOGOUT_REDIRECT_URL)
+
+            # check permissions or redirect to login page                        
+            if not self._get_permissions(request):
+                raise PermissionDenied()
             
             # put GET parameters in a dict
             params = dict(request.GET.items())
@@ -41,7 +39,7 @@ class QueryView(TSAView):
             if self._params_empty(params):
                 # return empty form
                 return render(request, 'search/search.html', None)
-    
+
             else:
                 # pass the parameters to a query handler object, run the query
                 handler = PagedQueryHandler(request)
@@ -60,7 +58,12 @@ class QueryView(TSAView):
                 # no results: return search form and warning
                 else:
                     return render(request, 'search/search.html', {'warning': 'empty_set'})
-    
+
+        except PermissionDenied as error:
+            # no permission -> redirect to login page                        
+            logging.exception(error)
+            return redirect(settings.LOGOUT_REDIRECT_URL)
+
         except Exception as error:
             logging.exception(error)
             return render(request, 'search/search.html', {'error': 'server_error'})
