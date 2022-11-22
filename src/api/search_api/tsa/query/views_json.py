@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 from django.http import JsonResponse
 from .handlers import QueryHandler
-from search_api.tsa.TSAView import TSAView, require_authentication
+from search_api.tsa.TSAView import TSAView
+from search_api.tsa.decorators import require_authentication, require_permission
 
 import logging
 logging.basicConfig(level='INFO')
@@ -10,6 +11,7 @@ logging.basicConfig(level='INFO')
 class QueryJsonView(TSAView):
 
     @require_authentication
+    @require_permission('search')
     def get(self, request):
         """
         Query the recordings database. 

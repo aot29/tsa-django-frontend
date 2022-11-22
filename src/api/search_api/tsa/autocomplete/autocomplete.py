@@ -7,11 +7,13 @@ from .handlers import \
     AreasHandler, SceneHandler, LocalitiesHandler, RecordistHandler, \
     EquipmentHandler, CollectionHandler, HabitatHandler, SoundTypeHandler, \
     UidHandler
-from search_api.tsa.TSAView import TSAView, require_authentication
+from search_api.tsa.TSAView import TSAView
+from search_api.tsa.decorators import require_authentication, require_permission
 
 class SpeciesView(TSAView):
 
     @require_authentication
+    @require_permission('search')
     def get(self, request):
         """
         Provide a list of autocomplete options 
@@ -68,6 +70,7 @@ class SpeciesView(TSAView):
 class CountriesView(TSAView):
 
     @require_authentication
+    @require_permission('search')
     def get(self, request):
         """
         Search countries (or regions) 
@@ -95,6 +98,7 @@ class CountriesView(TSAView):
 class StatesView(TSAView):
 
     @require_authentication
+    @require_permission('search')
     def get(self, request):
         """
         Search states (or regions) 
@@ -122,6 +126,7 @@ class StatesView(TSAView):
 class AreasView(TSAView):
 
     @require_authentication
+    @require_permission('search')
     def get(self, request):
         """
         Search administrative areas 
@@ -149,6 +154,7 @@ class AreasView(TSAView):
 class ScenesView(TSAView):
 
     @require_authentication
+    @require_permission('search')
     def get(self, request):
         """
         Search scenic areas 
@@ -176,6 +182,7 @@ class ScenesView(TSAView):
 class LocalitiesView(TSAView):
 
     @require_authentication
+    @require_permission('search')
     def get(self, request):
         """
         Search localities 
@@ -203,6 +210,7 @@ class LocalitiesView(TSAView):
 class RecordistView(TSAView):
 
     @require_authentication
+    @require_permission('search')
     def get(self, request):
         """
         Search recordists (authors / persons) in the "Main" table of the database
@@ -228,6 +236,7 @@ class RecordistView(TSAView):
 class EquipmentView(TSAView):
 
     @require_authentication
+    @require_permission('search')
     def get(self, request):
         """
         Search recording equipment in the "Main" table of the database
@@ -253,6 +262,7 @@ class EquipmentView(TSAView):
 class CollectionView(TSAView):
 
     @require_authentication
+    @require_permission('search')
     def get(self, request):
         """
         Search collection (acronyms) in the "Main" table of the database
@@ -278,6 +288,7 @@ class CollectionView(TSAView):
 class UidView(TSAView):
 
     @require_authentication
+    @require_permission('search')
     def get(self, request):
         """
         Search unique_identifiers in the "Main" table of the database
@@ -304,6 +315,7 @@ class UidView(TSAView):
 class HabitatsView(TSAView):
 
     @require_authentication
+    @require_permission('search')
     def get(self, request):
         """
         Search habitat in the "Main" table of the database
@@ -329,6 +341,7 @@ class HabitatsView(TSAView):
 class SoundTypesView(TSAView):
 
     @require_authentication
+    @require_permission('search')
     def get(self, request):
         """
         Search sound_type in the "Main" table of the database

@@ -120,7 +120,7 @@ class UserRestrictions(models.Model):
         db_table = 'user_restrictions'
 
 
-class UserRights(models.Model):
+class UserPerms(models.Model):
     user_id = models.IntegerField()
     search = models.IntegerField()
     view_details = models.IntegerField()

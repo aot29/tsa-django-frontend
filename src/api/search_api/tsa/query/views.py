@@ -1,7 +1,8 @@
 from django.shortcuts import render
 from .handlers import PagedQueryHandler, DetailsQueryHandler, MapQueryHandler
 import statistics
-from search_api.tsa.TSAView import TSAView, require_authentication
+from search_api.tsa.TSAView import TSAView
+from search_api.tsa.decorators import require_authentication, require_permission
 
 import logging
 logging.basicConfig(level='INFO')
@@ -9,6 +10,7 @@ logging.basicConfig(level='INFO')
 class QueryView(TSAView):
 
     @require_authentication
+    @require_permission('search')
     def get(self, request):
         """
         Query the recordings database using a HTML form. 
@@ -46,10 +48,6 @@ class QueryView(TSAView):
                     # return results HTML
                     return render(request, 'results/list.html', context)
     
-                # if the only parameter is language, return search form
-                elif len(params)==1 and 'language' in params:
-                    return render(request, 'search/search.html', None)
-    
                 # no results: return search form and warning
                 else:
                     return render(request, 'search/search.html', {'warning': 'empty_set'})
@@ -62,6 +60,7 @@ class QueryView(TSAView):
 class MapView(TSAView):
 
     @require_authentication
+    @require_permission('search')
     def get(self, request):
         """
         Show a map of recording locations.
@@ -122,10 +121,6 @@ class MapView(TSAView):
                     else:
                         # there are results, but none with geographical coordinates
                         return render(request, 'results/map_list.html', {'warning': 'no_coords'})
-    
-                # if the only parameter is language, return search form
-                elif len(params)==1 and 'language' in params:
-                    return render(request, 'search/search.html', None)
     
                 # no results: return search form and warning
                 else:

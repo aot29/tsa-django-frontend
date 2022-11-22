@@ -9,14 +9,15 @@ from simplekml import Kml
 from geojson import Point, Feature, FeatureCollection
 from django.http import HttpResponse
 from django.http import JsonResponse
-from django.core.exceptions import PermissionDenied
 from .handlers import QueryHandler
-from search_api.tsa.TSAView import TSAView, require_authentication
+from search_api.tsa.TSAView import TSAView
+from search_api.tsa.decorators import require_authentication, require_permission
 
 
 class GeoKmlView(TSAView):
 
     @require_authentication
+    @require_permission('search')
     def get(self, request):
         """
         Get Keyhole Markup Language (KML) list of recording geodata.
@@ -69,6 +70,7 @@ class GeoKmlView(TSAView):
 class GeoJsonView(TSAView):
 
     @require_authentication
+    @require_permission('search')
     def get(self, request):
         """
         Get GeoJSON list of recording geodata.

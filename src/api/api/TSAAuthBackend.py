@@ -7,10 +7,35 @@ see: https://docs.djangoproject.com/en/4.1/topics/auth/customizing/
 
 from django.contrib.auth.backends import BaseBackend
 from django.contrib.auth.models import User
-from api.user_models import Users
+from api.user_models import Users, UserPerms
 import hashlib
 import logging
 import traceback
+
+class TSAUser(User):
+    """Proxy model for django.contrib.auth.models.User, 
+    with modified has_perm()
+    see https://docs.djangoproject.com/en/4.1/topics/db/models/#proxy-models"""
+
+    def has_perm(self, perm_name):
+        """Read permissions from tsa_user_data.user_rights"""
+        try:
+            # get the id of the user in the tsa_user_data.users table
+            tsa_user = Users.objects.using('user').get(user_name=self.username)
+            # get the perms as dict from tsa_user_data.user_rights table
+            perms = UserPerms.objects.using('user').filter(user_id=tsa_user.user_id).values()[0]
+            if perm_name in perms.keys() and perms[perm_name]:
+                return True
+            else:
+                return False
+        except:
+            logging.error(traceback.print_exc())
+            return False
+
+    class Meta:
+        """Mark this model as a proxy (of django.contrib.auth.models.User)"""
+        proxy = True
+
 
 class TSAGuestBackend(BaseBackend):
     """
@@ -22,9 +47,9 @@ class TSAGuestBackend(BaseBackend):
         if login_valid and pwd_valid:
             # get the corresponding Django User object, or create one
             try:
-                user = User.objects.get(username=username)
+                user = TSAUser.objects.get(username=username)
             except User.DoesNotExist:
-                user = User(username=username, password=password)
+                user = TSAUser(username=username, password=password)
                 user.save()
             return user
         
@@ -33,9 +58,10 @@ class TSAGuestBackend(BaseBackend):
 
     def get_user(self, user_id):
         try:
-            return User.objects.get(pk=user_id)
+            return TSAUser.objects.get(pk=user_id)
         except User.DoesNotExist:
             return None
+
 
 class TSAAuthBackend(BaseBackend):
     """
@@ -50,16 +76,16 @@ class TSAAuthBackend(BaseBackend):
             pwd_valid = (tsa_user.user_pass == hex_password)
         except:
             # no user for provided credentials in tsa_user_data.users 
-            logging.info(traceback.print_exc())
-            logging.info('User credentials could not be authenticated')
+            logging.error(traceback.print_exc())
+            logging.error('User credentials could not be authenticated')
             return None
             
         if login_valid and pwd_valid:
             # get the corresponding Django User object, or create one
             try:
-                user = User.objects.get(username=username)
+                user = TSAUser.objects.get(username=username)
             except User.DoesNotExist:
-                user = User(username=username, password=password)
+                user = TSAUser(username=username, password=password)
                 user.save()
             return user
 
@@ -68,7 +94,7 @@ class TSAAuthBackend(BaseBackend):
             
     def get_user(self, user_id):
         try:
-            return User.objects.get(pk=user_id)
+            return TSAUser.objects.get(pk=user_id)
         except User.DoesNotExist:
             return None
             
