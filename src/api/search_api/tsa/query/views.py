@@ -28,6 +28,7 @@ class QueryView(TSAView):
         * If no parameters are given: returns input form HTML
         * If no results: returns input form HTML and warning.
         """
+        context = self._prepare_context(request)
         try:
 
             # put GET parameters in a dict
@@ -35,7 +36,7 @@ class QueryView(TSAView):
     
             if self._params_empty(params):
                 # return empty form
-                return render(request, 'search/search.html', None)
+                return render(request, 'search/search.html', context)
 
             else:
                 # pass the parameters to a query handler object, run the query
@@ -44,17 +45,19 @@ class QueryView(TSAView):
      
                 # serialize the results as HTML
                 if results:
-                    context = {'results': results}
+                    context['results'] = results
                     # return results HTML
                     return render(request, 'results/list.html', context)
     
                 # no results: return search form and warning
                 else:
-                    return render(request, 'search/search.html', {'warning': 'empty_set'})
+                    context['warning'] = 'empty_set'
+                    return render(request, 'search/search.html', context)
 
         except Exception as error:
             logging.exception(error)
-            return render(request, 'search/search.html', {'error': 'server_error'})
+            context['error'] = 'server_error'
+            return render(request, 'search/search.html', context)
 
 
 class MapView(TSAView):
@@ -77,6 +80,7 @@ class MapView(TSAView):
         * If no parameters are given: returns input form HTML
         * If no results: returns input form HTML and warning.
         """
+        context = self._prepare_context(request)
         try:
             # maximum number of results returned in a map
             max_results = 200
@@ -86,7 +90,7 @@ class MapView(TSAView):
     
             if self._params_empty(params):
                 # return empty form
-                return render(request, 'search/search.html', None)
+                return render(request, 'search/search.html', context)
             else:
                 # always filter for coords 
                 #request.GET['has_coords'] = 'true'
@@ -102,17 +106,15 @@ class MapView(TSAView):
                     latitudes = [result['latitude'] for result in results_returned if result['latitude'] is not None]
                     longitudes = [result['longitude'] for result in results_returned if result['latitude'] is not None]
                     if len(latitudes) > 0 and len(longitudes) > 0:
-                        context = {
-                            'results': results_returned,
-                            'result_total': len(results),
-                            'results_returned': len(results_returned),
-                            'mean_latitude': statistics.mean(latitudes),
-                            'mean_longitude': statistics.mean(longitudes),
-                            'max_latitude': max(latitudes),
-                            'max_longitude': max(longitudes),
-                            'min_latitude': min(latitudes),
-                            'min_longitude': min(longitudes),
-                        }
+                        context['results'] = results_returned
+                        context['result_total'] = len(results)
+                        context['results_returned'] = len(results_returned)
+                        context['mean_latitude'] = statistics.mean(latitudes)
+                        context['mean_longitude'] = statistics.mean(longitudes)
+                        context['max_latitude'] = max(latitudes)
+                        context['max_longitude'] = max(longitudes)
+                        context['min_latitude'] = min(latitudes)
+                        context['min_longitude'] = min(longitudes)
                         # add a warning if results have been truncated to max_results
                         if len(results_returned) < len(results):
                             context['warning'] = 'warning_truncated'
@@ -120,15 +122,18 @@ class MapView(TSAView):
                         return render(request, 'results/map_list.html', context)
                     else:
                         # there are results, but none with geographical coordinates
-                        return render(request, 'results/map_list.html', {'warning': 'no_coords'})
+                        context['warning'] = 'no_coords'
+                        return render(request, 'results/map_list.html', context)
     
                 # no results: return search form and warning
                 else:
-                    return render(request, 'search/search.html', {'warning': 'no_coords'})
+                    context['warning'] = 'no_coords'
+                    return render(request, 'search/search.html', context)
     
         except Exception as error:
             logging.exception(error)
-            return render(request, 'search/search.html', {'error': 'server_error'})
+            context['error'] = 'server_error'
+            return render(request, 'search/search.html', context)
 
 
 class DetailsView(TSAView):
@@ -149,6 +154,7 @@ class DetailsView(TSAView):
         * If found: JSON of recording metadata with all the fields in the Main model.
         * If no unique_id is given: returns {"error": "'unique_id'"}
         """
+        context = self._prepare_context(request)
         try:
             # pass the parameters to a query handler object, run the query
             handler = DetailsQueryHandler(request)
@@ -156,16 +162,16 @@ class DetailsView(TSAView):
             
             # serialize the results as HTML
             if results:
-                context = {
-                    'result': results[0]
-                }
+                context['result'] = results[0]
                 # return results HTML
                 return render(request, 'results/details.html', context)
             # no results: return search form and warning
             else:
-                return render(request, 'search/search.html', {'warning': 'empty_set'})
+                context['warning'] = 'empty_set'
+                return render(request, 'search/search.html', context)
             
         except Exception as error:
             logging.exception(error)
-            return render(request, 'search/search.html', {'error': 'server_error'})
+            context['error'] = 'server_error'
+            return render(request, 'search/search.html', context)
     

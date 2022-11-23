@@ -28,7 +28,8 @@
             <div class="row menu_row">
                 <div class="col-lg-9 col-sm-7"></div>
                 
-                <!-- SEARCH -->
+                <!-- SEARCH BUTTON -->
+                {% if 'search' in permissions %}
                 <div class="col-md-1 col-sm-2 text-right">
                     <div class="search_main_menu">
                         <a href="/search/query.html">
@@ -38,7 +39,8 @@
                         </a>
                     </div>
                 </div>
-                
+                {% endif %}                
+
                 <!-- LANGUAGE -->
                 <div class="col-md-1 col-sm-2 text-right">
                     <div class="language-switcher">
@@ -48,18 +50,28 @@
                         </ul>
                     </div>
                 </div>
+                
                 <!--MENU-->
                 <div class="col-md-1 col-sm-1 text-right">
+                    {% if authenticated %}
                     <div class="dropdown main_menu">
                         <button class="btn btn-link btn-sm dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             <i class="fas fa-bars"></i>
                         </button>
                         <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                            <a class="dropdown-item" href="#">Action</a>
-                            <a class="dropdown-item" href="#">Another action</a>
-                            <a class="dropdown-item" href="#">Something else here</a>
+                            <!-- link to Eingabeinterface -->
+                            {% if 'suggest_data' in permissions %}
+                                <a class="dropdown-item" href="/EingabeInterface"><span i18n-key="suggest_data">Suggest data</span></a>
+                            {% endif %}
+                            <!-- user admin -->
+                            {% if 'user_administration' in permissions %}
+                                <a class="dropdown-item" href="/accounts"><span i18n-key="user_administration">User administration</span></a>
+                            {% endif %}
+                            <!-- logout -->
+                            <a class="dropdown-item" href="/logout"><span i18n-key="logout">Log out</span></a>
                         </div>
                     </div>
+                    {% endif %}
                 </div>
             </div>   
                         

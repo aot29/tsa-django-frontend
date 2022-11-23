@@ -126,11 +126,9 @@ class UserPerms(models.Model):
     view_details = models.IntegerField()
     suggest_data = models.IntegerField()
     add_data = models.IntegerField()
-    edit_tables = models.IntegerField()
     user_administration = models.IntegerField()
     connect_database = models.IntegerField()
     internal_material = models.IntegerField()
-    public_material = models.IntegerField()
 
     class Meta:
         managed = False

@@ -21,4 +21,6 @@ insert into feldnamen values('description', 'DbId', 'Datenbank ID', 'Database ID
 use tsa_user_data;
 alter table user_rights rename user_permissions;
 alter table user_permissions add column id int NOT NULL; /* this is required by Django,, even if id is mostly 0*/
+alter table user_permissions drop column public_material; /* not used */
 update user_permissions set view_details=1 where user_id=27; /* guest user can view details */ 
+alter table user_permissions drop column edit_tables; /* bad idea to allow this in the GUI */

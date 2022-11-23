@@ -143,6 +143,10 @@ const translations = {
         "guest_text": "No account? Login as user \"guest\" with password \"guest\".",
         "user_authentication_failed": "Your credentials were not recognised",
         "http_error_403": "You do not have access to this page",
+        "suggest_data": "Suggest data",
+        "user_administration": "User administration",
+        "connect_database": "Collections",
+        "logout": "Log out",
     },
     "deutsch": {
         "tsa": "Tierstimmenarchiv",
@@ -288,6 +292,10 @@ const translations = {
         "guest_text": "Kein Konto? Melden Sie sich bitte als Nutzer \"guest\" mit Passwort \"guest\" an.",
         "user_authentication_failed": "Ihre Anmeldedaten waren nicht korrekt",
         "http_error_403": "Sie haben keinen Zugriff auf diese Seite",
+        "suggest_data": "Daten vorschlagen",
+        "user_administration": "Benutzerverwaltung",
+        "connect_database": "Standorte",
+        "logout": "Abmelden",
     },
 }
 

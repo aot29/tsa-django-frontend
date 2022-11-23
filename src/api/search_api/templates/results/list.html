@@ -131,10 +131,14 @@
                     </td>
         
                     <td>
-                    <!-- DETAILS LINK -->
+                    <!-- DETAILS -->
+                        {% if 'view_details' in permissions %}
                         <a href="showdetails.html?unique_identifier={{result.unique_identifier}}">
                             {{result.unique_identifier}}
-                        </a><br/>
+                        </a>
+                        {% else %}
+                            {{result.unique_identifier}}
+                        {% endif %}
                     </td>
                 </tr>
                 {% endfor %}

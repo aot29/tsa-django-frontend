@@ -18,7 +18,13 @@ class TSAUser(User):
     see https://docs.djangoproject.com/en/4.1/topics/db/models/#proxy-models"""
 
     def has_perm(self, perm_name):
-        """Read permissions from tsa_user_data.user_rights"""
+        """
+        Check if logged-in user has a specific permission
+        Read permissions from tsa_user_data.user_permissions
+        
+        perm_name: string permission name as in tsa_user_data.user_permissions
+        returns: boolean
+        """
         try:
             # get the id of the user in the tsa_user_data.users table
             tsa_user = Users.objects.using('user').get(user_name=self.username)
@@ -32,6 +38,25 @@ class TSAUser(User):
             logging.error(traceback.print_exc())
             return False
 
+    def get_all_permissions(self):
+        """
+        Get all permissions of logged-in user.
+        Read permissions from tsa_user_data.user_permissions
+        To do: read group permissions?
+        
+        returns: set of strings
+        """
+        try:
+            # get the id of the user in the tsa_user_data.users table
+            tsa_user = Users.objects.using('user').get(user_name=self.username)
+            # get the perms as dict from tsa_user_data.user_rights table
+            perms = UserPerms.objects.using('user').filter(user_id=tsa_user.user_id).values()[0]
+            perms = set([key for key,val in perms.items() if key not in ['id', 'user_id'] and val!=0])            
+            return perms
+        except:
+            logging.error(traceback.print_exc())
+            return False
+        
     class Meta:
         """Mark this model as a proxy (of django.contrib.auth.models.User)"""
         proxy = True
