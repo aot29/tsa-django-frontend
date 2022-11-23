@@ -170,12 +170,16 @@ document.addEventListener("DOMContentLoaded", () => {
                     attName = value.split('_')[0];
                     attVal = value.split('_')[1];
                 }
-
-
+                
                 // translate tags
                 tagLabel.setAttribute('i18n-key', attName);
-                translateElement(tagLabel);
-                                
+                translateElement(tagLabel); 
+
+                // handle tags for recording types
+                if (key == 'recording_type') {
+                    attVal = `${translations[locale]['search_recording_type_' + attVal]} (${attVal})`;
+                }
+
                 // handle tag for map search
                 if (key == "map_sw_lat") {
                     // draw tag as button. Click on it to remove search parameter

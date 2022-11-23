@@ -50,6 +50,8 @@
                         </ul>
                     </div>
                 </div>
+
+                <!--USER-->
                 
                 <!--MENU-->
                 <div class="col-md-1 col-sm-1 text-right">
@@ -58,7 +60,7 @@
                         <button class="btn btn-link btn-sm dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             <i class="fas fa-bars"></i>
                         </button>
-                        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuButton">
                             <!-- link to Eingabeinterface -->
                             {% if 'suggest_data' in permissions %}
                                 <a class="dropdown-item" href="/EingabeInterface"><span i18n-key="suggest_data">Suggest data</span></a>

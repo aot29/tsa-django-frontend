@@ -5,6 +5,7 @@ from .tsa.query.views import QueryView, DetailsView, MapView
 from .tsa.query.views_csv import QueryCsvView
 from .tsa.query.views_geo import GeoKmlView, GeoJsonView
 from .tsa.taxon.TaxonJsonView import TaxonJsonView
+from .tsa.error.views import Error403View
 
 urlpatterns = [
     path('', QueryView.as_view()),
@@ -17,4 +18,5 @@ urlpatterns = [
     path('taxon.json', TaxonJsonView.as_view()),
     path('geo.kml', GeoKmlView.as_view()),
     path('geo.json', GeoJsonView.as_view()),
+    path('error403.html', Error403View.as_view()),
 ]

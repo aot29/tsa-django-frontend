@@ -105,6 +105,7 @@ class MapView(TSAView):
                     # extract coordinates from results
                     latitudes = [result['latitude'] for result in results_returned if result['latitude'] is not None]
                     longitudes = [result['longitude'] for result in results_returned if result['latitude'] is not None]
+                    # map parameters are passed to template in the context dict
                     if len(latitudes) > 0 and len(longitudes) > 0:
                         context['results'] = results_returned
                         context['result_total'] = len(results)

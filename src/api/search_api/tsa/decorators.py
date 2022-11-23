@@ -61,9 +61,9 @@ def require_permission(perm_name):
                 return func(self, request)
     
             except PermissionDenied as error:
-                # no permission -> redirect to login page                        
+                # no permission -> redirect to error page
                 logging.exception(error)
-                return render(request, 'error/error.html', {'error': 'http_error_403'})
+                return redirect('/error403.html')
         return wrapper
     return actual_decorator
     

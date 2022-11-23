@@ -52,7 +52,10 @@ class QueryHandler():
         q_set = None
         # make sure at least one param was set
         # so as not to return the whole database
-        if self.filters != Q():            
+        if self.filters != Q():
+            # constrain results to allowed recording types
+            if 'internal_material' not in self.request.user.get_all_permissions():
+                self.filters &= Q(recording_type__in=('w', 'z'))
             # fetch the results
             q_set = Main.objects.filter(self.filters).order_by(self.order)
         return q_set
@@ -381,7 +384,10 @@ class MapQueryHandler(QueryHandler):
         q_set = None
         # make sure at least one param was set
         # so as not to return the whole database
-        if self.filters != Q():            
+        if self.filters != Q():
+            # constrain results to allowed recording types
+            if 'internal_material' not in self.request.user.get_all_permissions():
+                self.filters &= Q(recording_type__in=('w', 'z'))
             # fetch the results
             q_set = Main.objects.filter(self.filters).order_by(self.order)
         return q_set
@@ -417,7 +423,10 @@ class PagedQueryHandler(QueryHandler):
         page_obj = None
         # make sure at least one param was set
         # so as not to return the whole database
-        if self.filters != Q():            
+        if self.filters != Q():
+            # constrain results to allowed recording types
+            if 'internal_material' not in self.request.user.get_all_permissions():
+                self.filters &= Q(recording_type__in=('w', 'z'))
             # fetch the results
             q_set = Main.objects.filter(self.filters).order_by(self.order)
             paginator = Paginator(q_set, self.results_per_page)
