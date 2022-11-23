@@ -16,3 +16,9 @@ insert into feldnamen values('description', 'DurationInSec', 'Dauer in Sekunden'
 insert into feldnamen values('description', 'StartFrequency', 'Startfrequenz', 'Start frequency', NULL);
 insert into feldnamen values('description', 'EndFrequency', 'Endfrequenz', 'End frequency', NULL);
 insert into feldnamen values('description', 'DbId', 'Datenbank ID', 'Database ID', NULL);
+
+/* Patch user permissions  */
+use tsa_user_data;
+alter table user_rights rename user_permissions;
+alter table user_permissions add column id int NOT NULL; /* this is required by Django,, even if id is mostly 0*/
+update user_permissions set view_details=1 where user_id=27; /* guest user can view details */ 

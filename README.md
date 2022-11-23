@@ -40,6 +40,8 @@ Get a database dump and import it: execute the following command on the host.
 This will use an extra volume for testing:
 `setup/dbDumpImport.sh path-to-extracted-dump-dir`
 
+The database patch in `setup/dbCorrections.sql` is applied during import. 
+
 ## Try it out
 
 Webinterface

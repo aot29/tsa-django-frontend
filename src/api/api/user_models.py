@@ -134,7 +134,7 @@ class UserPerms(models.Model):
 
     class Meta:
         managed = False
-        db_table = 'user_rights'
+        db_table = 'user_permissions'
 
 
 class UserSessions(models.Model):

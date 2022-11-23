@@ -53,6 +53,7 @@ class QueryJsonView(TSAView):
 class DetailsJsonView(TSAView):
 
     @require_authentication
+    @require_permission('view_details')
     def get(self, request):
         """
         Show details of a single recording identified by unique_id, passed as GET parameter. 
