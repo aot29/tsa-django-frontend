@@ -103,51 +103,102 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
+/**
+Dealing with ordering and sorting of the result table.
+The table can be sorted by multiple columns (pressing CTRL-key) 
+*/
 function OrderObj() {
     /** Initialize with defaults */
-    this.order = {
+    this.order = [{
         'order': 'species',
         'sort': 'asc'
-    }
+    }],
 
     /** Parse oder and sorting from GET params of current page URL*/
     this.parseFromParam = function() {
         var url = new URL(window.location);
-        var order = url.searchParams.get('order_by');
+        var order = url.searchParams.get('order_by').split('|');
         if (!order)
-            order = 'species';
-        var sort = url.searchParams.get('sort');
+            order = ['species'];
+        var sort = url.searchParams.get('sort').split('|');
         if (!sort)
-            sort = 'asc';
-        this.order = {
-            'order': order,
-            'sort': sort
+            sort = ['asc'];
+        if (order.length != sort.length) throw new Error('Could not parse URL');
+
+        this.order = [];
+        for ( var i = 0; i < order.length; i++ ) {
+            this.order.push({
+                'order': order,
+                'sort': sort
+            });
         }
     },
 
-    /** Sets the order and sort values */    
+    /** 
+    Sets the order and sort values to a single value.
+    */
     this.setOrder = function(order, sort='asc') {
-        this.order = {
+        this.order = [{
             'order': order,
             'sort': sort
-        };   
+        }];   
     },
 
-    this.addOrder = function() {
-    }
+    /**
+    Adds an order. 
+    */
+    this.addOrder = function(order, sort) {
+        var found = false;
+        // If the order already active, overwrite its 'sort' value
+        for ( var i = 0; i < len(this.order); i++ ) {
+            if (this.order[i].order == order ) {
+                this.order[i].sort = sort;
+                found = true;
+                break;
+            }
+        }
+        // the order not active, append it
+        if (!found) {
+            this.order.push({
+                'order': order,
+                'sort': sort
+            });
+        }
+    },
+
+    /** Checks whether the requested "new_order" 
+    is already in the order array. */    
+    this.contains = function(new_order) {
+        for ( var i = 0; i < this.order.length; i++ )
+            if (this.order[i].order == new_order) 
+                return true;
+        return false;
+    },
     
     /** Reverse the sorting order */
-    this.reverseSort = function() {
-        if (this.order.sort == 'asc') this.order.sort = 'desc';
-        else this.order.sort = 'asc';
-    }
+    this.reverseSort = function(new_order) {
+        for ( var i = 0; i < this.order.length; i++ ) {
+            if (this.order[i].order == new_order) {
+                if (this.order[i].sort == 'asc') this.order[i].sort = 'desc';
+                else this.order[i].sort = 'asc';
+            }    
+        }
+    },
     
     /** Returns the current page URL with GET parameters 
-    for order_by and sort set to this objects values. */
+    for order_by and sort set to this objects values. 
+    When multiple orders and sorts are present, values are separated by '|'
+    */
     this.toUrl = function() {
         var url = new URL(window.location);
-        url.searchParams.set('order_by', this.order.order);
-        url.searchParams.set('sort', this.order.sort);
+        var orders = [];
+        var sorts = [];
+        for ( var i = 0; i < this.order.length; i++ ) {
+            orders.push( this.order[i].order );
+            sorts.push( this.order[i].sort );
+        }
+        url.searchParams.set('order_by', orders.join('|') );
+        url.searchParams.set('sort', sorts.join('|') );
         return url;
     }
 }
@@ -163,16 +214,17 @@ function orderBy(event, th_order) {
     orderObj.parseFromParam();
 
     // if the table is already ordered by the th that triggered the event, 
-    // inverse the sorting, else sort is 'asc' by default
-    if (th_order == orderObj.order.order) {
-        orderObj.reverseSort();
+    // inverse the sorting
+    if (orderObj.contains(th_order)) {
+        orderObj.reverseSort(th_order);
 
     // clicked on a new column
-    } else if (!event.ctrlKey) {
-        orderObj.setOrder(th_order, 'asc');
-    // clicked on a new column, while holdeing CTRL-Key
-    } else {
+    } else if (event.ctrlKey) {
         orderObj.addOrder(th_order, 'asc');
+        
+    // clicked on a new column, while holding CTRL-Key
+    } else {
+        orderObj.setOrder(th_order, 'asc');
     }
     
     window.location = orderObj.toUrl();
