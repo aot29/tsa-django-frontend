@@ -52,42 +52,45 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* ORDER results table*/
+
+/** get the 'order_by' GET param from the page URL */
+function getOrderParam() {
+    var url = new URL(window.location);
+    var order = url.searchParams.get('order_by');
+    if (!order)
+        order = 'species';
+    return order;
+}
+
+/** get the 'sort' GET param from the page URL  */
+function getSortParam() {
+    var url = new URL(window.location);
+    var sort = url.searchParams.get('sort');
+    if (!sort)
+        sort = 'asc';
+    return sort;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     if ( $('#results_table')) {
         var url = new URL(window.location);
 
         // get the 'order' param
-        var order = url.searchParams.get('order_by');
-        if (!order)
-            order = 'species';
+        var order = getOrderParam();
             
         // get the 'sort' param
-        var sort = url.searchParams.get('sort');
-        if (!sort)
-            sort = 'asc';
+        var sort = getSortParam();
                
         // add links to header, but only to those with class 'sortable'
         $('#results_table th.sortable').each(
             function(i) {
-                // get the order out of the th id,
+                // get the order value out of the th element id,
                 // e.g. get the 'species' out of id="th_species"
                 var th_order = $('#results_table th')[i].id.split('th_', 2)[1]
 
-                // make a new url with the order param corresponding to the header
-                var url = new URL(window.location);
-                url.searchParams.set('order_by', th_order);
-
-                // if the table is already ordered by this th, 
-                // inverse the sorting, else sort is 'asc' by default
-                var th_sort = 'asc';
-                if (th_order == order) {
-                    if (sort == 'asc') th_sort='desc';
-                }
-                url.searchParams.set('sort', th_sort);
-
                 // add link to th
                 var inner = $('#results_table th')[i].innerHTML;
-                inner = `<a href="${url.href}">${inner}</a>`;
+                inner = `<span onClick="orderBy(event, '${th_order}')">${inner}<span>`;
                 $('#results_table th')[i].innerHTML = inner;
         });
 
@@ -99,6 +102,116 @@ document.addEventListener("DOMContentLoaded", () => {
         $(`#th_${order}`).html($(`#th_${order}`).html() + '&nbsp;' + arrow);
     }
 });
+
+function OrderObj() {
+    /** Initialize with defaults */
+    this.order = {
+        'order': 'species',
+        'sort': 'asc'
+    }
+
+    /** Parse oder and sorting from GET params of current page URL*/
+    this.parseFromParam = function() {
+        var url = new URL(window.location);
+        var order = url.searchParams.get('order_by');
+        if (!order)
+            order = 'species';
+        var sort = url.searchParams.get('sort');
+        if (!sort)
+            sort = 'asc';
+        this.order = {
+            'order': order,
+            'sort': sort
+        }
+    },
+
+    /** Sets the order and sort values */    
+    this.setOrder = function(order, sort='asc') {
+        this.order = {
+            'order': order,
+            'sort': sort
+        };   
+    },
+
+    this.addOrder = function() {
+    }
+    
+    /** Reverse the sorting order */
+    this.reverseSort = function() {
+        if (this.order.sort == 'asc') this.order.sort = 'desc';
+        else this.order.sort = 'asc';
+    }
+    
+    /** Returns the current page URL with GET parameters 
+    for order_by and sort set to this objects values. */
+    this.toUrl = function() {
+        var url = new URL(window.location);
+        url.searchParams.set('order_by', this.order.order);
+        url.searchParams.set('sort', this.order.sort);
+        return url;
+    }
+}
+
+/**
+Handle click on table header for ordering results
+
+event: the mouse event that triggered this
+th_order: table header clicked now
+*/
+function orderBy(event, th_order) {
+    var orderObj = new OrderObj();
+    orderObj.parseFromParam();
+
+    // if the table is already ordered by the th that triggered the event, 
+    // inverse the sorting, else sort is 'asc' by default
+    if (th_order == orderObj.order.order) {
+        orderObj.reverseSort();
+
+    // clicked on a new column
+    } else if (!event.ctrlKey) {
+        orderObj.setOrder(th_order, 'asc');
+    // clicked on a new column, while holdeing CTRL-Key
+    } else {
+        orderObj.addOrder(th_order, 'asc');
+    }
+    
+    window.location = orderObj.toUrl();
+}
+
+
+function orderBy_ALT(event, th_order) {
+
+    // get the 'order_by' GET param from the page URL
+    var old_order = getOrderParam();
+    var sort = getSortParam();
+
+    // if order_by URL param is empty, set it to the selected table header
+    if (!old_order) new_order = th_order
+
+    // if param is not empty, and ctrl key was NOT pressed, replace the order
+    else if (!event.ctrlKey)
+        new_order = th_order;
+
+    // ctrl was pressed, append the clicked table header, separated by '|'    
+    else {
+        var orders = order.split('|');
+        if (!orders.includes(th_order))
+            orders.append(th_order);
+        new_order = orders.join('|'); 
+    }
+    
+    var url = new URL(window.location);
+    url.searchParams.set('order_by', new_order);
+
+    // if the table is already ordered by the th that triggered the event, 
+    // inverse the sorting, else sort is 'asc' by default
+    var th_sort = 'asc';
+    if (th_order == old_order) {
+        if (sort == 'asc') th_sort='desc';
+    }
+    url.searchParams.set('sort', th_sort);
+    window.location=url
+}
 
 /* Download formats */
 function downloadCSV() {
