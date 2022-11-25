@@ -28,7 +28,8 @@ function clearForm() {
     document.getElementById("search_form").reset();
 }
 
-// Set pager links
+/** PAGER
+ Set pager links */
 document.addEventListener("DOMContentLoaded", () => {
     var first_url = new URL(window.location);
     first_url.searchParams.set('page', 1);
@@ -51,55 +52,66 @@ document.addEventListener("DOMContentLoaded", () => {
     $('#last_page_link').attr('href', last_url)
 });
 
-/* ORDER results table*/
+/* TABLE SORT BY COLUMN
+*/
 
 /** get the 'order_by' GET param from the page URL */
 function getOrderParam() {
     var url = new URL(window.location);
-    var order = url.searchParams.get('order_by');
-    if (!order)
-        order = 'species';
+    var orders = url.searchParams.get('order_by');
+    if (!orders)
+        order = ['species'];
+    else
+        order = orders.split('|');
     return order;
 }
 
 /** get the 'sort' GET param from the page URL  */
 function getSortParam() {
     var url = new URL(window.location);
-    var sort = url.searchParams.get('sort');
-    if (!sort)
-        sort = 'asc';
+    var sorts = url.searchParams.get('sort');
+    if (!sorts)
+        sort = ['asc'];
+    else
+        sort = sorts.split('|');
     return sort;
 }
 
+/** add onclick events and arrows to the results table */
 document.addEventListener("DOMContentLoaded", () => {
     if ( $('#results_table')) {
         var url = new URL(window.location);
 
         // get the 'order' param
-        var order = getOrderParam();
+        var orders = getOrderParam();
             
         // get the 'sort' param
-        var sort = getSortParam();
+        var sorts = getSortParam();
                
-        // add links to header, but only to those with class 'sortable'
+        // add onclick to column header, but only to those with class 'sortable'
         $('#results_table th.sortable').each(
             function(i) {
+                var th_el = $('#results_table th.sortable')[i];
                 // get the order value out of the th element id,
                 // e.g. get the 'species' out of id="th_species"
-                var th_order = $('#results_table th')[i].id.split('th_', 2)[1]
-
+                var th_order = th_el.id.split('th_', 2)[1]
                 // add link to th
-                var inner = $('#results_table th')[i].innerHTML;
+                var inner = th_el.innerHTML;
                 inner = `<span onClick="orderBy(event, '${th_order}')">${inner}<span>`;
-                $('#results_table th')[i].innerHTML = inner;
+                th_el.innerHTML = inner;
         });
 
-        // add an arrow to the header
-        var arrow_fas = 'fa-long-arrow-up'; // fontawesome class
-        if (sort == 'desc')
-            arrow_fas = 'fa-long-arrow-down';
-        var arrow = `<i class="fa ${arrow_fas}" aria-hidden="true"></i>`;
-        $(`#th_${order}`).html($(`#th_${order}`).html() + '&nbsp;' + arrow);
+        // add an arrow to the selected column headers
+        for ( var i = 0; i < orders.length; i++ ) {
+            var order = orders[i];
+            var sort = sorts[i];            
+            if (sort == 'desc')
+                arrow_fas = 'fa-long-arrow-down';
+            else
+                arrow_fas = 'fa-long-arrow-up';
+            var arrow = `<i class="fa ${arrow_fas}" aria-hidden="true"></i>`;
+            $(`#th_${order}`).html($(`#th_${order}`).html() + '&nbsp;' + arrow);
+        }
     }
 });
 
@@ -109,7 +121,7 @@ The table can be sorted by multiple columns (pressing CTRL-key)
 */
 function OrderObj() {
     /** Initialize with defaults */
-    this.order = [{
+    this.value = [{
         'order': 'species',
         'sort': 'asc'
     }],
@@ -117,19 +129,25 @@ function OrderObj() {
     /** Parse oder and sorting from GET params of current page URL*/
     this.parseFromParam = function() {
         var url = new URL(window.location);
-        var order = url.searchParams.get('order_by').split('|');
+        // parse "order_by" param
+        var order = url.searchParams.get('order_by');
         if (!order)
             order = ['species'];
-        var sort = url.searchParams.get('sort').split('|');
+        else
+            order = order.split('|');
+        // parse "sort" param
+        var sort = url.searchParams.get('sort');
         if (!sort)
             sort = ['asc'];
+        else
+            sort = sort.split('|');
         if (order.length != sort.length) throw new Error('Could not parse URL');
 
-        this.order = [];
+        this.value = [];
         for ( var i = 0; i < order.length; i++ ) {
-            this.order.push({
-                'order': order,
-                'sort': sort
+            this.value.push({
+                'order': order[i],
+                'sort': sort[i]
             });
         }
     },
@@ -137,8 +155,8 @@ function OrderObj() {
     /** 
     Sets the order and sort values to a single value.
     */
-    this.setOrder = function(order, sort='asc') {
-        this.order = [{
+    this.setValue = function(order, sort='asc') {
+        this.value = [{
             'order': order,
             'sort': sort
         }];   
@@ -147,19 +165,19 @@ function OrderObj() {
     /**
     Adds an order. 
     */
-    this.addOrder = function(order, sort) {
+    this.addValue = function(order, sort) {
         var found = false;
         // If the order already active, overwrite its 'sort' value
-        for ( var i = 0; i < len(this.order); i++ ) {
-            if (this.order[i].order == order ) {
-                this.order[i].sort = sort;
+        for ( var i = 0; i < this.value.length; i++ ) {
+            if (this.value[i].order == order ) {
+                this.value[i].sort = sort;
                 found = true;
                 break;
             }
         }
         // the order not active, append it
         if (!found) {
-            this.order.push({
+            this.value.push({
                 'order': order,
                 'sort': sort
             });
@@ -169,22 +187,34 @@ function OrderObj() {
     /** Checks whether the requested "new_order" 
     is already in the order array. */    
     this.contains = function(new_order) {
-        for ( var i = 0; i < this.order.length; i++ )
-            if (this.order[i].order == new_order) 
+        for ( var i = 0; i < this.value.length; i++ )
+            if (this.value[i].order == new_order) 
                 return true;
         return false;
     },
     
     /** Reverse the sorting order */
     this.reverseSort = function(new_order) {
-        for ( var i = 0; i < this.order.length; i++ ) {
-            if (this.order[i].order == new_order) {
-                if (this.order[i].sort == 'asc') this.order[i].sort = 'desc';
-                else this.order[i].sort = 'asc';
+        for ( var i = 0; i < this.value.length; i++ ) {
+            if (this.value[i].order == new_order) {
+                if (this.value[i].sort == 'asc') this.value[i].sort = 'desc';
+                else this.value[i].sort = 'asc';
             }    
         }
     },
     
+    /** Remove all other orders but this one */
+    this.clearAllButThis = function(new_order) {
+        new_value = [];
+        for ( var i = 0; i < this.value.length; i++ ) {
+            if (this.value[i].order == new_order) {
+                new_value.push(this.value[i]);
+                break; 
+            }    
+        }
+        this.value = new_value;
+    },
+
     /** Returns the current page URL with GET parameters 
     for order_by and sort set to this objects values. 
     When multiple orders and sorts are present, values are separated by '|'
@@ -193,9 +223,9 @@ function OrderObj() {
         var url = new URL(window.location);
         var orders = [];
         var sorts = [];
-        for ( var i = 0; i < this.order.length; i++ ) {
-            orders.push( this.order[i].order );
-            sorts.push( this.order[i].sort );
+        for ( var i = 0; i < this.value.length; i++ ) {
+            orders.push( this.value[i].order );
+            sorts.push( this.value[i].sort );
         }
         url.searchParams.set('order_by', orders.join('|') );
         url.searchParams.set('sort', sorts.join('|') );
@@ -217,55 +247,25 @@ function orderBy(event, th_order) {
     // inverse the sorting
     if (orderObj.contains(th_order)) {
         orderObj.reverseSort(th_order);
+        if (!event.ctrlKey)
+            orderObj.clearAllButThis(th_order);
 
-    // clicked on a new column
-    } else if (event.ctrlKey) {
-        orderObj.addOrder(th_order, 'asc');
-        
     // clicked on a new column, while holding CTRL-Key
+    } else if (event.ctrlKey) {
+        orderObj.addValue(th_order, 'asc');
+        
+    // clicked on a new column
     } else {
-        orderObj.setOrder(th_order, 'asc');
+        orderObj.setValue(th_order, 'asc');
     }
     
     window.location = orderObj.toUrl();
 }
 
 
-function orderBy_ALT(event, th_order) {
 
-    // get the 'order_by' GET param from the page URL
-    var old_order = getOrderParam();
-    var sort = getSortParam();
-
-    // if order_by URL param is empty, set it to the selected table header
-    if (!old_order) new_order = th_order
-
-    // if param is not empty, and ctrl key was NOT pressed, replace the order
-    else if (!event.ctrlKey)
-        new_order = th_order;
-
-    // ctrl was pressed, append the clicked table header, separated by '|'    
-    else {
-        var orders = order.split('|');
-        if (!orders.includes(th_order))
-            orders.append(th_order);
-        new_order = orders.join('|'); 
-    }
-    
-    var url = new URL(window.location);
-    url.searchParams.set('order_by', new_order);
-
-    // if the table is already ordered by the th that triggered the event, 
-    // inverse the sorting, else sort is 'asc' by default
-    var th_sort = 'asc';
-    if (th_order == old_order) {
-        if (sort == 'asc') th_sort='desc';
-    }
-    url.searchParams.set('sort', th_sort);
-    window.location=url
-}
-
-/* Download formats */
+/* DOWNLOADS
+Download formats */
 function downloadCSV() {
     var url = new URL(window.location);
     url.pathname = "/search/query.csv";
@@ -288,6 +288,7 @@ function downloadGeoJSON() {
     // open json in new window, as browser will try to display it
     window.open(url.href, "_blank");
 }
+
 /* TABS (Table, Map)*/
 document.addEventListener("DOMContentLoaded", () => {
     if ($('#mapLink')) {
@@ -310,7 +311,8 @@ function openById() {
     document.location.href = href;
 };
 
-/* search result tags */
+/* TAGS
+search result tags */
 document.addEventListener("DOMContentLoaded", () => {
     // these parameters are not useful search result tags
     var skipKeys = [

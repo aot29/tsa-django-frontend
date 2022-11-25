@@ -20,7 +20,7 @@ class TSAView(View, ABC):
         
         for key, val in params.items():
             # ignore these parameters when checking for empty parameter string
-            if key in ['show', 'language', 'search_background']: continue
+            if key in ['show', 'language', 'search_background', 'order_by', 'sort']: continue
             elif key == 'from_year' and params['from_year'] == '1900': continue
             elif key == 'to_year' and params['to_year'] == str(datetime.now().year): continue
             

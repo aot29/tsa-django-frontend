@@ -22,14 +22,16 @@ class QueryHandler():
 
         # the requested order (default by species)
         if 'order_by' in self.params:
-            self.order = self.params['order_by']
+            self.order = self.params['order_by'].split('|')
         else:
-            self.order = 'species'
+            self.order = ['species']
 
         # the requested sorting direction
         if 'sort' in self.params:
-            if self.params['sort'] == 'desc':
-                self.order = '-' + self.order
+            sorts = self.params['sort'].split('|')
+            for i,sort in enumerate(sorts):
+                if sort == 'desc':
+                    self.order[i] = '-' + self.order[i]
 
         # the requested language (default 'deutsch')
         if 'language' in self.params and self.params['language']:
@@ -428,13 +430,12 @@ class PagedQueryHandler(QueryHandler):
             if 'internal_material' not in self.request.user.get_all_permissions():
                 self.filters &= Q(recording_type__in=('w', 'z'))
             # fetch the results
-            q_set = Main.objects.filter(self.filters).order_by(self.order)
+            logging.info(self.order)
+            q_set = Main.objects.filter(self.filters).order_by(*self.order)
             paginator = Paginator(q_set, self.results_per_page)
             page_obj = paginator.get_page(self.page_number)
             page_obj = self._set_country(page_obj)
             page_obj = self._set_common_name(page_obj)
             
         return page_obj
-
-
                 
