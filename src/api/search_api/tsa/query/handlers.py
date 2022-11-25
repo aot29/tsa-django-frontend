@@ -430,7 +430,6 @@ class PagedQueryHandler(QueryHandler):
             if 'internal_material' not in self.request.user.get_all_permissions():
                 self.filters &= Q(recording_type__in=('w', 'z'))
             # fetch the results
-            logging.info(self.order)
             q_set = Main.objects.filter(self.filters).order_by(*self.order)
             paginator = Paginator(q_set, self.results_per_page)
             page_obj = paginator.get_page(self.page_number)

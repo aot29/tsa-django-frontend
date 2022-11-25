@@ -32,6 +32,7 @@ class TSAView(View, ABC):
     def _prepare_context(self, request):
         """ get a set of permission names, used in template for menus etc."""
         context = {}
+        context['username'] = request.user.username
         context['permissions'] = request.user.get_all_permissions()
         context['authenticated'] = request.user.is_authenticated
         return context

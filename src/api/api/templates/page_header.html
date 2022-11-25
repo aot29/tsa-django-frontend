@@ -26,7 +26,7 @@
             </div>
             
             <div class="row menu_row">
-                <div class="col-lg-9 col-sm-7"></div>
+                <div class="col-lg-8 col-sm-6"></div>
                 
                 <!-- SEARCH BUTTON -->
                 {% if 'search' in permissions %}
@@ -52,15 +52,48 @@
                 </div>
 
                 <!--USER-->
+                <div class="col-md-1 col-sm-1 text-right">
+                    {% if authenticated %}
+                    <div class="dropdown main_menu">
+                        <button class="btn btn-link btn-sm dropdown-toggle" 
+                            type="button" id="dropdownUserButton" 
+                            data-toggle="dropdown"
+                            aria-haspopup="true" aria-expanded="false">
+                            <i class="fas fa-user"></i>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-right" 
+                            aria-labelledby="dropdownUserButton">
+                            <div class="user_info">
+                                <div class="username">
+                                {% if username == 'guest' %}
+                                    <span i18n-key="guest">Guest user</span>
+                                {% else %}
+                                    {{username}}
+                                {% endif %}
+                                </div>
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            <!-- logout -->
+                            <a class="dropdown-item" href="/logout"><span i18n-key="logout">Log out</span></a>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>                
                 
                 <!--MENU-->
                 <div class="col-md-1 col-sm-1 text-right">
                     {% if authenticated %}
+                    {%if 'suggest_data' in permissions or 'user_administration' in permissions %}
                     <div class="dropdown main_menu">
-                        <button class="btn btn-link btn-sm dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <button class="btn btn-link btn-sm dropdown-toggle" 
+                            type="button" id="dropdownMenuButton" 
+                            data-toggle="dropdown" 
+s                            aria-haspopup="true" aria-expanded="false">
                             <i class="fas fa-bars"></i>
                         </button>
-                        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuButton">
+                        <div 
+                            class="dropdown-menu dropdown-menu-right" 
+                            aria-labelledby="dropdownMenuButton">
                             <!-- link to Eingabeinterface -->
                             {% if 'suggest_data' in permissions %}
                                 <a class="dropdown-item" href="/EingabeInterface"><span i18n-key="suggest_data">Suggest data</span></a>
@@ -69,10 +102,9 @@
                             {% if 'user_administration' in permissions %}
                                 <a class="dropdown-item" href="/accounts"><span i18n-key="user_administration">User administration</span></a>
                             {% endif %}
-                            <!-- logout -->
-                            <a class="dropdown-item" href="/logout"><span i18n-key="logout">Log out</span></a>
                         </div>
                     </div>
+                    {% endif %}
                     {% endif %}
                 </div>
             </div>   

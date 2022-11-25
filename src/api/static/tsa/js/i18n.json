@@ -147,6 +147,7 @@ const translations = {
         "user_administration": "User administration",
         "connect_database": "Collections",
         "logout": "Log out",
+        "guest": "Guest user",
     },
     "deutsch": {
         "tsa": "Tierstimmenarchiv",
@@ -296,6 +297,7 @@ const translations = {
         "user_administration": "Benutzerverwaltung",
         "connect_database": "Standorte",
         "logout": "Abmelden",
+        "guest": "Gastbenutzer",
     },
 }
 

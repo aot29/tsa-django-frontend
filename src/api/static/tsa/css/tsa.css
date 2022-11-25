@@ -68,11 +68,30 @@ a:hover {
     width: 100%;
     padding: 0.25em;
 }
-#dropdownMenuButton {
+#dropdownMenuButton, #dropdownUserButton {
     text-decoration: none;
+}
+#dropdownMenuButton:hover, #dropdownUserButton:hover {
+    color: #7da30b;
+}
+#dropdownUserButton {
+    margin-left: 1rem;
+}
+.user_info {
+    margin: 0.5rem;
+    font-size: small;
+}
+.user_info_text {
+    color: #999;
+    font-style: italic;
+}
+.username {
+    text-align: center;
+    font-weight: bold;
 }
 .dropdown-item {
     cursor: pointer;
+    font-size: small;
 }
 .dropdown-item:hover, .dropdown-item:hover a {
     background-color: #7da30b;
