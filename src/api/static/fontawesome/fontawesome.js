@@ -1,8 +1,10 @@
+var url = new URL(window.location);
+
 window.FontAwesomeKitConfig = {
     "asyncLoading": {"enabled":false}, 
     "autoA11y": {"enabled":true},
 //    "baseUrl": "https://ka-f.fontawesome.com",
-        "baseUrl": "http://localhost:8000/static",
+        "baseUrl": url.origin + "/static",
     "baseUrlKit": "https://kit.fontawesome.com",
     "detectConflictsUntil": null,
     "iconUploads":{}, 
