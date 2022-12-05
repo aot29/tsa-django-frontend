@@ -71,14 +71,13 @@ class AbstractQueryHandler(ABC):
         as used by the online mp3 player
         """
         for result in q_set:
+            result.short_url = LocalMediaResolver.resolve(result)
+            if result.short_url: continue
             # attempt URL in portal
             result.short_url = PortalMediaResolver.resolve(result)
-            # attemp URL local file
-            if not result.short_url:
-                result.short_url = LocalMediaResolver.resolve(result)
+            if result.short_url: continue
             # no URL found
-            if not result.short_url:
-                result.short_url = None
+            result.short_url = None
         return q_set
 
     def _register_map_filter(self):
