@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 from django.http import JsonResponse
+from django.core import serializers
+from django.forms.models import model_to_dict
 from .handlers import QueryHandler
 from search_api.tsa.TSAView import TSAView
 from search_api.tsa.decorators import require_authentication, require_permission
@@ -32,7 +34,7 @@ class QueryJsonView(TSAView):
             params = dict(request.GET.items())
     
             if self._params_empty(params):
-                # return empty form
+                # return warning if no params given
                 return JsonResponse({'Warning': 'no search parameters found'})
     
             # pass the parameters to a query handler object, run the query
@@ -40,8 +42,14 @@ class QueryJsonView(TSAView):
             results = handler.run()
             
             # serialize the results as JSON
+            # serialize by hand as some attributes (short_url)
+            # are not in the mode.
+            # calling result.values() would return a dict with only keys from the model
             if len(results) > 0:
-                return JsonResponse(list(results.values()), safe=False)
+                results_list = list(results.values())
+                for i,result in enumerate(results_list):
+                    result['short_url'] = results[i].short_url
+                return JsonResponse(results_list, safe=False)                    
             else:
                 return JsonResponse({'Warning': 'empty set'})
     

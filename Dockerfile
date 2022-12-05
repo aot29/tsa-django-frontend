@@ -16,3 +16,4 @@ pip3 install geojson
 
 
 COPY ./src /src
+RUN mkdir -p /var/apache/tierstimmenarchiv.de/html/recordings

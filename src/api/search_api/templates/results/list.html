@@ -55,10 +55,10 @@
                 <tr>
                     <td class="play">
                     <!-- PLAYER -->
-                        {% if result.filename %}
+                        {% if result.filename and result.short_url%}
                         <audio class="hidden" 
                             id="audio_{{result.filename}}" 
-                            src="https://www.tierstimmenarchiv.de/recordings/{{result.filename}}_short.mp3" 
+                            src="https://www.tierstimmenarchiv.de{{result.short_url}}" 
                             controls preload="none"
                             onEnded="toggleAudio(); return(false);"></audio>
                         <i id="btn_{{result.filename}}" 

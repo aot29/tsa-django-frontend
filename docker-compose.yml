@@ -10,16 +10,18 @@ x-common-variables: &tsa_variables
   MARIADB_PASSWORD: ${MYSQL_USER_PASS}
   MARIADB_ROOT_PASSWORD: ${MYSQL_USER_PASS}
   HOST: ${HOST}
+  SHORTS: ${SHORTS}
 
 services:
 
   frontend:
-    image: "tsa-django-frontend"
+    image: "docker-registry.naturkundemuseum.berlin/tsa/tsa-django-frontend"
     container_name: "tsa-django-frontend"
     ports:
       - "8000:8000"
     volumes:
       - "./src:/src"
+      - "${SHORTS}:/var/apache/tierstimmenarchiv.de/html/recordings"
     links:
       - db
     depends_on:
