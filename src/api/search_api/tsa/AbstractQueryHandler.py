@@ -3,7 +3,7 @@ import logging
 from datetime import datetime
 from django.db.models import Q
 from search_api.models import Laender, System
-from search_api.tsa.MediaResolver import MediaResolver
+from search_api.tsa.MediaResolver import PortalMediaResolver, LocalMediaResolver
 from abc import ABC, abstractmethod
 
 
@@ -70,14 +70,12 @@ class AbstractQueryHandler(ABC):
         The URL to the short MP3 preview, 
         as used by the online mp3 player
         """
-        # the resolver for short MP3 files
-        mediaResolver = MediaResolver()
         for result in q_set:
             # attempt URL in portal
-            result.short_url = mediaResolver.resolve_portal(result)
+            result.short_url = PortalMediaResolver.resolve(result)
             # attemp URL local file
             if not result.short_url:
-                result.short_url = mediaResolver.resolve_local(result)
+                result.short_url = LocalMediaResolver.resolve(result)
             # no URL found
             if not result.short_url:
                 result.short_url = None

@@ -12,7 +12,8 @@ pip3 install djangorestframework && \
 pip3 install markdown && \
 pip3 install mysqlclient && \
 pip3 install simplekml && \
-pip3 install geojson
+pip3 install geojson && \
+pip3 install requests
 
 
 COPY ./src /src

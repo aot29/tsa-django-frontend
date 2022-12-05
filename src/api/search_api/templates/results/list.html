@@ -58,7 +58,7 @@
                         {% if result.filename and result.short_url%}
                         <audio class="hidden" 
                             id="audio_{{result.filename}}" 
-                            src="https://www.tierstimmenarchiv.de{{result.short_url}}" 
+                            src="{{result.short_url}}" 
                             controls preload="none"
                             onEnded="toggleAudio(); return(false);"></audio>
                         <i id="btn_{{result.filename}}" 
