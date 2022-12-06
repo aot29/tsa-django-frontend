@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import logging
+import os
 from os.path import exists
 from abc import ABC, abstractmethod
 import urllib
@@ -85,12 +86,22 @@ class PortalMediaResolver(AbstractMediaResolver):
                 "value": unique_identifier
             }]
         }}
+        
+        # read proxy settings from env variable (as may be set in .env)
+        if 'HTTP_PROXY' in os.environ and 'HTTPS_PROXY' in os.environ:
+            proxies = {
+                'http': os.environ['HTTP_PROXY'],
+                'https': os.environ['HTTPS_PROXY']
+            }
+        else: proxies = None
+
         response = requests.post(
-                    PortalMediaResolver.ENDPOINT_URL, 
-                    json = {
-                        'query': PortalMediaResolver.QUERY, 
-                        'variables': variables}
-                    )
+                        PortalMediaResolver.ENDPOINT_URL, 
+                        json = {
+                            'query': PortalMediaResolver.QUERY, 
+                            'variables': variables},
+                        proxies = proxies
+                   )
         return response.json()
 
     def _resolve_portal_url(data):
@@ -120,7 +131,8 @@ class LocalMediaResolver(AbstractMediaResolver):
         if not result.filename: return None
 
         # check if local file exists
-        # short MP3 folder is mounted in docker-compose.yml
+        # MP3 folder SHORTS is set in .env 
+        # and is mounted in docker-compose.yml
         short_file = '/var/apache/tierstimmenarchiv.de/html/recordings/%s_short.mp3' % result.filename
         if not exists(short_file): return None
 
