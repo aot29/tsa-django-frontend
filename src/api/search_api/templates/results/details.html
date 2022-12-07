@@ -15,13 +15,13 @@
         </div>
         <div class="col-3">
             <!-- download button -->
-            <button 
+            <a 
                 class="btn btn-sm btn-outline-light" 
                 style="margin-bottom: 0.5rem;"
-                onclick="downloadWAV()"
-                disabled>
+                href="/download.wav?unique_identifier={{result.unique_identifier}}"
+                >
                 <span i18n-key="download_wav">Download audio file</span>
-            </button>
+            </a>
         </div>
         <div class="col-3">
             <!-- LICENSE -->

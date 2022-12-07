@@ -3,17 +3,12 @@ import logging
 import os
 from os.path import exists
 from abc import ABC, abstractmethod
-import urllib
-import json
 import requests
 
 
 class AbstractMediaResolver(ABC):
     """
     Find media based on catalogue number.
-    
-    Return the URL to the short MP3 preview, 
-    as used by the online mp3 player
     """
     @abstractmethod
     def resolve(result):
@@ -21,12 +16,20 @@ class AbstractMediaResolver(ABC):
         raise NotImplementedError
 
 
-class PortalMediaResolver(AbstractMediaResolver):
+class FileResolver(AbstractMediaResolver):
+    """
+    Get the file path to the full-size media files on the server, 
+    for download through a view.
+    Check view permissions in the view first.
+    see search_api/tsa/download/views_audio.py
+    """
+    def resolve(result):
+        pass
+
+class PortalShortResolver(AbstractMediaResolver):
     """
     Use the portal API to get the URL of the short MP3 in the media portal.
     
-    result: Django model object, as in tsa_data.main
-    return: String URL to MP3 file on media portal
     see: https://code.naturkundemuseum.berlin/Alvaro.Ortiz/tsa_notebooks/-/blob/main/notebooks/MfN-Media-Portal.ipynb
     """
     # the portal API endpoint
@@ -70,9 +73,14 @@ class PortalMediaResolver(AbstractMediaResolver):
     """
     
     def resolve(result):
-        """Return absolute URL to file in portal"""
-        data = PortalMediaResolver._query_collection_id(result.unique_identifier)
-        return PortalMediaResolver._resolve_portal_url(data)
+        """
+        Return absolute URL to file in portal
+
+        result: Django model object, as in tsa_data.main
+        return: String URL to MP3 file on media portal
+        """
+        data = PortalShortResolver._query_collection_id(result.unique_identifier)
+        return PortalShortResolver._resolve_portal_url(data)
     
     def _query_collection_id(unique_identifier):
         """
@@ -96,9 +104,9 @@ class PortalMediaResolver(AbstractMediaResolver):
         else: proxies = None
 
         response = requests.post(
-                        PortalMediaResolver.ENDPOINT_URL, 
+                        PortalShortResolver.ENDPOINT_URL, 
                         json = {
-                            'query': PortalMediaResolver.QUERY, 
+                            'query': PortalShortResolver.QUERY, 
                             'variables': variables},
                         proxies = proxies
                    )
@@ -119,7 +127,7 @@ class PortalMediaResolver(AbstractMediaResolver):
         return None
 
 
-class LocalMediaResolver(AbstractMediaResolver):    
+class LocalShortResolver(AbstractMediaResolver):    
 
     def resolve(result):
         """

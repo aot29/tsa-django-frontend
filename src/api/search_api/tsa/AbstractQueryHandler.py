@@ -3,7 +3,7 @@ import logging
 from datetime import datetime
 from django.db.models import Q
 from search_api.models import Laender, System
-from search_api.tsa.MediaResolver import PortalMediaResolver, LocalMediaResolver
+from search_api.tsa.MediaResolver import PortalShortResolver, LocalShortResolver
 from abc import ABC, abstractmethod
 
 
@@ -72,11 +72,11 @@ class AbstractQueryHandler(ABC):
         """
         for result in q_set:
             # attemp local media (directory SHORTS set in .env)
-            result.short_url = LocalMediaResolver.resolve(result)
+            result.short_url = LocalShortResolver.resolve(result)
             if result.short_url: continue
 
             # attempt URL in portal
-            result.short_url = PortalMediaResolver.resolve(result)
+            result.short_url = PortalShortResolver.resolve(result)
             if result.short_url: continue
 
             # no URL found
