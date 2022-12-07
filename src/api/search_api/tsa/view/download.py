@@ -4,9 +4,9 @@ import logging
 from django.shortcuts import render
 from django.utils.encoding import smart_str
 from django.http import HttpResponse
-from search_api.tsa.query.handlers import DetailsQueryHandler
-from search_api.tsa.TSAView import TSAView
-from search_api.tsa.decorators import require_authentication, require_permission
+from search_api.tsa.handler.QueryHandler import DetailsQueryHandler
+from search_api.tsa.view.TSAView import TSAView
+from search_api.tsa.view.decorators import require_authentication, require_permission
 from os.path import exists, getsize
 
 class DownloadWav(TSAView):

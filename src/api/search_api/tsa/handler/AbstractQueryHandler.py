@@ -3,7 +3,7 @@ import logging
 from datetime import datetime
 from django.db.models import Q
 from search_api.models import Laender, System
-from search_api.tsa.MediaResolver import PortalShortResolver, LocalShortResolver
+from search_api.tsa.handler.MediaResolver import PortalShortResolver, LocalShortResolver
 from abc import ABC, abstractmethod
 
 

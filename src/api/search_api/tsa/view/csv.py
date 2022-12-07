@@ -7,9 +7,9 @@
 import logging
 import csv
 from django.http import HttpResponse
-from .handlers import QueryHandler
-from search_api.tsa.TSAView import TSAView
-from search_api.tsa.decorators import require_authentication, require_permission
+from search_api.tsa.handler.QueryHandler import QueryHandler
+from search_api.tsa.view.TSAView import TSAView
+from search_api.tsa.view.decorators import require_authentication, require_permission
 
 class QueryCsvView(TSAView):
 

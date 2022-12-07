@@ -1,14 +1,16 @@
 # -*- coding: utf-8 -*-
 import logging
 from django.http import JsonResponse
-from .handlers import \
+from search_api.tsa.handler.AutocompleteHandler import \
     SpeciesAutocompleteHandler, EnglishNameAutocompleteHandler, \
     GermanNameAutocompleteHandler, CountriesHandler, StatesHandler, \
     AreasHandler, SceneHandler, LocalitiesHandler, RecordistHandler, \
     EquipmentHandler, CollectionHandler, HabitatHandler, SoundTypeHandler, \
     UidHandler
-from search_api.tsa.TSAView import TSAView
-from search_api.tsa.decorators import require_authentication, require_permission
+from search_api.tsa.view.TSAView import TSAView
+from search_api.tsa.view.decorators import require_authentication, require_permission
+from abc import ABC, abstractmethod
+
 
 class SpeciesView(TSAView):
 

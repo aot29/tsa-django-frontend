@@ -1,12 +1,16 @@
 # -*- coding: utf-8 -*-
 from django.urls import path
-from .tsa.query.views_json import QueryJsonView, DetailsJsonView
-from .tsa.query.views import QueryView, DetailsView, MapView
-from .tsa.query.views_csv import QueryCsvView
-from .tsa.query.views_geo import GeoKmlView, GeoJsonView
-from .tsa.taxon.TaxonJsonView import TaxonJsonView
-from .tsa.error.views import Error403View
-from .tsa.download.views_audio import DownloadWav
+from .tsa.view.json import QueryJsonView, DetailsJsonView
+from .tsa.view.html import QueryView, DetailsView, MapView
+from .tsa.view.csv import QueryCsvView
+from .tsa.view.geo import GeoKmlView, GeoJsonView
+from .tsa.view.taxon import TaxonJsonView
+from .tsa.view.error import Error403View
+from .tsa.view.download import DownloadWav
+from .tsa.view.autocomplete import \
+    SpeciesView, CountriesView, StatesView, AreasView, ScenesView, \
+    LocalitiesView, RecordistView, EquipmentView, CollectionView, \
+    HabitatsView, SoundTypesView, UidView
 
 urlpatterns = [
     path('', QueryView.as_view()),
@@ -21,4 +25,18 @@ urlpatterns = [
     path('geo.json', GeoJsonView.as_view()),
     path('error403.html', Error403View.as_view()),
     path('download.wav', DownloadWav.as_view()),
+    # autocomplte
+    path('species.json', SpeciesView.as_view()),
+    path('countries.json', CountriesView.as_view()),
+    path('states.json', StatesView.as_view()),
+    path('areas.json', AreasView.as_view()),
+    path('scenes.json', ScenesView.as_view()),
+    path('localities.json', LocalitiesView.as_view()),
+    path('recordist.json', RecordistView.as_view()),
+    path('equipment.json', EquipmentView.as_view()),
+    path('collection.json', CollectionView.as_view()),
+    path('uid.json', UidView.as_view()),
+    path('habitats.json', HabitatsView.as_view()),
+    path('sound_types.json', SoundTypesView.as_view()),
 ]
+

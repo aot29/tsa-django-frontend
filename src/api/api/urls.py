@@ -29,5 +29,5 @@ urlpatterns = [
     path('accounts/', include('django.contrib.auth.urls')), # Django admin login
     # the search _api django app. Autocomplete is a module inside of the search_api
     path('search/', include('search_api.urls')),
-    path('autocomplete/', include('search_api.tsa.autocomplete.urls')),
+    path('autocomplete/', include('search_api.urls')),
 ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

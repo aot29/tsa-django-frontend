@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 from django.shortcuts import render
-from search_api.tsa.TSAView import TSAView
+from search_api.tsa.view.TSAView import TSAView
 
 import logging
 logging.basicConfig(level='INFO')

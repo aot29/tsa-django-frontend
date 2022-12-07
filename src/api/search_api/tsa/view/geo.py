@@ -9,9 +9,9 @@ from simplekml import Kml
 from geojson import Point, Feature, FeatureCollection
 from django.http import HttpResponse
 from django.http import JsonResponse
-from .handlers import QueryHandler
-from search_api.tsa.TSAView import TSAView
-from search_api.tsa.decorators import require_authentication, require_permission
+from search_api.tsa.handler.QueryHandler import QueryHandler
+from search_api.tsa.view.TSAView import TSAView
+from search_api.tsa.view.decorators import require_authentication, require_permission
 
 
 class GeoKmlView(TSAView):

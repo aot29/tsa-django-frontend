@@ -1,8 +1,9 @@
 from django.shortcuts import render
-from .handlers import PagedQueryHandler, DetailsQueryHandler, MapQueryHandler
+from search_api.tsa.handler.QueryHandler import PagedQueryHandler, DetailsQueryHandler, MapQueryHandler
 import statistics
-from search_api.tsa.TSAView import TSAView
-from search_api.tsa.decorators import require_authentication, require_permission
+from search_api.tsa.view.TSAView import TSAView
+from search_api.tsa.view.decorators import require_authentication, require_permission
+
 
 import logging
 logging.basicConfig(level='INFO')

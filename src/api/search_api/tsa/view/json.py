@@ -1,10 +1,8 @@
 # -*- coding: utf-8 -*-
 from django.http import JsonResponse
-from django.core import serializers
-from django.forms.models import model_to_dict
-from .handlers import QueryHandler
-from search_api.tsa.TSAView import TSAView
-from search_api.tsa.decorators import require_authentication, require_permission
+from search_api.tsa.handler.QueryHandler import QueryHandler
+from search_api.tsa.view.TSAView import TSAView
+from search_api.tsa.view.decorators import require_authentication, require_permission
 
 import logging
 logging.basicConfig(level='INFO')

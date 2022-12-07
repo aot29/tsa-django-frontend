@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import logging
 from search_api.models import Main
-from search_api.tsa.AbstractQueryHandler import AbstractQueryHandler
+from search_api.tsa.handler.AbstractQueryHandler import AbstractQueryHandler
 from django.db.models import Q
 from django.core.paginator import Paginator
 
@@ -123,7 +123,7 @@ class MapQueryHandler(QueryHandler):
             if 'internal_material' not in self.request.user.get_all_permissions():
                 self.filters &= Q(recording_type__in=('w', 'z'))
             # fetch the results
-            q_set = Main.objects.filter(self.filters).order_by(self.order)
+            q_set = Main.objects.filter(self.filters).order_by(*self.order)
         return q_set
 
 
