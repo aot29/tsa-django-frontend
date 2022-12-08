@@ -60,6 +60,7 @@ class TSAUser(User):
     class Meta:
         """Mark this model as a proxy (of django.contrib.auth.models.User)"""
         proxy = True
+        app_label='tsa'
 
 
 class TSAGuestBackend(BaseBackend):
