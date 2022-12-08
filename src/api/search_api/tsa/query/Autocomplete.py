@@ -3,21 +3,22 @@ import logging
 from search_api.models import Main, System, Laender
 from abc import ABC, abstractmethod
 
-class AbstractAutocompleteHandler(ABC):
+
+class AbstractAutocomplete(ABC):
     min_q_length = 3
     
     def check(self, param_name):
         """Check parameter value"""
         return (param_name in self.params and 
         self.params[param_name] and 
-        len(self.params[param_name]) >= AbstractAutocompleteHandler.min_q_length)
+        len(self.params[param_name]) >= AbstractAutocomplete.min_q_length)
 
     @abstractmethod
     def run(self):
         raise NotImplementedError
     
 
-class SpeciesAutocompleteHandler(AbstractAutocompleteHandler):
+class Species(AbstractAutocomplete):
     """
     Query the 'system' table, columns 'artname', attempt to find entries 
     fitting the string passed to autocomplete. 
@@ -56,7 +57,7 @@ class SpeciesAutocompleteHandler(AbstractAutocompleteHandler):
         return results
         
 
-class AbstractCommonNameAutocompleHandler(AbstractAutocompleteHandler):
+class AbstractCommonName(AbstractAutocomplete):
     def _filter_names(self, latin_names):
         """
         The System table contains all species, 
@@ -74,7 +75,7 @@ class AbstractCommonNameAutocompleHandler(AbstractAutocompleteHandler):
                 resolved_names.append(r_set[0])
         return resolved_names
 
-class EnglishNameAutocompleteHandler(AbstractCommonNameAutocompleHandler):
+class EnglishName(AbstractCommonName):
     """
     Query the 'system' table, columns 'english_name', attempt to find entries 
     fitting the string passed to autocomplete. 
@@ -104,7 +105,7 @@ class EnglishNameAutocompleteHandler(AbstractCommonNameAutocompleHandler):
         return results
 
         
-class GermanNameAutocompleteHandler(AbstractCommonNameAutocompleHandler):
+class GermanName(AbstractCommonName):
     """
     Query the 'system' table, columns 'deutscher_name', attempt to find entries 
     fitting the string passed to autocomplete. 
@@ -131,7 +132,8 @@ class GermanNameAutocompleteHandler(AbstractCommonNameAutocompleHandler):
             results = ["%s (%s)" % (result['deutscher_name'], result['artname']) for result in results.values()]
         return results
         
-class CountriesHandler(AbstractAutocompleteHandler):
+
+class Countries(AbstractAutocomplete):
     def __init__(self, params):
         # query parameters
         self.params = params
@@ -147,7 +149,8 @@ class CountriesHandler(AbstractAutocompleteHandler):
                 results = Laender.objects.filter(bundesland__istartswith=self.params['country']).values_list('bundesland', flat=True)
         return results
 
-class StatesHandler(AbstractAutocompleteHandler):
+
+class States(AbstractAutocomplete):
     def __init__(self, params):
         # query parameters
         self.params = params
@@ -159,7 +162,8 @@ class StatesHandler(AbstractAutocompleteHandler):
             results = Main.objects.filter(state__icontains=self.params['state']).values_list('state', flat=True).distinct()
         return results
 
-class AreasHandler(AbstractAutocompleteHandler):
+
+class Areas(AbstractAutocomplete):
     def __init__(self, params):
         # query parameters
         self.params = params
@@ -171,7 +175,8 @@ class AreasHandler(AbstractAutocompleteHandler):
             results = Main.objects.filter(administrative_area__icontains=self.params['area']).values_list('administrative_area', flat=True).distinct()
         return results
 
-class SceneHandler(AbstractAutocompleteHandler):
+
+class Scene(AbstractAutocomplete):
     def __init__(self, params):
         # query parameters
         self.params = params
@@ -183,7 +188,8 @@ class SceneHandler(AbstractAutocompleteHandler):
             results = Main.objects.filter(scenic_area__icontains=self.params['scene']).values_list('scenic_area', flat=True).distinct()
         return results
 
-class LocalitiesHandler(AbstractAutocompleteHandler):
+
+class Localities(AbstractAutocomplete):
     def __init__(self, params):
         # query parameters
         self.params = params
@@ -195,7 +201,8 @@ class LocalitiesHandler(AbstractAutocompleteHandler):
             results = Main.objects.filter(locality__icontains=self.params['locality']).values_list('locality', flat=True).distinct()
         return results
 
-class RecordistHandler(AbstractAutocompleteHandler):
+
+class Recordist(AbstractAutocomplete):
     def __init__(self, params):
         # query parameters
         self.params = params
@@ -207,7 +214,8 @@ class RecordistHandler(AbstractAutocompleteHandler):
             results = Main.objects.filter(author__icontains=self.params['recordist']).values_list('author', flat=True).distinct()
         return results
 
-class EquipmentHandler(AbstractAutocompleteHandler):
+
+class Equipment(AbstractAutocomplete):
     def __init__(self, params):
         # query parameters
         self.params = params
@@ -219,7 +227,8 @@ class EquipmentHandler(AbstractAutocompleteHandler):
             results = Main.objects.filter(recording_equipment__icontains=self.params['equipment']).values_list('recording_equipment', flat=True).distinct()
         return results
 
-class CollectionHandler(AbstractAutocompleteHandler):
+
+class Collection(AbstractAutocomplete):
     def __init__(self, params):
         # query parameters
         self.params = params
@@ -231,7 +240,8 @@ class CollectionHandler(AbstractAutocompleteHandler):
             results = Main.objects.filter(collection__icontains=self.params['collection']).values_list('collection', flat=True).distinct()
         return results
 
-class UidHandler(AbstractAutocompleteHandler):
+
+class Uid(AbstractAutocomplete):
     def __init__(self, params):
         # query parameters
         self.params = params
@@ -243,7 +253,8 @@ class UidHandler(AbstractAutocompleteHandler):
             results = Main.objects.filter(unique_identifier__icontains=self.params['unique_identifier']).values_list('unique_identifier', flat=True).distinct()
         return results
 
-class HabitatHandler(AbstractAutocompleteHandler):
+
+class Habitat(AbstractAutocomplete):
     def __init__(self, params):
         # query parameters
         self.params = params
@@ -255,7 +266,8 @@ class HabitatHandler(AbstractAutocompleteHandler):
             results = Main.objects.filter(habitat__icontains=self.params['habitat']).values_list('habitat', flat=True).distinct()
         return results
 
-class SoundTypeHandler(AbstractAutocompleteHandler):
+
+class SoundType(AbstractAutocomplete):
     def __init__(self, params):
         # query parameters
         self.params = params

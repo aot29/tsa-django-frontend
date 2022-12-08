@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import logging
 from django.http import JsonResponse
-from search_api.tsa.handler.TaxonHandler import TaxonHandler
+from search_api.tsa.query.TaxonQuery import TaxonQuery
 from search_api.tsa.view.TSAView import TSAView
 from search_api.tsa.view.decorators import require_authentication, require_permission
 
@@ -26,8 +26,8 @@ class TaxonJsonView(TSAView):
         """
         try:
             # pass the request to a query handler object, run the query
-            handler = TaxonHandler(request)
-            results = handler.run()
+            query = TaxonQuery(request)
+            results = query.run()
     
             # serialize the results as JSON
             if len(results) > 0:

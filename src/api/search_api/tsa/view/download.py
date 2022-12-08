@@ -4,11 +4,11 @@ import logging
 from django.shortcuts import render
 from django.utils.encoding import smart_str
 from django.http import HttpResponse
-from search_api.tsa.handler.QueryHandler import DetailsQueryHandler
-from search_api.tsa.handler.MediaResolver import FileResolver
+from search_api.tsa.query.Query import DetailsQuery
+from search_api.tsa.query.MediaResolver import FileResolver
 from search_api.tsa.view.TSAView import TSAView
 from search_api.tsa.view.decorators import require_authentication, require_permission
-from os.path import exists, getsize
+
 
 class DownloadWav(TSAView):
 
@@ -25,8 +25,8 @@ class DownloadWav(TSAView):
             if 'unique_identifier' not in params:
                 raise Exception('No recording id passed to request')
 
-            handler = DetailsQueryHandler(request)
-            results = handler.run()
+            query = DetailsQuery(request)
+            results = query.run()
             
             # if no recording matches this id, return empty form
             if len(results) != 1: 

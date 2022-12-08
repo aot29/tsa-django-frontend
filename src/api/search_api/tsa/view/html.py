@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from search_api.tsa.handler.QueryHandler import PagedQueryHandler, DetailsQueryHandler, MapQueryHandler
+from search_api.tsa.query.Query import PagedQuery, DetailsQuery, MapQuery
 import statistics
 from search_api.tsa.view.TSAView import TSAView
 from search_api.tsa.view.decorators import require_authentication, require_permission
@@ -41,8 +41,8 @@ class QueryView(TSAView):
 
             else:
                 # pass the parameters to a query handler object, run the query
-                handler = PagedQueryHandler(request)
-                results = handler.run()
+                query = PagedQuery(request)
+                results = query.run()
      
                 # serialize the results as HTML
                 if results:
@@ -97,8 +97,8 @@ class MapView(TSAView):
                 #request.GET['has_coords'] = 'true'
                 # pass the parameters to a query handler object, run the query
                 # don't use a pager for the map
-                handler = MapQueryHandler(request)
-                results = handler.run()
+                query = MapQuery(request)
+                results = query.run()
     
                 # serialize the results as HTML
                 if results:
@@ -159,8 +159,8 @@ class DetailsView(TSAView):
         context = self._prepare_context(request)
         try:
             # pass the parameters to a query handler object, run the query
-            handler = DetailsQueryHandler(request)
-            results = handler.run()
+            query = DetailsQuery(request)
+            results = query.run()
             
             # serialize the results as HTML
             if results:

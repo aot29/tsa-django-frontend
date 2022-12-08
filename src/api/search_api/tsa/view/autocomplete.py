@@ -1,15 +1,9 @@
 # -*- coding: utf-8 -*-
 import logging
 from django.http import JsonResponse
-from search_api.tsa.handler.AutocompleteHandler import \
-    SpeciesAutocompleteHandler, EnglishNameAutocompleteHandler, \
-    GermanNameAutocompleteHandler, CountriesHandler, StatesHandler, \
-    AreasHandler, SceneHandler, LocalitiesHandler, RecordistHandler, \
-    EquipmentHandler, CollectionHandler, HabitatHandler, SoundTypeHandler, \
-    UidHandler
+import search_api.tsa.query.Autocomplete as autocomplete
 from search_api.tsa.view.TSAView import TSAView
 from search_api.tsa.view.decorators import require_authentication, require_permission
-from abc import ABC, abstractmethod
 
 
 class SpeciesView(TSAView):
@@ -41,7 +35,7 @@ class SpeciesView(TSAView):
                         'language': request.GET['language']
                     })
                 # pass the parameters to a query handler object, run the query        
-                handler = SpeciesAutocompleteHandler(params)
+                query = autocomplete.Species(params)
     
             # species common name was requested
             elif field == 'common_name': 
@@ -50,14 +44,14 @@ class SpeciesView(TSAView):
     
                 # instantiate handler according to language
                 if language == 'english':
-                    handler = EnglishNameAutocompleteHandler(params)
+                    query = autocomplete.EnglishName(params)
                 elif language == 'deutsch':
-                    handler = GermanNameAutocompleteHandler(params)
+                    query = autocomplete.GermanName(params)
                 else:
                     raise Exception('unknown language requested')
     
             # pass the parameters to a query handler object, run the query        
-            results = handler.run()
+            results = query.run()
     
             # serialize the results as JSON
             if len(results) > 0:
@@ -68,6 +62,7 @@ class SpeciesView(TSAView):
         except Exception as error:
             logging.exception(error)
             return JsonResponse({'Error': str(error)})
+
 
 class CountriesView(TSAView):
 
@@ -89,13 +84,14 @@ class CountriesView(TSAView):
                     'language': request.GET['language']
                 })
             
-            handler = CountriesHandler(params)
-            results = handler.run()
+            query = autocomplete.Countries(params)
+            results = query.run()
             return JsonResponse(list(results), safe=False)
     
         except Exception as error:
             logging.exception(error)
             return JsonResponse({'Error': str(error)})
+
 
 class StatesView(TSAView):
 
@@ -117,13 +113,14 @@ class StatesView(TSAView):
                     'state': request.GET['q']
                 })
             
-            handler = StatesHandler(params)
-            results = handler.run()
+            query = autocomplete.States(params)
+            results = query.run()
             return JsonResponse(list(results), safe=False)
     
         except Exception as error:
             logging.exception(error)
             return JsonResponse({'Error': str(error)})
+
 
 class AreasView(TSAView):
 
@@ -145,13 +142,14 @@ class AreasView(TSAView):
                     'area': request.GET['q']
                 })
             
-            handler = AreasHandler(params)
-            results = handler.run()
+            query = autocomplete.Areas(params)
+            results = query.run()
             return JsonResponse(list(results), safe=False)
     
         except Exception as error:
             logging.exception(error)
             return JsonResponse({'Error': str(error)})
+
 
 class ScenesView(TSAView):
 
@@ -173,13 +171,14 @@ class ScenesView(TSAView):
                     'scene': request.GET['q']
                 })
             
-            handler = SceneHandler(params)
-            results = handler.run()
+            query = autocomplete.Scene(params)
+            results = query.run()
             return JsonResponse(list(results), safe=False)
     
         except Exception as error:
             logging.exception(error)
             return JsonResponse({'Error': str(error)})
+
 
 class LocalitiesView(TSAView):
 
@@ -201,13 +200,14 @@ class LocalitiesView(TSAView):
                     'locality': request.GET['q']
                 })
             
-            handler = LocalitiesHandler(params)
-            results = handler.run()
+            query = autocomplete.Localities(params)
+            results = query.run()
             return JsonResponse(list(results), safe=False)
     
         except Exception as error:
             logging.exception(error)
             return JsonResponse({'Error': str(error)})
+
 
 class RecordistView(TSAView):
 
@@ -227,13 +227,14 @@ class RecordistView(TSAView):
                     'recordist': request.GET['q']
                 })
             
-            handler = RecordistHandler(params)
-            results = handler.run()
+            query = autocomplete.Recordist(params)
+            results = query.run()
             return JsonResponse(list(results), safe=False)
     
         except Exception as error:
             logging.exception(error)
             return JsonResponse({'Error': str(error)})
+
 
 class EquipmentView(TSAView):
 
@@ -253,13 +254,14 @@ class EquipmentView(TSAView):
                     'equipment': request.GET['q']
                 })
             
-            handler = EquipmentHandler(params)
-            results = handler.run()
+            query = autocomplete.Equipment(params)
+            results = query.run()
             return JsonResponse(list(results), safe=False)
     
         except Exception as error:
             logging.exception(error)
             return JsonResponse({'Error': str(error)})
+
 
 class CollectionView(TSAView):
 
@@ -279,13 +281,14 @@ class CollectionView(TSAView):
                     'collection': request.GET['q']
                 })
             
-            handler = CollectionHandler(params)
-            results = handler.run()
+            query = autocomplete.Collection(params)
+            results = query.run()
             return JsonResponse(list(results), safe=False)
     
         except Exception as error:
             logging.exception(error)
             return JsonResponse({'Error': str(error)})
+
 
 class UidView(TSAView):
 
@@ -305,8 +308,8 @@ class UidView(TSAView):
                     'unique_identifier': request.GET['q']
                 })
             
-            handler = UidHandler(params)
-            results = handler.run()
+            query = autocomplete.Uid(params)
+            results = query.run()
             return JsonResponse(list(results), safe=False)
     
         except Exception as error:
@@ -332,13 +335,14 @@ class HabitatsView(TSAView):
                     'habitat': request.GET['q']
                 })
             
-            handler = HabitatHandler(params)
-            results = handler.run()
+            query = autocomplete.Habitat(params)
+            results = query.run()
             return JsonResponse(list(results), safe=False)
     
         except Exception as error:
             logging.exception(error)
             return JsonResponse({'Error': str(error)})
+
 
 class SoundTypesView(TSAView):
 
@@ -358,8 +362,8 @@ class SoundTypesView(TSAView):
                     'sound_type': request.GET['q']
                 })
             
-            handler = SoundTypeHandler(params)
-            results = handler.run()
+            query = autocomplete.SoundType(params)
+            results = query.run()
             return JsonResponse(list(results), safe=False)
     
         except Exception as error:

@@ -3,12 +3,12 @@ import logging
 from datetime import datetime
 from django.db.models import Q
 from search_api.models import Laender, System
-from search_api.tsa.handler.MediaResolver import PortalShortResolver, LocalShortResolver
+from search_api.tsa.query.MediaResolver import PortalShortResolver, LocalShortResolver
 from abc import ABC, abstractmethod
 
 
-class AbstractQueryHandler(ABC):
-    """Abstract base class for TSA query handlers."""
+class AbstractQuery(ABC):
+    """Abstract base class for TSA queries."""
     
     @abstractmethod
     def run(self):

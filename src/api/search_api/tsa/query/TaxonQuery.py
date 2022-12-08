@@ -3,7 +3,7 @@ import logging
 from search_api.models import System
 from django.db.models import Q
 
-class TaxonHandler():
+class TaxonQuery():
     """
     Query the System table.
     

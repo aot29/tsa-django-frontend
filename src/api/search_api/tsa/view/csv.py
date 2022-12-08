@@ -7,7 +7,7 @@
 import logging
 import csv
 from django.http import HttpResponse
-from search_api.tsa.handler.QueryHandler import QueryHandler
+from search_api.tsa.query.Query import Query
 from search_api.tsa.view.TSAView import TSAView
 from search_api.tsa.view.decorators import require_authentication, require_permission
 
@@ -20,7 +20,7 @@ class QueryCsvView(TSAView):
         Query the recordings database. 
         Get a list of entries corresponding to the GET parameters.
         Most GET parameters are called the same as the fields in the model.
-        Except date ranges, species common names and 'has_coords' (see QueryHandler._register_all_filters)
+        Except date ranges, species common names and 'has_coords' (see Query._register_all_filters)
         Unknown parameters (e.g. with a typo) are ignored.
         
         Example: 
@@ -46,9 +46,9 @@ class QueryCsvView(TSAView):
                 # return empty form
                 return 'Warning: no search parameters found'
     
-            # pass the parameters to a query handler object, run the query
-            handler = QueryHandler(request)
-            results = handler.run()
+            # pass the parameters to a query object, run the query
+            query = Query(request)
+            results = query.run()
             
             # serialize the results as CSV
             if len(results) > 0:

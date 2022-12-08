@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 from django.http import JsonResponse
-from search_api.tsa.handler.QueryHandler import QueryHandler
+from search_api.tsa.query.Query import Query
 from search_api.tsa.view.TSAView import TSAView
 from search_api.tsa.view.decorators import require_authentication, require_permission
 
@@ -36,8 +36,8 @@ class QueryJsonView(TSAView):
                 return JsonResponse({'Warning': 'no search parameters found'})
     
             # pass the parameters to a query handler object, run the query
-            handler = QueryHandler(request)
-            results = handler.run()
+            query = Query(request)
+            results = query.run()
             
             # serialize the results as JSON
             # serialize by hand as some attributes (short_url)
@@ -76,8 +76,8 @@ class DetailsJsonView(TSAView):
         """
         try:
             # pass the parameters to a query handler object, run the query
-            handler = QueryHandler(request)
-            results = handler.run()
+            query = Query(request)
+            results = query.run()
             
             # serialize the results as JSON
             if len(results) > 0:

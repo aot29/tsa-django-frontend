@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 import logging
 from search_api.models import Main
-from search_api.tsa.handler.AbstractQueryHandler import AbstractQueryHandler
+from search_api.tsa.query.AbstractQuery import AbstractQuery
 from django.db.models import Q
 from django.core.paginator import Paginator
 
 
-class QueryHandler(AbstractQueryHandler):
+class Query(AbstractQuery):
     """
     Construct a query based on GET parameters.
     Any field in the Main model can be queried.
@@ -66,9 +66,9 @@ class QueryHandler(AbstractQueryHandler):
         return q_set
 
 
-class DetailsQueryHandler(QueryHandler):
+class DetailsQuery(Query):
     """
-    A QueryHandler for detail views. 
+    A Query for detail views. 
 
     Returns
     * If results found: A Django QuerySet containing recording metadata with all the fields in the Main model.
@@ -95,9 +95,9 @@ class DetailsQueryHandler(QueryHandler):
         return page_obj
 
 
-class MapQueryHandler(QueryHandler):
+class MapQuery(Query):
     """
-    A QueryHandler for map views. Filters results with no coordinates.
+    A Query for map views. Filters results with no coordinates.
 
     Returns
     * If results found: A Django QuerySet containing recording metadata with all the fields in the Main model.
@@ -127,9 +127,9 @@ class MapQueryHandler(QueryHandler):
         return q_set
 
 
-class PagedQueryHandler(QueryHandler):
+class PagedQuery(Query):
     """
-    A QueryHandler for paged views. 
+    A Query for paged views. 
 
     Returns
     * If results found: A Django Paginator of recordings metadata with all the fields in the Main model.

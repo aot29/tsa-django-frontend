@@ -9,7 +9,7 @@ from simplekml import Kml
 from geojson import Point, Feature, FeatureCollection
 from django.http import HttpResponse
 from django.http import JsonResponse
-from search_api.tsa.handler.QueryHandler import QueryHandler
+from search_api.tsa.query.Query import Query
 from search_api.tsa.view.TSAView import TSAView
 from search_api.tsa.view.decorators import require_authentication, require_permission
 
@@ -39,8 +39,8 @@ class GeoKmlView(TSAView):
                 return 'Warning: no search parameters found'
     
             # pass the parameters to a query handler object, run the query
-            handler = QueryHandler(request)
-            results = handler.run()
+            query = Query(request)
+            results = query.run()
             
             # serialize the results as KML
             if len(results) > 0:
@@ -92,8 +92,8 @@ class GeoJsonView(TSAView):
                 return 'Warning: no search parameters found'
     
             # pass the parameters to a query handler object, run the query
-            handler = QueryHandler(request)
-            results = handler.run()
+            query = Query(request)
+            results = query.run()
     
             # serialize the results as GeoJSON        
             if len(results) > 0:
