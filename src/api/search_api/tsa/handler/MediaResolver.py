@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import logging
 import os
-from os.path import exists
+from os.path import exists, getsize
 from abc import ABC, abstractmethod
 import requests
 
@@ -24,7 +24,40 @@ class FileResolver(AbstractMediaResolver):
     see search_api/tsa/download/views_audio.py
     """
     def resolve(result):
-        pass
+        """
+        Put the filename together (change this)
+        Check if the file exists.
+        return full_path, download_filename, download_length
+        """
+        recording = result[0]
+
+        # map collection names in main table to paths in /wavdata
+        collections = {
+            'FAB': 'recordings_Faber', 'FRA': 'recordings_Franke', 
+            'J_Orn': 'recordings_J_Orn', 
+            'SUB': 'recordings_Schubert', 'SSC': 'soundscapes', 
+            'TAP': 'tapes', 'TSA': 'recordings',
+            'vibro': 'recordings_vibro', 'VN': 'recordings_Vietnam'
+        }
+
+        # put together the path to the file        
+        collection = recording.collection
+        if recording.collection not in collections.keys():
+            raise Exception('Unknown Collection %s' % collection)
+        collection = collections[collection]
+        filepath = recording.filepath
+        download_filename = '%s.wav' % recording.filename
+        # this is the path as mounted the container
+        full_path = '/wavdata/%s/%s/%s' % (
+                        collection, filepath, download_filename
+                    )
+        # check that the file exists on the server
+        if not exists(full_path): 
+            return None, None, None
+        else:
+            download_length = getsize(full_path)
+            return full_path, download_filename, download_length
+
 
 class PortalShortResolver(AbstractMediaResolver):
     """
