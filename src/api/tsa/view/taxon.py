@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 import logging
 from django.http import JsonResponse
-from search_api.tsa.query.TaxonQuery import TaxonQuery
-from search_api.tsa.view.TSAView import TSAView
-from search_api.tsa.view.decorators import require_authentication, require_permission
+from tsa.query.TaxonQuery import TaxonQuery
+from tsa.view.TSAView import TSAView
+from tsa.view.decorators import require_authentication, require_permission
 
 logging.basicConfig(level='INFO')
 

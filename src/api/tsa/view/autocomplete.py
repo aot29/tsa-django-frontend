@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 import logging
 from django.http import JsonResponse
-import search_api.tsa.query.Autocomplete as autocomplete
-from search_api.tsa.view.TSAView import TSAView
-from search_api.tsa.view.decorators import require_authentication, require_permission
+import tsa.query.Autocomplete as autocomplete
+from tsa.view.TSAView import TSAView
+from tsa.view.decorators import require_authentication, require_permission
 
 
 class SpeciesView(TSAView):

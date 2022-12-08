@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 from django.http import JsonResponse
-from search_api.tsa.query.Query import Query
-from search_api.tsa.view.TSAView import TSAView
-from search_api.tsa.view.decorators import require_authentication, require_permission
+from tsa.query.Query import Query
+from tsa.view.TSAView import TSAView
+from tsa.view.decorators import require_authentication, require_permission
 
 import logging
 logging.basicConfig(level='INFO')

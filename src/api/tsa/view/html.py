@@ -1,8 +1,8 @@
 from django.shortcuts import render
-from search_api.tsa.query.Query import PagedQuery, DetailsQuery, MapQuery
+from tsa.query.Query import PagedQuery, DetailsQuery, MapQuery
 import statistics
-from search_api.tsa.view.TSAView import TSAView
-from search_api.tsa.view.decorators import require_authentication, require_permission
+from tsa.view.TSAView import TSAView
+from tsa.view.decorators import require_authentication, require_permission
 
 
 import logging

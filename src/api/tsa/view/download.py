@@ -4,10 +4,10 @@ import logging
 from django.shortcuts import render
 from django.utils.encoding import smart_str
 from django.http import HttpResponse
-from search_api.tsa.query.Query import DetailsQuery
-from search_api.tsa.query.MediaResolver import FileResolver
-from search_api.tsa.view.TSAView import TSAView
-from search_api.tsa.view.decorators import require_authentication, require_permission
+from tsa.query.Query import DetailsQuery
+from tsa.query.MediaResolver import FileResolver
+from tsa.view.TSAView import TSAView
+from tsa.view.decorators import require_authentication, require_permission
 
 
 class DownloadWav(TSAView):

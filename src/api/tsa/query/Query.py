@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import logging
 from search_api.models import Main
-from search_api.tsa.query.AbstractQuery import AbstractQuery
+from tsa.query.AbstractQuery import AbstractQuery
 from django.db.models import Q
 from django.core.paginator import Paginator
 
