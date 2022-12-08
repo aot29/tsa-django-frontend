@@ -63,7 +63,9 @@
                             onEnded="toggleAudio(); return(false);"></audio>
                         <i id="btn_{{result.filename}}" 
                             class="fas fa-play-circle fa-2x play-btn" 
-                            onClick="toggleAudio('{{result.filename}}'); return(false);"></i>
+                            onClick="toggleAudio('{{result.filename}}'); return(false);"
+                            title="Preview"
+                            ></i>
                         {% endif %}
                     </td>
                     <!-- SPECIES -->
