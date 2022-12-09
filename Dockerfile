@@ -2,7 +2,7 @@ FROM python:3.10
 
 # install some utils
 RUN apt-get update && \
-apt install -y --force-yes less nano
+apt install -y --force-yes less nano lame ffmpeg
 
 # install Python packages
 RUN \

@@ -37,7 +37,7 @@
         <table class="table table-hover table-sm" id="results_table">
             <thead">
                 <tr class="table_header_tr">
-                    <th scope="col" class="th_player"></th>
+                    <th scope="col" class="th_player"><span i18n-key="preview">Preview</span></th>
                     <th scope="col" class="sortable" id="th_species"><span i18n-key="species">Species</span></th>
                     <th scope="col" class="sortable" id="th_duration"><span i18n-key="duration">Duration</span></th>
                     <th scope="col" class="sortable" id="th_author"><span i18n-key="author">Author</span></th>
@@ -64,7 +64,6 @@
                         <i id="btn_{{result.filename}}" 
                             class="fas fa-play-circle fa-2x play-btn" 
                             onClick="toggleAudio('{{result.filename}}'); return(false);"
-                            title="Preview"
                             ></i>
                         {% endif %}
                     </td>

@@ -6,7 +6,7 @@ from tsa.view.csv import QueryCsvView
 from tsa.view.geo import GeoKmlView, GeoJsonView
 from tsa.view.taxon import TaxonJsonView
 from tsa.view.error import Error403View
-from tsa.view.download import DownloadWav
+from tsa.view.download import DownloadWav, DownloadMp3, DownloadFlac, DownloadLowWav
 from tsa.view.autocomplete import \
     SpeciesView, CountriesView, StatesView, AreasView, ScenesView, \
     LocalitiesView, RecordistView, EquipmentView, CollectionView, \
@@ -25,6 +25,9 @@ urlpatterns = [
     path('geo.json', GeoJsonView.as_view()),
     path('error403.html', Error403View.as_view()),
     path('download.wav', DownloadWav.as_view()),
+    path('download_low.wav', DownloadLowWav.as_view()),
+    path('download.mp3', DownloadMp3.as_view()),
+    path('download.flac', DownloadFlac.as_view()),
     # autocomplte
     path('species.json', SpeciesView.as_view()),
     path('countries.json', CountriesView.as_view()),

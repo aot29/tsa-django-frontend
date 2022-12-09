@@ -131,7 +131,7 @@ const translations = {
         "familia": "Family",
         "genus": "Genus",
         "species": "Species",
-        "download_wav": "Download audio file",
+        "download_audio": "Download audio file",
         "Deutscher_Name": "Deutscher Name",
         "English_Name": "English Name",
         "start_date": "Start date",
@@ -148,6 +148,9 @@ const translations = {
         "connect_database": "Collections",
         "logout": "Log out",
         "guest": "Guest user",
+        "preview": "Preview",
+        "wav_high": "Wav high resolution",
+        "wav_low": "Wav low resolution",
     },
     "deutsch": {
         "tsa": "Tierstimmenarchiv",
@@ -281,7 +284,7 @@ const translations = {
         "familia": "Familie",
         "genus": "Gattung",
         "species": "Art",
-        "download_wav": "Audiodatei herunterladen",
+        "download_audio": "Audiodatei herunterladen",
         "Deutscher_Name": "Deutscher Name",
         "English_Name": "English Name",
         "start_date": "Anfangsdatum",
@@ -298,6 +301,9 @@ const translations = {
         "connect_database": "Standorte",
         "logout": "Abmelden",
         "guest": "Gastbenutzer",
+        "preview": "Vorschau",
+        "wav_high": "Wav high resolution",
+        "wav_low": "Wav low resolution",
     },
 }
 

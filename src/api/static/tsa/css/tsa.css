@@ -463,6 +463,10 @@ td.play {
     margin: 0 0.1rem 1rem 0.1rem;
 }
 
+#download_audio_menu {
+    margin-bottom: 0.5rem;
+}
+
 /* Details grids */
 .property {
     width: 40%;

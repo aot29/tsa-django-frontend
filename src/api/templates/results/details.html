@@ -15,13 +15,25 @@
         </div>
         <div class="col-3">
             <!-- download button -->
-            <a 
-                class="btn btn-sm btn-outline-light" 
-                style="margin-bottom: 0.5rem;"
-                href="/download.wav?unique_identifier={{result.unique_identifier}}"
-                >
-                <span i18n-key="download_wav">Download audio file</span>
-            </a>
+            <div class="btn-group" id="download_audio_menu">
+                <button type = "button" class="btn btn-sm btn-outline-light dropdown-toggle" data-toggle = "dropdown">
+                    <span i18n-key="download_audio">Download audio file</span>
+                </button>
+                <ul class="dropdown-menu" role="menu">
+                    <li class="dropdown-item" onclick="location.href='/download.wav?unique_identifier={{result.unique_identifier}}'">
+                        <span i18n-key="wav_high">Wav high resolution (usually 96 kHz/24 bit)</span>
+                    </li>
+                    <li class="dropdown-item" onclick="location.href='/download_low.wav?unique_identifier={{result.unique_identifier}}'">
+                        <span i18n-key="wav_low">Wav (48khz/16bit)</span>
+                    </li>
+                    <li class="dropdown-item" onclick="location.href='/download.mp3?unique_identifier={{result.unique_identifier}}'">
+                        Mp3
+                    </li>
+                    <li class="dropdown-item" onclick="location.href='/download.flac?unique_identifier={{result.unique_identifier}}'">
+                        FLAC
+                    </li>
+                </ul>
+            </div>
         </div>
         <div class="col-3">
             <!-- LICENSE -->

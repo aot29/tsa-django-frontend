@@ -121,6 +121,7 @@ class PortalShortResolver(AbstractMediaResolver):
         unique_identifier: String unique_identifier of a recording, as in TSA database
         returns JSON object
         """
+        logging.info("querying portal for %s" % unique_identifier)
         variables = { "filters": { 
             "key_value": [{
                 "key": "features.common.catalogNumber",
@@ -152,6 +153,7 @@ class PortalShortResolver(AbstractMediaResolver):
         returns URL to mp3 file on portal or None
         """
         search_results = data['data']['dsSearch']
+
         if search_results['count'] == 0: return None
         versions = data['data']['dsSearch']['documents'][0]['versions']
         for version in versions:
