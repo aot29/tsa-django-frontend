@@ -47,7 +47,7 @@ class FileResolver(AbstractMediaResolver):
         collection = collections[collection]
         filepath = recording.filepath
         download_filename = '%s.wav' % recording.filename
-        # this is the path as mounted the container
+        # this is the path as mounted in the container
         full_path = '/wavdata/%s/%s/%s' % (
                         collection, filepath, download_filename
                     )
