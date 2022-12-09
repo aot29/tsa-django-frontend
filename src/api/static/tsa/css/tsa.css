@@ -483,7 +483,7 @@ td.play {
     display: none;
 }
 
-/* date picker (see also static/datepicker) */
+/* date picker */
 #startDate, #endDate {
     width: auto;
     display: inline;
