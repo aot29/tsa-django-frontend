@@ -1,3 +1,23 @@
+/** Hook on form submit */
+document.addEventListener("DOMContentLoaded", () => {
+    $("#search_form").submit(function(event){ 
+ 
+        // search description and/or notes
+        description = $('#search-description').val()
+        if ($('#description_checkbox').is(':checked')) {
+          $('#search-description-hidden').val(description);
+        } else {
+          $('#search-description-hidden').val(null);
+        }
+
+        if ($('#notes_checkbox').is(':checked')) {
+          $('#search-notes-hidden').val(description)
+        } else {
+          $('#search-notes-hidden').val(null);
+        }
+    });
+});
+
 /** 
 Set the text of the "species" menu button 
 and the name of the species input 

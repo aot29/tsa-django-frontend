@@ -26,6 +26,9 @@ class AbstractQuery(ABC):
             # which description field depends on language
             elif param_name == 'description':
                 self._register_description_filter()
+            # notes are handled by the description filter
+            elif param_name == 'notes':
+                pass
             # country iso codes are resolved in Laender table
             elif param_name == 'country':
                 self._register_country_filter()
@@ -209,11 +212,19 @@ class AbstractQuery(ABC):
         no matter which language is selected, as descriptions are often 
         in one language only.
         """
-        if 'description' in self.params:
-            if self.language == 'english':
-                self.filters &= Q(description_en__icontains=self.params['description'])
+        if 'description' in self.params and self.params['description']:
+            if 'notes' in self.params and self.params['notes']:
+                self.filters &=\
+                    Q(description__icontains=self.params['description']) |\
+                    Q(description_en__icontains=self.params['description']) |\
+                    Q(notes__icontains=self.params['notes'])
             else:
-                self.filters &= Q(description_en__icontains=self.params['description'])
+                self.filters &=\
+                    Q(description__icontains=self.params['description']) |\
+                    Q(description_en__icontains=self.params['description'])
+        else:
+            if 'notes' in self.params and self.params['notes']:
+                self.filters &= Q(notes__icontains=self.params['notes'])
         
     def _register_species_filter(self):
         """
