@@ -3,7 +3,8 @@ import logging
 from datetime import datetime
 from django.db.models import Q
 from search_api.models import Laender, System
-from tsa.media.MediaResolver import PortalShortResolver, LocalShortResolver
+from tsa.media.MediaResolver import PortalShortResolver, LocalShortResolver, FileResolver
+from tsa.media.Encoder import Mp3Encoder
 from abc import ABC, abstractmethod
 
 
@@ -70,18 +71,31 @@ class AbstractQuery(ABC):
 
     def _set_short_mp3(self, q_set):
         """
-        The URL to the short MP3 preview, 
-        as used by the online mp3 player
+        Get the URL to the short MP3 preview, as used by the online mp3 player, 
+        add it to the query set.
+        
+        Return: 
+            path to local short mp3 file is present, 
+            else url to portal, 
+            else url to long file encoded as mp3, 
+            else None
         """
         for result in q_set:
             # attemp local media (directory SHORTS set in .env)
             result.short_url = LocalShortResolver.resolve(result)
+            logging.info(result.short_url)
             if result.short_url: continue
 
             # attempt URL in portal
             result.short_url = PortalShortResolver.resolve(result)
             if result.short_url: continue
 
+            # attempt long file as mp3
+            full_path, download_filename, download_length = FileResolver.resolve([result])
+            if full_path:
+                result.short_url = '/download.mp3?unique_identifier=%s' % result.unique_identifier
+                continue
+                
             # no URL found
             result.short_url = None
 
