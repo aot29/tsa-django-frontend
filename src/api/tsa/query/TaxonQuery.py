@@ -13,6 +13,7 @@ class TaxonQuery():
 
     """
     def __init__(self, request):
+        self.request = request
         # query parameters
         self.params = dict(request.GET.items())
 
@@ -54,7 +55,12 @@ class TaxonQuery():
             'species': "system.artname=%(name)s"
         }
         if level not in query_level_tpl.keys(): raise Exception('unknown taxon level')
-        query_tpl = "select count(main.unique_identifier) from system,main where main.species=system.artname and %s and main.recording_type in ('w', 'z')" % query_level_tpl[level]
+
+        # constrain results to allowed recording types
+        if 'internal_material' not in self.request.user.get_all_permissions():
+            query_tpl = "select count(main.unique_identifier) from system,main where main.species=system.artname and %s and main.recording_type in ('w', 'z')" % query_level_tpl[level]
+        else:
+            query_tpl = "select count(main.unique_identifier) from system,main where main.species=system.artname and %s" % query_level_tpl[level]
 
         with connection.cursor() as cursor:
             cursor.execute(query_tpl, {'name': name})
@@ -139,11 +145,12 @@ class TaxonQuery():
         return tree
 
     def _get_species(self, genus_name):
-        """Return all species in this genus in system table"""
+        """Return all species in this genus in system table"""        
         class_name = self.params['class']
         order_name = self.params['ordo']
         family_name = self.params['familia']
         tree = self._get_genus(family_name)
+        logging.info([class_name, order_name, family_name, genus_name])
         vals = System.objects\
                 .filter(genus=genus_name, species__isnull=False)\
                 .values('species', 'deutscher_name', 'english_name')\
