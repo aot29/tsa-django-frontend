@@ -2,6 +2,7 @@
 import logging
 from search_api.models import Main, System, Laender
 from abc import ABC, abstractmethod
+from django.db.models import Q
 
 
 class AbstractAutocomplete(ABC):
@@ -35,7 +36,11 @@ class Species(AbstractAutocomplete):
         """Fetch results from database."""
         results = []
         if self.check('species'):
-            resolved_names = Main.objects.filter(species__icontains=self.params['species']).values_list('species', flat=True).distinct()
+            filters = Q(species__icontains=self.params['species'])
+            # constrain results to allowed recording types
+            if 'internal_material' not in self.params['user'].get_all_permissions():
+                filters &= Q(recording_type__in=('w', 'z'))
+            resolved_names = Main.objects.filter(filters).values_list('species', flat=True).distinct()
             # get the german names of species in the db 
             # from the system table, append the common name to the latin name,
             # e.g. "Accipiter gentilis (northern goshawk)"

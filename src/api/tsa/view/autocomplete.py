@@ -32,7 +32,8 @@ class SpeciesView(TSAView):
             if field == 'species':
                 params = dict({
                         'species': request.GET['q'],
-                        'language': request.GET['language']
+                        'language': request.GET['language'],
+                        'user': request.user
                     })
                 # pass the parameters to a query handler object, run the query        
                 query = autocomplete.Species(params)
