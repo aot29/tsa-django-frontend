@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 from django.urls import path
 from tsa.view.json import QueryJsonView, DetailsJsonView
-from tsa.view.html import QueryView, DetailsView, MapView
+from tsa.view.html import QueryView, DetailsView
+from tsa.view.map import MapView
 from tsa.view.csv import QueryCsvView
 from tsa.view.geo import GeoKmlView, GeoJsonView
 from tsa.view.taxon import TaxonJsonView

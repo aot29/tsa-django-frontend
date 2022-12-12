@@ -102,6 +102,16 @@ function showDetails(e) {
     <div class="row justify-content-center map">
         <div id="map" style="width: 800px; height: 480px;"></div>
     </div>
+    <div class="row justify-content-center">
+        <script>
+            var results_returned = {{results_returned}};
+            var result_total = {{result_total}};
+            if (locale == 'deutsch')
+                document.write( `${results_returned} von ${result_total} Ergebnissen werden angezeigt` );
+            else 
+                document.write( `Displaying ${results_returned} of ${result_total} results` );
+        </script>
+    </div>
     
 </div>
 {% endblock content %}
