@@ -44,7 +44,8 @@
                     <th scope="col" class="sortable" id="th_locality"><span i18n-key="place">Place</span></th>
                     <th scope="col" class="sortable" id="th_sound_type"><span i18n-key="sound_type">Sound</span></th>
                     <th scope="col" id="th_description"><span i18n-key="description">Description</span></th>
-                    <th scope="col" class="sortable" id="th_unique_identifier"><span i18n-key="details">Details</span></th>
+                    <th scope="col" class="sortable" id="th_usage_permission"><span i18n-key="license">Terms of use</span></th>
+                    <th scope="col" id="th_unique_identifier"><span i18n-key="details">Details</span></th>
                 </tr>
             </thead>
             <tbody>
@@ -99,8 +100,9 @@
                                 place.push('<a href="/search/query.html?state={{result.state}}">{{result.state}}</a>');
                             {% endif %}
                             <!-- COUNTRY -->                        
-                            {% if result.country %}
-                                place.push('<a href="/search/query.html?country={{result.country_full}}">{{result.country_full}}</a>');
+                            {% if result.country_full %}
+                                if ('{{result.country_full}}'.trim() != '')
+                                    place.push('<a href="/search/query.html?country={{result.country_full}}">{{result.country_full}}</a>');
                             {% endif %}
                             
                             document.write(place.join(', '));
@@ -121,6 +123,13 @@
                         {% endif %}
                     </td>
         
+                    <!-- LICENSE -->
+                    <td>
+                        {% if result.usage_permission %}
+                            {{result.usage_permission}}
+                        {% endif %}
+                    </td>
+
                     <td>
                     <!-- DETAILS -->
                         {% if 'view_details' in permissions %}
