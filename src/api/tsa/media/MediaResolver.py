@@ -37,12 +37,17 @@ class FileResolver(AbstractMediaResolver):
             'J_Orn': 'recordings_J_Orn', 
             'SUB': 'recordings_Schubert', 'SSC': 'soundscapes', 
             'TAP': 'tapes', 'TSA': 'recordings',
-            'vibro': 'recordings_vibro', 'VN': 'recordings_Vietnam'
+            'vibro': 'recordings_vibro', 'VN': 'recordings_Vietnam',
+            'SP': 'recordings_Schellack/accessCopies'
         }
 
         # put together the path to the file        
         collection = recording.collection
-        if recording.collection not in collections.keys():
+        # there are a few (currently 3) recordings without a collection
+        logging.info(recording.collection is None)
+        if recording.collection is None:
+            collection = 'TSA'
+        elif recording.collection not in collections.keys():
             raise Exception('Unknown Collection %s' % collection)
         collection = collections[collection]
         filepath = recording.filepath
@@ -121,7 +126,6 @@ class PortalShortResolver(AbstractMediaResolver):
         unique_identifier: String unique_identifier of a recording, as in TSA database
         returns JSON object
         """
-        logging.info("querying portal for %s" % unique_identifier)
         variables = { "filters": { 
             "key_value": [{
                 "key": "features.common.catalogNumber",
