@@ -33,6 +33,9 @@ class AbstractQuery(ABC):
             # country iso codes are resolved in Laender table
             elif param_name == 'country':
                 self._register_country_filter()
+            # recording types are combined with OR
+            elif param_name == 'recording_type':
+                self._register_recording_type_filter()
             # remaining filters look for fields in Main table
             else:
                 self._register_filter(param_name)
@@ -156,6 +159,17 @@ class AbstractQuery(ABC):
             results = cursor.fetchall()
         species = [result[0] for result in results]
         return species
+
+    def _register_recording_type_filter(self):
+        """
+        Recording types are combined with OR.
+        Note that some types are filtered out according to permission 
+        tsa_user_data.user_permissions.internal_material
+        """
+        if 'recording_type' in self.params:
+            types = self.request.GET.getlist('recording_type')
+            if types != ['']:
+                self.filters &= Q(recording_type__in=types) 
 
     def _register_dates_filter(self):
         date_format = "%d %B %Y"
