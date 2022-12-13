@@ -34,19 +34,16 @@
     </div>
     <!-- RESULTS TABLE -->
     <div class="row">
-        <table class="table table-hover table-sm" id="results_table">
+        <table class="table table-hover table-sm" id="results_table" >
             <thead">
                 <tr class="table_header_tr">
                     <th scope="col" class="th_player"><span i18n-key="preview">Preview</span></th>
                     <th scope="col" class="sortable" id="th_species"><span i18n-key="species">Species</span></th>
                     <th scope="col" class="sortable" id="th_duration"><span i18n-key="duration">Duration</span></th>
-                    <th scope="col" class="sortable" id="th_author"><span i18n-key="author">Author</span></th>
                     <th scope="col" class="sortable" id="th_recording_date"><span i18n-key="date">Date</span></th>
                     <th scope="col" class="sortable" id="th_locality"><span i18n-key="place">Place</span></th>
-                    <th scope="col" class="sortable" id="th_country"><span i18n-key="country">Country</span></th>
                     <th scope="col" class="sortable" id="th_sound_type"><span i18n-key="sound_type">Sound</span></th>
                     <th scope="col" id="th_description"><span i18n-key="description">Description</span></th>
-                    <th scope="col" class="sortable" id="th_filename"><span i18n-key="digital">Digital</span></th>
                     <th scope="col" class="sortable" id="th_unique_identifier"><span i18n-key="details">Details</span></th>
                 </tr>
             </thead>
@@ -80,11 +77,6 @@
                         {{result.duration|time:"H:i:s"}}                        
                     </td>
 
-                    <!-- RECORDIST -->
-                    <td>
-                        <a href="/search/query.html?author={{result.author}}">{{result.author}}</a>
-                    </td>
-                    
                     <!-- DATE -->
                     <td class="date">
                         {% if result.recording_date %}
@@ -94,22 +86,27 @@
 
                     <!-- PLACE -->
                     <td>
-                        <!-- output locality or administrative area (not both)-->
-                        {% if result.locality %}
-                            <a href="/search/query.html?locality={{result.locality}}">{{result.locality}}</a>
-                        {% elif result.administrative_area %}
-                            <a href="/search/query.html?administrative_area={{result.administrative_area}}">{{result.administrative_area}}</a>
-                        {% endif %}
-                        {% if result.state %}
-                            ({{result.state}})
-                        {% endif %}
+                        <script>
+                            var place = [];
+                            <!-- output locality or administrative area (not both)-->
+                            {% if result.locality %}
+                                place.push('<a href="/search/query.html?locality={{result.locality}}">{{result.locality}}</a>');
+                            {% elif result.administrative_area %}
+                                place.push('<a href="/search/query.html?administrative_area={{result.administrative_area}}">{{result.administrative_area}}</a>');
+                            {% endif %}
+                            <!-- STATE -->
+                            {% if result.state %}
+                                place.push('<a href="/search/query.html?state={{result.state}}">{{result.state}}</a>');
+                            {% endif %}
+                            <!-- COUNTRY -->                        
+                            {% if result.country %}
+                                place.push('<a href="/search/query.html?country={{result.country_full}}">{{result.country_full}}</a>');
+                            {% endif %}
+                            
+                            document.write(place.join(', '));
+                        </script>
                     </td>
                     
-                    <!-- COUNTRY -->
-                    <td>
-                        {{result.country_full}}
-                    </td>                
-        
                     <!-- SOUND -->
                     <td>
                         {% if result.sound_type %}
@@ -124,21 +121,12 @@
                         {% endif %}
                     </td>
         
-                    <!-- DIGITAL -->
-                    <td class="check">
-                        {% if result.filename %}
-                            <i class="fa fa-check"></i>
-                        {% endif %}
-                    </td>
-        
                     <td>
                     <!-- DETAILS -->
                         {% if 'view_details' in permissions %}
                         <a href="showdetails.html?unique_identifier={{result.unique_identifier}}">
-                            {{result.unique_identifier}}
+                            details...
                         </a>
-                        {% else %}
-                            {{result.unique_identifier}}
                         {% endif %}
                     </td>
                 </tr>

@@ -21,18 +21,7 @@ class Query(AbstractQuery):
         # query parameters
         self.params = dict(request.GET.items())
 
-        # the requested order (default by species)
-        if 'order_by' in self.params:
-            self.order = self.params['order_by'].split('|')
-        else:
-            self.order = ['species']
-
-        # the requested sorting direction
-        if 'sort' in self.params:
-            sorts = self.params['sort'].split('|')
-            for i,sort in enumerate(sorts):
-                if sort == 'desc':
-                    self.order[i] = '-' + self.order[i]
+        self._set_order()
 
         # the requested language (default 'deutsch')
         if 'language' in self.params and self.params['language']:
@@ -66,6 +55,29 @@ class Query(AbstractQuery):
         return q_set
 
 
+    def _set_order(self):
+        # the requested order (default by species)
+        if 'order_by' in self.params:
+            self.order = self.params['order_by'].split('|')
+        else:
+            self.order = ['species']
+
+        # the requested sorting direction
+        if 'sort' in self.params:
+            sorts = self.params['sort'].split('|')
+            for i,sort in enumerate(sorts):
+                if sort == 'desc':
+                    self.order[i] = '-' + self.order[i]
+
+        # locality is a combination of country, state and locality       
+        if 'locality' in self.order:
+            self.order.append('state')
+            self.order.append('country')
+        elif '-locality' in self.order:
+            self.order.append('-state')
+            self.order.append('-country')
+            
+        
 class DetailsQuery(Query):
     """
     A Query for detail views. 

@@ -150,7 +150,6 @@ class TaxonQuery():
         order_name = self.params['ordo']
         family_name = self.params['familia']
         tree = self._get_genus(family_name)
-        logging.info([class_name, order_name, family_name, genus_name])
         vals = System.objects\
                 .filter(genus=genus_name, species__isnull=False)\
                 .values('species', 'deutscher_name', 'english_name')\

@@ -83,7 +83,6 @@ class AbstractQuery(ABC):
         for result in q_set:
             # attemp local media (directory SHORTS set in .env)
             result.short_url = LocalShortResolver.resolve(result)
-            logging.info(result.short_url)
             if result.short_url: continue
 
             # attempt URL in portal
@@ -210,6 +209,7 @@ class AbstractQuery(ABC):
             # query Laender table for iso 2 char code of country
             # (self.language is set in __init__)
             if self.language == 'deutsch':
+                # country is stored in column Bundesland in German.
                 iso_two_chars = Laender.objects.filter(bundesland=self.params['country']).values_list('iso_two_chars', flat=True)[0]
             else:
                 # in the Laender table, the country full english name is called 'country'
@@ -330,3 +330,4 @@ class AbstractQuery(ABC):
                 results.description = results.description
             else:
                 results.description = results.description_en
+
