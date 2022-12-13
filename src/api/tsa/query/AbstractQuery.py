@@ -36,6 +36,9 @@ class AbstractQuery(ABC):
             # recording types are combined with OR
             elif param_name == 'recording_type':
                 self._register_recording_type_filter()
+            # licenses are combined with OR
+            elif param_name == 'usage_permission':
+                self._register_license_filter()
             # remaining filters look for fields in Main table
             else:
                 self._register_filter(param_name)
@@ -170,6 +173,15 @@ class AbstractQuery(ABC):
             types = self.request.GET.getlist('recording_type')
             if types != ['']:
                 self.filters &= Q(recording_type__in=types) 
+
+    def _register_license_filter(self):
+        """
+        Licenses ("usage_permission") are combined with OR.
+        """
+        if 'usage_permission' in self.params:
+            licenses = self.request.GET.getlist('usage_permission')
+            if licenses != ['']:
+                self.filters &= Q(usage_permission__in=licenses) 
 
     def _register_dates_filter(self):
         date_format = "%d %B %Y"
