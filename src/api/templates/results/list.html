@@ -147,7 +147,14 @@
                 {% endif %}
         
                 <span class="current">
-                    {{ results.number }} / {{ results.paginator.num_pages }}
+                    <script>
+                        var page_num = {{results.number}};
+                        var total_pages = {{results.paginator.num_pages}};
+                        if (locale == 'deutsch')
+                            document.write( `Seite ${page_num} von ${total_pages}` );
+                        else 
+                            document.write( `Page ${page_num} of ${total_pages}` );
+                    </script>
                 </span>
         
                 {% if results.has_next %}
