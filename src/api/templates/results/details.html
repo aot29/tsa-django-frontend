@@ -93,7 +93,9 @@
                 <!-- DATE -->
                 <span class="details_header" i18n-key="date">Date</span>
                 {% if result.recording_date %}
-                    {{result.recording_date | date:"d.m.Y" }}
+                    {{result.recording_date|date:'d'}}
+                    <span i18n-key="{{result.recording_date|date:'F'|lower}}">{{result.recording_date|date:'F'}}</span>
+                    {{result.recording_date|date:'Y'}}
                 {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
                 {% endif %}
             </p><p>
