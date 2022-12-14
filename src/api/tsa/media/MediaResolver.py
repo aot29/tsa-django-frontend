@@ -44,7 +44,6 @@ class FileResolver(AbstractMediaResolver):
         # put together the path to the file        
         collection = recording.collection
         # there are a few (currently 3) recordings without a collection
-        logging.info(recording.collection is None)
         if recording.collection is None:
             collection = 'TSA'
         elif recording.collection not in collections.keys():
