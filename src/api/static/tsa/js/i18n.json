@@ -152,6 +152,7 @@ const translations = {
         "preview": "Pre-listen",
         "wav_high": "Wav high resolution",
         "wav_low": "Wav low resolution",
+        "results_per_page": "Results per page",
     },
     "deutsch": {
         "tsa": "Tierstimmenarchiv",
@@ -306,6 +307,7 @@ const translations = {
         "preview": "Vorhören",
         "wav_high": "Wav high resolution",
         "wav_low": "Wav low resolution",
+        "results_per_page": "Ergebnisse pro Seite",
     },
 }
 

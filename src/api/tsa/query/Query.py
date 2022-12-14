@@ -157,7 +157,10 @@ class PagedQuery(Query):
         else:
             self.page_number = 1
         # pager: number of results per page
-        self.results_per_page = 10
+        if 'results_per_page' in self.params and self.params['results_per_page']:
+            self.results_per_page = self.params['results_per_page']
+        else:
+            self.results_per_page = 10
 
     def run(self):
         """

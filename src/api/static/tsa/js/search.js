@@ -49,8 +49,10 @@ function clearForm() {
 }
 
 /** PAGER
- Set pager links */
+ Set pager buttons */
 document.addEventListener("DOMContentLoaded", () => {
+
+    /* next/last/previous/first page buttons */
     var first_url = new URL(window.location);
     first_url.searchParams.set('page', 1);
     $('#first_page_link').attr('href', first_url)
@@ -70,7 +72,21 @@ document.addEventListener("DOMContentLoaded", () => {
     var last_url = new URL(window.location);
     last_url.searchParams.set('page', $('#num_pages').val());
     $('#last_page_link').attr('href', last_url)
+    
+    /* results per page */
+    var url = new URL(window.location);
+    var results_per_page = url.searchParams.get('results_per_page');
+    if (!results_per_page || results_per_page=='') results_per_page = 10;
+    $('#results_per_page').val(results_per_page);
+    
 });
+
+/** change number of results per page */
+function repage(el) {
+    var url = new URL(window.location);
+    url.searchParams.set('results_per_page', el.value);
+    window.location.href = url.href;
+}
 
 /* TABLE SORT BY COLUMN
 */
@@ -336,7 +352,7 @@ search result tags */
 document.addEventListener("DOMContentLoaded", () => {
     // these parameters are not useful search result tags
     var skipKeys = [
-        'language', 'page', 'show', 'order_by', 'sort',
+        'language', 'page', 'show', 'order_by', 'sort', 'results_per_page'
     ]
 
     if ($('#tags')) {

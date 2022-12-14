@@ -1,0 +1,56 @@
+<!--PAGER-->
+<div class="row pagination">
+
+    <!-- Results from ... to ... -->
+    <div class="col-4 text-center">
+        <script>
+            var start_index = {{start_index}};
+            var end_index = {{end_index}};
+            var count = {{results.paginator.count}};
+            if (locale == 'deutsch')
+                document.write( `Ergebnisse ${start_index} bis ${end_index} von ${count}` );
+            else
+                document.write( `Showing results ${start_index} to ${end_index} of ${count}` );
+        </script>
+    </div>
+
+    <!-- Results per page -->
+    <div class="col-4 text-center">
+        <label class="form-label" for="results_per_page"><span i18n-key="results_per_page">Results per page</span></label>
+        <input type="number" value="10" step="10" min="10" max="100" id="results_per_page" onchange="repage(this)"/>
+    </div>
+
+    <!-- Page .. of ... -->
+    <div class="col-4 text-right">
+        <span>
+            {% if results.has_previous %}
+                <a id="first_page_link" href=""><i class="fas fa-fast-backward"></i></a>
+                <a id="previous_page_link" href=""><i class="fas fa-step-backward"></i></a>
+            {% endif %}
+    
+            <span class="current">
+                <script>
+                    var page_num = {{results.number}};
+                    var total_pages = {{results.paginator.num_pages}};
+                    if (locale == 'deutsch')
+                        document.write( `Seite ${page_num} von ${total_pages}` );
+                    else 
+                        document.write( `Page ${page_num} of ${total_pages}` );
+                </script>
+            </span>
+    
+            {% if results.has_next %}
+                <a id="next_page_link" href=""><i class="fas fa-step-forward"></i></a>
+                <a id="last_page_link" href=""><i class="fas fa-fast-forward"></i></a>
+            {% endif %}
+        </span>
+    </div>
+    <!-- Pager values in hidden fields (for processing in JS) -->
+    {% if results.has_previous %}
+        <input type="hidden" id="previous_page_number" value="{{ results.previous_page_number }}"/>
+    {% endif %}
+    {% if results.has_next %}
+        <input type="hidden" id="next_page_number" value="{{ results.next_page_number }}"/>
+    {% endif %}
+    <input type="hidden" id="num_pages" value="{{ results.paginator.num_pages }}"/>
+</div>

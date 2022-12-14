@@ -4,7 +4,6 @@ from datetime import datetime
 from django.db.models import Q
 from search_api.models import Laender, System
 from tsa.media.MediaResolver import PortalShortResolver, LocalShortResolver, FileResolver
-from tsa.media.Encoder import Mp3Encoder
 from abc import ABC, abstractmethod
 
 

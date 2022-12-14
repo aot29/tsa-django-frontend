@@ -144,43 +144,7 @@
         </table>
     </div>
     
-    <!--PAGER-->
-    <div class="row pagination">
-        <div class="col-8">
-        </div>
-        <div class="col-4 text-right">
-            <span class="step-links">
-                {% if results.has_previous %}
-                    <a id="first_page_link" href=""><i class="fas fa-fast-backward"></i></a>
-                    <a id="previous_page_link" href=""><i class="fas fa-step-backward"></i></a>
-                {% endif %}
-        
-                <span class="current">
-                    <script>
-                        var page_num = {{results.number}};
-                        var total_pages = {{results.paginator.num_pages}};
-                        if (locale == 'deutsch')
-                            document.write( `Seite ${page_num} von ${total_pages}` );
-                        else 
-                            document.write( `Page ${page_num} of ${total_pages}` );
-                    </script>
-                </span>
-        
-                {% if results.has_next %}
-                    <a id="next_page_link" href=""><i class="fas fa-step-forward"></i></a>
-                    <a id="last_page_link" href=""><i class="fas fa-fast-forward"></i></a>
-                {% endif %}
-            </span>
-        </div>
-        <!-- Pager values in hidden fields (for processing in JS) -->
-        {% if results.has_previous %}
-            <input type="hidden" id="previous_page_number" value="{{ results.previous_page_number }}"/>
-        {% endif %}
-        {% if results.has_next %}
-            <input type="hidden" id="next_page_number" value="{{ results.next_page_number }}"/>
-        {% endif %}
-        <input type="hidden" id="num_pages" value="{{ results.paginator.num_pages }}"/>
-    </div>
-    
+    {% include "results/pager.html" %}
+
 </div>
 {% endblock content %}
