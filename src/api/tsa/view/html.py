@@ -29,8 +29,7 @@ class QueryView(TSAView):
         * If no results: returns input form HTML and warning.
         """
         context = self._prepare_context(request)
-        try:
-
+        try:            
             # put GET parameters in a dict
             params = dict(request.GET.items())
     
@@ -89,6 +88,7 @@ class DetailsView(TSAView):
             # serialize the results as HTML
             if results:
                 context['result'] = results[0]
+                
                 # return results HTML
                 return render(request, 'results/details.html', context)
             # no results: return search form and warning

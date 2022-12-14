@@ -38,9 +38,30 @@
         <div class="col-3">
             <!-- LICENSE -->
                 <span class="details_header" i18n-key="license">Terms of use</span>
-                {% if result.usage_permission %}
-                    {{result.usage_permission}}
-                {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
+                {% if language == 'deutsch' %}
+                    {% if 'CC BY-SA' == result.usage_permission %}
+                        <a target="_blank" href="https://creativecommons.org/licenses/by-sa/3.0/de/legalcode">{{result.usage_permission}}</a>
+                    {% elif 'CC BY' == result.usage_permission %}
+                        <a target="_blank" href="https://creativecommons.org/licenses/by/3.0/de/legalcode">{{result.usage_permission}}</a>
+                    {% elif 'CC BY-NC-SA' in result.usage_permission %}
+                        <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/3.0/de/legalcode">{{result.usage_permission}}</a>
+                    {% elif result.usage_permission %}
+                        {{result.usage_permission}}
+                    {% else %} 
+                        <span i18n-key="not_specified"  class="details_warning"/></span> 
+                    {% endif %}
+                {% else %}
+                    {% if 'CC BY-SA' == result.usage_permission %}
+                        <a target="_blank" href="https://creativecommons.org/licenses/by-sa/3.0/legalcode">{{result.usage_permission}}</a>
+                    {% elif 'CC BY' == result.usage_permission %}
+                        <a target="_blank" href="https://creativecommons.org/licenses/by/3.0/legalcode">{{result.usage_permission}}</a>
+                    {% elif 'CC BY-NC-SA' in result.usage_permission %}
+                        <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/3.0/legalcode">{{result.usage_permission}}</a>
+                    {% elif result.usage_permission %}
+                        {{result.usage_permission}}
+                    {% else %} 
+                        <span i18n-key="not_specified"  class="details_warning"/></span> 
+                    {% endif %}
                 {% endif %}
         </div>
     </div>
@@ -328,10 +349,12 @@
         </div>
     </div>
     <div class="row-12">
-        <a href="{{ request.META.HTTP_REFERER }}">
+        {% if referer_search %}
+        <a href="{{ referer_search }}">
             <i class="fas fa-backward"></i>
             <span i18n-key="back_to_list">Back to results list</span>
         </a>
+        {% endif %}
     </div>
     </div>
 {% endblock content %}

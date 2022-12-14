@@ -35,5 +35,18 @@ class TSAView(View, ABC):
         context['username'] = request.user.username
         context['permissions'] = request.user.get_all_permissions()
         context['authenticated'] = request.user.is_authenticated
+
+        # the search that found this result (for the back button)
+        referer_search = None
+        if 'HTTP_REFERER' in request.META \
+            and request.META['HTTP_REFERER'] \
+            and ('query.html' in request.META['HTTP_REFERER'] or 'map.html' in request.META['HTTP_REFERER']):
+            referer_search = request.META['HTTP_REFERER']
+        context['referer_search'] = referer_search
+
+        if 'language' in request.GET and request.GET['language']:
+            context['language'] = request.GET['language']
+        else:
+            context['language'] = 'deutsch'
         return context
 

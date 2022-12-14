@@ -18,12 +18,13 @@ document.addEventListener("DOMContentLoaded", () => {
         $('#language_english').toggleClass('active');
         $('#language_deutsch').toggleClass('active');
         // set the language hidden field
-        $('#language').val('value', locale)
+        $('#language').val(locale)
     }
 });
 
 // Handle language switcher buttons
 function setLanguage(lang) {
+console.log(lang);
     var url = new URL(window.location);
     url.searchParams.set('language', lang);
     window.location.href = url.href;

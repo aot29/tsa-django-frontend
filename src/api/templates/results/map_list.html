@@ -63,7 +63,7 @@ The unique identifier is the onmouseover text of the marker (the parameter 'titl
 function showDetails(e) {
     var unique_identifier = e.target._icon.title; 
     {% if 'view_details' in permissions %}
-    location.href = `showdetails.html?unique_identifier=${unique_identifier}`;
+    location.href = `showdetails.html?unique_identifier=${unique_identifier}&language=${locale}`;
     {% endif %}
 }
 </script>
