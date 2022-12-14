@@ -81,7 +81,9 @@
                     <!-- DATE -->
                     <td class="date">
                         {% if result.recording_date %}
-                            {{result.recording_date|date:'d M Y'}}
+                            {{result.recording_date|date:'d'}}
+                            <span i18n-key="{{result.recording_date|date:'F'|lower}}">{{result.recording_date|date:'F'}}</span>
+                            {{result.recording_date|date:'Y'}}
                         {% endif %}
                     </td>
 
