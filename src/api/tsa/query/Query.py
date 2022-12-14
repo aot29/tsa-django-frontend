@@ -109,7 +109,7 @@ class DetailsQuery(Query):
 
 class MapQuery(Query):
     """
-    A Query for map views. Filters results with no coordinates.
+    A Query for search results map view. Filters out results with no coordinates.
 
     Returns
     * If results found: A Django QuerySet containing recording metadata with all the fields in the Main model.

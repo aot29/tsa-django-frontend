@@ -352,7 +352,7 @@ search result tags */
 document.addEventListener("DOMContentLoaded", () => {
     // these parameters are not useful search result tags
     var skipKeys = [
-        'language', 'page', 'show', 'order_by', 'sort', 'results_per_page'
+        'language', 'page', 'show', 'order_by', 'sort', 'results_per_page', 'map_max'
     ]
 
     if ($('#tags')) {

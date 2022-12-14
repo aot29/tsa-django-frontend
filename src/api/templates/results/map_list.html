@@ -102,15 +102,21 @@ function showDetails(e) {
     <div class="row justify-content-center map">
         <div id="map" style="width: 800px; height: 480px;"></div>
     </div>
-    <div class="row justify-content-center">
+    <div class="row">
+        <div class="col-6 text-right">
         <script>
             var results_returned = {{results_returned}};
             var result_total = {{result_total}};
             if (locale == 'deutsch')
-                document.write( `${results_returned} von ${result_total} Ergebnissen werden angezeigt` );
+                document.write( `${results_returned} von ${result_total} Ergebnissen werden angezeigt.` );
             else 
-                document.write( `Displaying ${results_returned} of ${result_total} results` );
+                document.write( `Displaying ${results_returned} of ${result_total} results.` );
         </script>
+        </div>
+        <div class="col-6 text-left">
+            <label class="form-label" for="map_max"><span i18n-key="display_max">Display at most</span></label>
+            <input type="number" value="200" step="100" min="100" max="1000" id="map_max" onchange="map_max(this)"/>
+        </div>
     </div>
     
 </div>

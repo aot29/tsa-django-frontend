@@ -28,11 +28,15 @@ class MapView(TSAView):
         """
         context = self._prepare_context(request)
         try:
-            # maximum number of results returned in a map
-            max_results = 200
             
             # put GET parameters in a dict
             params = dict(request.GET.items())
+            
+            # maximum number of results returned in a map
+            if 'map_max' in params and params['map_max']:
+                max_results = int(params['map_max'])
+            else:
+                max_results = 200
     
             if self._params_empty(params):
                 # return empty form

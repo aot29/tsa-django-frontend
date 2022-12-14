@@ -1,3 +1,18 @@
+/* change number of results on the map */
+function map_max(el) {
+    var url = new URL(window.location);
+    url.searchParams.set('map_max', el.value);
+    window.location.href = url.href;
+}
+
+/* set map max input value */
+document.addEventListener("DOMContentLoaded", () => {
+    var url = new URL(window.location);
+    var map_max = url.searchParams.get('map_max');
+    if (!map_max || map_max=='') map_max = 200;
+    $('#map_max').val(map_max);
+    
+});
 
 /* Init search on map */
 function initMap() {
