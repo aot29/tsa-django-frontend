@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from tsa.query.Query import PagedQuery, DetailsQuery
 from tsa.view.TSAView import TSAView
 from tsa.view.decorators import require_authentication, require_permission
@@ -41,8 +41,7 @@ class QueryView(TSAView):
                 # pass the parameters to a query handler object, run the query
                 query = PagedQuery(request)
                 results = query.run()
-     
-                # serialize the results as HTML
+
                 if results:
                     context['results'] = results
                     context['start_index'] = results.start_index()
@@ -81,16 +80,18 @@ class DetailsView(TSAView):
         """
         context = self._prepare_context(request)
         try:
+            # put GET parameters in a dict
+            params = dict(request.GET.items())
+
             # pass the parameters to a query handler object, run the query
             query = DetailsQuery(request)
             results = query.run()
-            
             # serialize the results as HTML
             if results:
-                context['result'] = results[0]
-                
                 # return results HTML
+                context['result'] = results[0]
                 return render(request, 'results/details.html', context)
+
             # no results: return search form and warning
             else:
                 context['warning'] = 'empty_set'
@@ -100,4 +101,3 @@ class DetailsView(TSAView):
             logging.exception(error)
             context['error'] = 'server_error'
             return render(request, 'search/search.html', context)
-    

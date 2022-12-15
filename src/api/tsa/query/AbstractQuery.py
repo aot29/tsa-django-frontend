@@ -15,9 +15,11 @@ class AbstractQuery(ABC):
         raise NotImplementedError
 
     def _register_all_filters(self):
-        #########################################
-        # most filters map to model fields
+        # constrain results to allowed recording types
+        if 'internal_material' not in self.request.user.get_all_permissions():
+            self.filters &= Q(recording_type__in=('w', 'z'))
 
+        # most filters map to model fields
         # one filter for each model field
         for param_name in self.field_list:
             # species latin names

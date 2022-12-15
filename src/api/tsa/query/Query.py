@@ -174,9 +174,6 @@ class PagedQuery(Query):
         # make sure at least one param was set
         # so as not to return the whole database
         if self.filters != Q():
-            # constrain results to allowed recording types
-            if 'internal_material' not in self.request.user.get_all_permissions():
-                self.filters &= Q(recording_type__in=('w', 'z'))
             # fetch the results
             q_set = Main.objects.filter(self.filters).order_by(*self.order)
             paginator = Paginator(q_set, self.results_per_page)
@@ -185,6 +182,12 @@ class PagedQuery(Query):
             page_obj = self._set_common_name(page_obj)
             # URL to short mp3 file
             page_obj = self._set_short_mp3(page_obj)
-            
+        
+        # add links to next and previous items to each item 
+        for i,result in enumerate(page_obj):
+            if i != 0:
+                result.prev_result = page_obj[i-1].unique_identifier
+            if i < len(page_obj)-1:
+                result.next_result = page_obj[i+1].unique_identifier
         return page_obj
                 
