@@ -481,7 +481,10 @@ td.play {
     display: inline-block;
     box-sizing: border-box;
 }
-
+#player_links a {
+    color: white;
+    text-decoration: underline;
+}
 /* SEARCH MAP */
 #searchMap {
     display: none;
