@@ -104,6 +104,9 @@ class DetailsQuery(Query):
             page_obj = Main.objects.filter(self.filters)
             page_obj = self._set_country(page_obj)
             page_obj = self._set_common_name(page_obj)
+            # URL to tape label PDF
+            q_set = self._set_tape_label_pdf(page_obj)
+
         return page_obj
 
 
@@ -182,7 +185,11 @@ class PagedQuery(Query):
             page_obj = self._set_common_name(page_obj)
             # URL to short mp3 file
             page_obj = self._set_short_mp3(page_obj)
-        
+            
+        # indexes for individual results (not pages) 
+        page_obj.start_index = page_obj.start_index()
+        page_obj.end_index = page_obj.end_index()
+
         # add links to next and previous items to each item 
         for i,result in enumerate(page_obj):
             if i != 0:

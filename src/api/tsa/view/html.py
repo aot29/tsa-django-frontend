@@ -44,8 +44,6 @@ class QueryView(TSAView):
 
                 if results:
                     context['results'] = results
-                    context['start_index'] = results.start_index()
-                    context['end_index'] = results.end_index()
                     # return results HTML
                     return render(request, 'results/list.html', context)
     

@@ -226,6 +226,10 @@
                         <span class="details_subheader" i18n-key="tape_number">Number</span>
                         <br/>
                         <span class="details_subheader" i18n-key="tape_speed">Speed</span>
+                        {% if result.tape_label%}
+                            <br/>
+                            <span class="details_subheader" i18n-key="tape_label">Tape label</span>
+                        {% endif %}
                     </div>
                     <div class="value">
                         {% if result.tape_identifier %}
@@ -242,7 +246,14 @@
                             {{result.tape_speed}}
                         {% else %} <span i18n-key="not_specified"  class="details_warning"/></span> 
                         {% endif %}
+                        {% if result.tape_label%}
+                            <br/>
+                            <a href="download.pdf?unique_identifier={{result.unique_identifier}}">
+                                <i class="far fa-file-pdf" style="font-size: 1.5em" title="{{result.tape_label}}"></i>
+                            </a>
+                        {% endif %}
                     </div>
+
                 </p>
             </div>
             

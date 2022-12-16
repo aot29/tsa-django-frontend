@@ -154,6 +154,7 @@ const translations = {
         "wav_low": "Wav low resolution",
         "results_per_page": "Results per page",
         "display_max": "Display at most",
+        "tape_label": "Tape label",
     },
     "deutsch": {
         "tsa": "Tierstimmenarchiv",
@@ -310,6 +311,7 @@ const translations = {
         "wav_low": "Wav low resolution",
         "results_per_page": "Ergebnisse pro Seite",
         "display_max": "Zeige maximal",
+        "tape_label": "Bandzettel",
     },
 }
 

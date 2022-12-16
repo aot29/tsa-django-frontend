@@ -3,7 +3,7 @@ import logging
 from datetime import datetime
 from django.db.models import Q
 from search_api.models import Laender, System
-from tsa.media.MediaResolver import PortalShortResolver, LocalShortResolver, FileResolver
+from tsa.media.MediaResolver import PortalShortResolver, LocalShortResolver, FileResolver, TapeLabelResolver
 from abc import ABC, abstractmethod
 
 
@@ -75,6 +75,11 @@ class AbstractQuery(ABC):
         # additional filters for search on map
         self._register_map_filter()
         
+    def _set_tape_label_pdf(self, page_obj):
+        """Set the value of has_tape_label."""
+        for result in page_obj:
+            _, result.tape_label, _ = TapeLabelResolver.resolve(result)        
+        return page_obj
 
     def _set_short_mp3(self, q_set):
         """
@@ -311,6 +316,7 @@ class AbstractQuery(ABC):
         """
         if param_name in self.params and self.params[param_name]:
             self.filters &= Q(**{param_name + '__icontains':self.params[param_name]})
+
 
     def _set_common_name(self, page_obj):
         """

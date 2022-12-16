@@ -4,8 +4,8 @@
     <!-- Results from ... to ... -->
     <div class="col-4 text-center">
         <script>
-            var start_index = {{start_index}};
-            var end_index = {{end_index}};
+            var start_index = {{results.start_index}};
+            var end_index = {{results.end_index}};
             var count = {{results.paginator.count}};
             if (locale == 'deutsch')
                 document.write( `Ergebnisse ${start_index} bis ${end_index} von ${count}` );
@@ -38,7 +38,7 @@
                         document.write( `Page ${page_num} of ${total_pages}` );
                 </script>
             </span>
-    
+
             {% if results.has_next %}
                 <a id="next_page_link" href=""><i class="fas fa-step-forward"></i></a>
                 <a id="last_page_link" href=""><i class="fas fa-fast-forward"></i></a>

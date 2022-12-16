@@ -15,6 +15,29 @@ class AbstractMediaResolver(ABC):
         """Abstract class method"""
         raise NotImplementedError
 
+class TapeLabelResolver(AbstractMediaResolver):
+    """Get file path to tape label pdf file"""
+    PATH = "/wavdata/tapes/Bandzettel/"
+
+    def resolve(result):
+        """
+        Put the filename together (change this)
+        Check if the file exists.
+        return full_path, download_filename, download_length
+        or None,None,None if the file doesn't exist'
+        """
+        
+        tape_id = result.tape_identifier
+        tape_nr = result.tape_number
+        download_filename = "%s%s.pdf" % (tape_id, str(tape_nr).rjust(4, '0'))
+        full_path = "%s%s" % (TapeLabelResolver.PATH, download_filename)
+        
+        # check that the file exists on the server
+        if not exists(full_path): 
+            return None, None, None
+        else:
+            download_length = getsize(full_path)
+            return full_path, download_filename, download_length
 
 class FileResolver(AbstractMediaResolver):
     """
