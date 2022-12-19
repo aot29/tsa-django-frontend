@@ -24,7 +24,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // Handle language switcher buttons
 function setLanguage(lang) {
-console.log(lang);
     var url = new URL(window.location);
     url.searchParams.set('language', lang);
     window.location.href = url.href;

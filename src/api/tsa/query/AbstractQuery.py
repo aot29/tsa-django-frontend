@@ -238,18 +238,23 @@ class AbstractQuery(ABC):
         by first querying the Laender table (e.g. 'Deutschland' -> 'DE').
         """
         if 'country' in self.params and self.params['country']:
-            # query Laender table for iso 2 char code of country
-            # (self.language is set in __init__)
-            if self.language == 'deutsch':
-                # country is stored in column Bundesland in German.
-                iso_two_chars = Laender.objects.filter(bundesland=self.params['country']).values_list('iso_two_chars', flat=True)[0]
-            else:
-                # in the Laender table, the country full english name is called 'country'
-                iso_two_chars = Laender.objects.filter(country=self.params['country']).values_list('iso_two_chars', flat=True)[0]
-                
-            # add a filter for the Main table with country iso 2 char code
-            # in the Main table, 'country' is the iso 2 char code
-            self.filters &= Q(country=iso_two_chars)
+            try:
+                # query Laender table for iso 2 char code of country
+                # (self.language is set in __init__)
+                if self.language == 'deutsch':
+                    # country is stored in column Bundesland in German.
+                    iso_two_chars = Laender.objects.filter(bundesland=self.params['country']).values_list('iso_two_chars', flat=True)[0]
+                else:
+                    # in the Laender table, the country full english name is called 'country'
+                    iso_two_chars = Laender.objects.filter(country=self.params['country']).values_list('iso_two_chars', flat=True)[0]
+                    
+                # add a filter for the Main table with country iso 2 char code
+                # in the Main table, 'country' is the iso 2 char code
+                self.filters &= Q(country=iso_two_chars)
+
+            except:
+                logging.info('Skippping country %s' % self.params['country'])
+                raise Exception('Invalid search parameter country')
 
 
     def _register_description_filter(self):

@@ -40,7 +40,8 @@ class TSAView(View, ABC):
 
         # the search that found this result (for the back/next/prev button)
         referer_search = None
-        if 'HTTP_REFERER' in request.META and request.META['HTTP_REFERER']:
+        if 'HTTP_REFERER' in request.META and request.META['HTTP_REFERER'] \
+            and 'search' in request.META['HTTP_REFERER']:
             referer_search = request.META['HTTP_REFERER'].split('?')[1]
         context['referer_search'] = referer_search
 
