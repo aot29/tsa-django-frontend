@@ -44,4 +44,3 @@ urlpatterns = [
     path('habitats.json', HabitatsView.as_view()),
     path('sound_types.json', SoundTypesView.as_view()),
 ]
-

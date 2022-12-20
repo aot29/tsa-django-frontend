@@ -54,13 +54,13 @@
                     <td class="play">
                     <!-- PLAYER -->
                         {% if result.filename and result.short_url%}
-                        <audio class="hidden" 
-                            id="audio_{{result.filename}}" 
-                            src="{{result.short_url}}" 
+                        <audio class="hidden"
+                            id="audio_{{result.filename}}"
+                            src="{{result.short_url}}"
                             controls preload="none"
                             onEnded="toggleAudio(); return(false);"></audio>
-                        <i id="btn_{{result.filename}}" 
-                            class="fas fa-play-circle fa-2x play-btn" 
+                        <i id="btn_{{result.filename}}"
+                            class="fas fa-play-circle fa-2x play-btn"
                             onClick="toggleAudio('{{result.filename}}'); return(false);"
                             ></i>
                         {% endif %}
@@ -72,10 +72,10 @@
                             ({{result.species_full}})
                         {%endif%}
                     </td>
-                    
+
                     <!-- DURATION -->
                     <td>
-                        {{result.duration|time:"H:i:s"}}                        
+                        {{result.duration|time:"H:i:s"}}
                     </td>
 
                     <!-- DATE -->
@@ -101,23 +101,23 @@
                             {% if result.state %}
                                 place.push('<a href="/search/query.html?state={{result.state}}">{{result.state}}</a>');
                             {% endif %}
-                            <!-- COUNTRY -->                        
+                            <!-- COUNTRY -->
                             {% if result.country_full %}
                                 if ('{{result.country_full}}'.trim() != '')
                                     place.push('<a href="/search/query.html?country={{result.country_full}}">{{result.country_full}}</a>');
                             {% endif %}
-                            
+
                             document.write(place.join(', '));
                         </script>
                     </td>
-                    
+
                     <!-- SOUND -->
                     <td>
                         {% if result.sound_type %}
                             {{result.sound_type}}
                         {% endif %}
                     </td>
-        
+
                     <!-- DESCRIPTION -->
                     <td>
                         {% if result.description|length > 60 %}
@@ -126,7 +126,7 @@
                             {{result.description|truncatechars:60}}
                         {% endif %}
                     </td>
-        
+
                     <!-- LICENSE -->
                     <td>
                         {% if result.usage_permission %}
@@ -149,6 +149,7 @@
     </div>
     <p>&nbsp;</p>
     {% include "results/pager.html" %}
+
 
 </div>
 {% endblock content %}

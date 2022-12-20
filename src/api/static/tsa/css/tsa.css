@@ -31,6 +31,10 @@ a:hover {
 #searchMenuButton:hover i {
     color: white;
 }
+.search_main_menu a.disabled {
+    color: #999;
+}
+
 .search-wrapper .row {
     margin-right: 0;
     margin-left: 0;
@@ -110,8 +114,8 @@ button.btn-primary:hover, button.btn-primary:focus, button.btn-primary:active {
     background-color: #91bd0d;
     border-color: #91bd0d;
 }
-button.btn-primary:not(:disabled):not(.disabled).active, 
-button.btn-primary:not(:disabled):not(.disabled):active, 
+button.btn-primary:not(:disabled):not(.disabled).active,
+button.btn-primary:not(:disabled):not(.disabled):active,
 .show > .btn-primary.dropdown-toggle {
     background-color: #91bd0d;
     border-color: #91bd0d;
@@ -206,7 +210,7 @@ button.btn-primary:not(:disabled):not(.disabled):active,
     padding-left: 0;
     font-size: inherit;
 }
-.btn-collapse:focus {    
+.btn-collapse:focus {
     box-shadow: none;
 }
 .btn-collapse:hover {
@@ -340,7 +344,7 @@ h1 .species {
 }
 .details_header {
     display: block;
-    font-weight: 700;    
+    font-weight: 700;
 }
 .details_subheader {
     font-weight: bold;
@@ -494,7 +498,7 @@ td.play {
 #startDate, #endDate {
     width: auto;
     display: inline;
-} 
+}
 /* error page */
 body.error .page-footer {
     position: absolute;

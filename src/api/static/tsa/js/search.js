@@ -1,7 +1,7 @@
 // these GET parameters are not really search parameters.
 var skipKeys = [
     'language', 'page', 'show', 'order_by', 'sort', 'results_per_page',
-    'map_max', 'prev_of', 'next_of'
+    'map_max', 'prev_of', 'next_of', 'edit_search'
 ]
 
 
@@ -161,4 +161,46 @@ function get_collapsible(el, counter = 0) {
         el = get_collapsible(el.parent(), counter);
     }
     return el;
+}
+
+/* "Edit last search" button */
+
+/** enable "edit last search" button */
+document.addEventListener("DOMContentLoaded", () => {
+    if ( $('#edit_last_search') ) {
+        var url = get_search_url();
+
+        // count usable search parameters
+        var keys = Array.from( url.searchParams.keys() );
+        if (
+            keys.length > skipKeys.length       // this is a search
+            && !keys.includes('edit_search')    // not editing a search already
+        ) {
+            // enable "edit last search" menu item
+            $('#edit_last_search').removeClass('disabled');
+        }
+    }
+});
+
+/** get the URL of the search coresponding to this page, which is different
+depending on whether this page is a results list or a details view.
+*/
+function get_search_url() {
+    var url = new URL(window.location);
+    // are we on a details page and this page comes from a search?
+    // as opposed to a details page coming from an external link.
+    if  (url.href.includes('showdetails.html')
+        && document.referrer && document.referrer.includes('search/query.html')
+    )
+        url = new URL(document.referrer);
+
+    return url;
+}
+
+/** add edit_search=true GET parameter to search parameters, reload */
+function edit_search() {
+    var url = get_search_url();
+    url.searchParams.set('edit_search', true);
+    url.searchParams.set('language', locale);
+    document.location.href = url.href;
 }

@@ -13,28 +13,33 @@ class QueryView(TSAView):
     @require_permission('search')
     def get(self, request):
         """
-        Query the recordings database using a HTML form. 
+        Query the recordings database using a HTML form.
         Get a list of entries corresponding to the GET parameters.
-        
+
         Most GET parameters are called the same as the fields in the model,
         bit there are exceptions, e.g. from_year, to_year, ...
         Unknown parameters (e.g. with a typo) are ignored.
-        
-        Example: 
+
+        Example:
             http://localhost:8000/search/query.html?species=Accipiter%20gentilis&locality=Oberholz
-    
+
         Returns response in HTML format:
         * If results found: HTML display of abbreviated recordings metadata.
         * If no parameters are given: returns input form HTML
         * If no results: returns input form HTML and warning.
         """
         context = self._prepare_context(request)
-        try:            
+        try:
             # put GET parameters in a dict
             params = dict(request.GET.items())
-    
+
+            # No searchable get parameters, return empty form
             if self._params_empty(params):
-                # return empty form
+                return render(request, 'search/search.html', context)
+
+            # requested editing the previous search,
+            # so pass all parameters to the search form to fill it
+            if 'edit_search' in params and params['edit_search'] == 'true':
                 return render(request, 'search/search.html', context)
 
             else:
@@ -46,7 +51,7 @@ class QueryView(TSAView):
                     context['results'] = results
                     # return results HTML
                     return render(request, 'results/list.html', context)
-    
+
                 # no results: return search form and warning
                 else:
                     context['warning'] = 'empty_set'
@@ -64,14 +69,14 @@ class DetailsView(TSAView):
     @require_permission('view_details')
     def get(self, request):
         """
-        Show details of a single recording identified by unique_id, passed as GET parameter. 
+        Show details of a single recording identified by unique_id, passed as GET parameter.
         Any other GET parameters are ignored.
-        The GET parameter unique_id corresponds to the field unique_identifier in the model, 
+        The GET parameter unique_id corresponds to the field unique_identifier in the model,
         which is the primary key of the table (note that the primary key used to be species).
-    
-        Example: 
+
+        Example:
             http://localhost:8000/search/showdetails.json?unique_id=TSA:Accipiter_gentilis_CoMC_28_3_1
-    
+
         Returns response in JSON format:
         * If found: JSON of recording metadata with all the fields in the Main model.
         * If no unique_id is given: returns {"error": "'unique_id'"}
@@ -94,7 +99,7 @@ class DetailsView(TSAView):
             else:
                 context['warning'] = 'empty_set'
                 return render(request, 'search/search.html', context)
-            
+
         except Exception as error:
             logging.exception(error)
             context['error'] = 'server_error'
