@@ -85,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 // and at least one search param has a value
                 // implying empty search results
                 empty_search = true;
-                return false;
+                return false; // exit forEach
             }
         });
         if (empty_search) fill_search_form(url);

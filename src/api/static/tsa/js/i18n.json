@@ -107,7 +107,7 @@ const translations = {
         "end_position": "End",
         "duration": "Duration",
         "sample_rate": "Sample rate",
-        "bit_depth": "Bit depth", 
+        "bit_depth": "Bit depth",
         "back_to_list": "Back to results list",
         "not_specified": "Not specified",
         "download": "Download",
@@ -155,6 +155,8 @@ const translations = {
         "results_per_page": "Results per page",
         "display_max": "Display at most",
         "tape_label": "Tape label",
+        "new_search": "New search",
+        "edit_last_search": "Edit last search",
     },
     "deutsch": {
         "tsa": "Tierstimmenarchiv",
@@ -264,7 +266,7 @@ const translations = {
         "end_position": "Endzeit",
         "duration": "Aufnahmedauer",
         "sample_rate": "Abtastrate",
-        "bit_depth": "Bittiefe", 
+        "bit_depth": "Bittiefe",
         "back_to_list": "Zurück zur Ergebnisliste",
         "not_specified": "Keine Angabe",
         "download": "Herunterladen",
@@ -312,6 +314,7 @@ const translations = {
         "results_per_page": "Ergebnisse pro Seite",
         "display_max": "Zeige maximal",
         "tape_label": "Bandzettel",
+        "new_search": "Neue Suche",
+        "edit_last_search": "Letzte Suche bearbeiten",
     },
 }
-

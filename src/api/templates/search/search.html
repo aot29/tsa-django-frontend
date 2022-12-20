@@ -7,20 +7,20 @@
 <form id="search_form" method="get" action="query.html">
     <!-- required to submit when user hits enter-->
     <input type="submit" style="display: none" />
-    
+
     <!-- Search accordion -->
     <div class="container search-wrapper">
-    
+
         {% include "search/species.html" %}
-    
+
         {% include "search/description.html" %}
-    
+
         {% include "search/location.html" %}
-    
+
         {% include "search/date.html" %}
-            
+
         {% include "search/observation.html" %}
-        
+
         {% include "search/recording.html" %}
     </div>
 
