@@ -1,7 +1,7 @@
 Tierstimmenarchiv search interface and REST API
 
 ## Deployment
-If the server is already running and all you need to do is upload some minor changes to the code, see 
+If the server is already running and all you need to do is upload some minor changes to the code, see
 [Deploy-on-production-server](https://code.naturkundemuseum.berlin/db-devel/tsa/-/wikis/Deploy-on-production-server)
 
 ## Testing
@@ -22,6 +22,10 @@ MYSQL_ROOT_USER_PASS=password-as-in-the-db-dump
 HOST=localhost
 # Restart containers
 RESTART=no
+# MP3 shorts, accessible from the web
+SHORTS=path-to-shorts-on-the-host
+# main wav data, not accessible from the web
+WAVDATA=path-to-wavdata-on-the-host
 ```
 
 Build the image
@@ -40,11 +44,10 @@ Grant the user the required privileges (at the mysql prompt)
 `GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, LOCK TABLES ON *.* TO 'tsa_admin'@'%';`
 Exit the container.
 
-Get a database dump and import it: execute the following command on the host. 
-This will use an extra volume for testing:
-`setup/dbDumpImport.sh path-to-extracted-dump-dir`
+Get a database dump. Extract it. Import it by executing (on the host):
+`setup/dbDumpImport.sh path-to-extracted-dump-dir-on-host`
 
-The database patch in `setup/dbCorrections.sql` is applied during import. 
+The database patch in `setup/dbCorrections.sql` is applied during import.
 
 ## Try it out
 
@@ -55,8 +58,8 @@ JSON API
 http://localhost:8000/search/showdetails.json?unique_id=TSA:Accipiter_gentilis_CoMC_28_3_1
 
 ## Deploy
-The image contains a copy of the ./src and ./settings dirs, 
-so if you edited those, rebuild the image: 
+The image contains a copy of the ./src and ./settings dirs,
+so if you edited those, rebuild the image:
 `docker build -t tsa-django-frontend .`
 
 Login to Harbor in Docker:
@@ -69,14 +72,14 @@ On the command line, do
 
 When prompted for a password, paste the OICD secret.
 
-Push the new image to MfN Harbour 
+Push the new image to MfN Harbour
 ```
 docker tag tsa-django-frontend:latest docker-registry.naturkundemuseum.berlin/tsa/tsa-django-frontend:latest
 docker push docker-registry.naturkundemuseum.berlin/tsa/tsa-django-frontend:latest
 ```
 
 ## Extra: re-create the Django app
-The Django app is mounted by docker-compose from the directory ./src 
+The Django app is mounted by docker-compose from the directory ./src
 in the Git repository.
 
 __So normally, you won't have to do this. __
