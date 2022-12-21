@@ -1,0 +1,56 @@
+<!-- Open list settings modal popup -->
+<div
+    class="modal fade" id="idModal"
+    tabindex="-1" role="dialog"
+    aria-labelledby="settingsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="settingsModalLabel"><span i18n-key="settings">Settings</span></h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- SETTINGS -->
+                <div class="row">
+                    <h6 i18n-key="choose_columns">Please chose which columns to display.</h6><br/>
+                </div>
+                <div class="row">
+                    <div class="column">
+                        {% for field in field_list|slice:":15" %}
+                            <input type="checkbox" id="{{field}}" name="{{field}}" />
+                            <label for="{{field}}">{{field}} (<span i18n-key="{{field}}">{{field}}</span>)</label>
+                            <br/>
+                        {% endfor %}
+                    </div>
+                    <div class="column">
+                        {% for field in field_list|slice:"15:30" %}
+                            <input type="checkbox" id="{{field}}" name="{{field}}" />
+                            <label for="{{field}}">{{field}} (<span i18n-key="{{field}}">{{field}}</span>)</label>
+                            <br/>
+                        {% endfor %}
+                    </div>
+                    <div class="column">
+                        {% for field in field_list|slice:"30:45" %}
+                            <input type="checkbox" id="{{field}}" name="{{field}}" />
+                            <label for="{{field}}">{{field}} (<span i18n-key="{{field}}">{{field}}</span>)</label>
+                            <br/>
+                        {% endfor %}
+                    </div>
+                    <div class="column">
+                        {% for field in field_list|slice:"45:" %}
+                            <input type="checkbox" id="{{field}}" name="{{field}}" />
+                            <label for="{{field}}">{{field}} (<span i18n-key="{{field}}">{{field}}</span>)</label>
+                            <br/>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light" data-dismiss="modal"><span i18n-key="cancel">Cancel</span></button>
+                <button type="button" class="btn btn-primary" id="apply_list_settings" onclick=""><span i18n-key="apply">Apply</span></button>
+            </div>
+        </div>
+    </div>
+</div>

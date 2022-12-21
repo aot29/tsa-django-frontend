@@ -2,14 +2,14 @@
 import logging
 from datetime import datetime
 from django.db.models import Q
-from search_api.models import Laender, System
+from search_api.models import Laender, System, Main
 from tsa.media.MediaResolver import PortalShortResolver, LocalShortResolver, FileResolver, TapeLabelResolver
 from abc import ABC, abstractmethod
 
 
 class AbstractQuery(ABC):
     """Abstract base class for TSA queries."""
-    
+
     @abstractmethod
     def run(self):
         raise NotImplementedError
@@ -18,6 +18,9 @@ class AbstractQuery(ABC):
         # constrain results to allowed recording types
         if 'internal_material' not in self.request.user.get_all_permissions():
             self.filters &= Q(recording_type__in=('w', 'z'))
+
+        # list all the fields in the Main model
+        self.field_list = self._get_field_list()
 
         # most filters map to model fields
         # one filter for each model field
@@ -50,7 +53,7 @@ class AbstractQuery(ABC):
         # additional filter for coordinates
         if 'has_coords' in self.params:
             self._register_has_coords_filter()
-            
+
         # additional filters for year ranges
         if 'from_year' in self.params:
             self._register_year_filter()
@@ -62,34 +65,41 @@ class AbstractQuery(ABC):
 
         # additional filters for start/end dates
         self._register_dates_filter()
-        
+
         # additional filters for species common names
         if 'Deutscher_Name' in self.params:
             self._register_common_name_filter('Deutscher_Name')
         if 'English_Name' in self.params:
             self._register_common_name_filter('English_Name')
-            
+
         # additional filter for taxa from systematics tree
         self._register_taxa_filter()
-        
+
         # additional filters for search on map
         self._register_map_filter()
-        
+
+    def _get_field_list(self):
+        """
+        List all the fields in the Main model
+        Returns list of field names
+        """
+        return sorted([str(entry).split('.')[-1] for entry in Main._meta.get_fields()])
+
     def _set_tape_label_pdf(self, page_obj):
         """Set the value of has_tape_label."""
         for result in page_obj:
-            _, result.tape_label, _ = TapeLabelResolver.resolve(result)        
+            _, result.tape_label, _ = TapeLabelResolver.resolve(result)
         return page_obj
 
     def _set_short_mp3(self, q_set):
         """
-        Get the URL to the short MP3 preview, as used by the online mp3 player, 
+        Get the URL to the short MP3 preview, as used by the online mp3 player,
         add it to the query set.
-        
-        Return: 
-            path to local short mp3 file is present, 
-            else url to portal, 
-            else url to long file encoded as mp3, 
+
+        Return:
+            path to local short mp3 file is present,
+            else url to portal,
+            else url to long file encoded as mp3,
             else None
         """
         for result in q_set:
@@ -106,7 +116,7 @@ class AbstractQuery(ABC):
             if full_path:
                 result.short_url = '/download.mp3?unique_identifier=%s' % result.unique_identifier
                 continue
-                
+
             # no URL found
             result.short_url = None
 
@@ -118,15 +128,15 @@ class AbstractQuery(ABC):
             'map_sw_lon' in self.params and \
             'map_ne_lat' in self.params and \
             'map_ne_lon' in self.params:
-                self.filters &= Q(latitude__gte=self.params['map_sw_lat']) 
-                self.filters &= Q(longitude__gte=self.params['map_sw_lon']) 
-                self.filters &= Q(latitude__lte=self.params['map_ne_lat']) 
-                self.filters &= Q(longitude__lte=self.params['map_ne_lon']) 
+                self.filters &= Q(latitude__gte=self.params['map_sw_lat'])
+                self.filters &= Q(longitude__gte=self.params['map_sw_lon'])
+                self.filters &= Q(latitude__lte=self.params['map_ne_lat'])
+                self.filters &= Q(longitude__lte=self.params['map_ne_lon'])
 
     def _register_taxa_filter(self):
         """
         Taxa from checkboxes in browse systematics
-        Single parameter values are in the form level_name, e.g. taxon=class_Actinopterygii 
+        Single parameter values are in the form level_name, e.g. taxon=class_Actinopterygii
         There can be multiple values, e.g. taxon=ordo_Gadiformes&taxon=ordo_Siluriformes
         """
         if 'taxon' not in self.params: return
@@ -150,13 +160,13 @@ class AbstractQuery(ABC):
         from django.db import connection
         species = []
 
-        # make a sql query template for the query, 
+        # make a sql query template for the query,
         # convert "level" parameter to fields in "system" model
         query_level_tpl = {
-            'class': "system.klasse=%(name)s", 
-            'ordo': "system.ordo=%(name)s", 
-            'familia': "system.familia=%(name)s",  
-            'genus': "system.genus=%(name)s", 
+            'class': "system.klasse=%(name)s",
+            'ordo': "system.ordo=%(name)s",
+            'familia': "system.familia=%(name)s",
+            'genus': "system.genus=%(name)s",
             'species': "system.artname=%(name)s"
         }
         if level not in query_level_tpl.keys(): raise Exception('unknown taxon level')
@@ -172,13 +182,13 @@ class AbstractQuery(ABC):
     def _register_recording_type_filter(self):
         """
         Recording types are combined with OR.
-        Note that some types are filtered out according to permission 
+        Note that some types are filtered out according to permission
         tsa_user_data.user_permissions.internal_material
         """
         if 'recording_type' in self.params:
             types = self.request.GET.getlist('recording_type')
             if types != ['']:
-                self.filters &= Q(recording_type__in=types) 
+                self.filters &= Q(recording_type__in=types)
 
     def _register_license_filter(self):
         """
@@ -187,18 +197,18 @@ class AbstractQuery(ABC):
         if 'usage_permission' in self.params:
             licenses = self.request.GET.getlist('usage_permission')
             if licenses != ['']:
-                self.filters &= Q(usage_permission__in=licenses) 
+                self.filters &= Q(usage_permission__in=licenses)
 
     def _register_dates_filter(self):
         date_format = "%d %B %Y"
         if 'start_date' in self.params and self.params['start_date'] != '':
             start_date = datetime.strptime(self.params['start_date'], date_format)
-            self.filters &= Q(recording_date__gte=start_date) 
+            self.filters &= Q(recording_date__gte=start_date)
         if 'end_date' in self.params and self.params['end_date'] != '':
             end_date = datetime.strptime(self.params['end_date'], date_format)
             self.filters &= Q(recording_date__lte=end_date)
             self.filters &= Q(recording_date__isnull=False)
-    
+
     def _register_month_filter(self):
         """
         Month (of the year, recurring) ae compared to model field recording_date.
@@ -207,9 +217,9 @@ class AbstractQuery(ABC):
         if 'month' in self.params:
             months = self.request.GET.getlist('month')
             if months != ['']:
-                self.filters &= Q(recording_date__month__in=months) 
-            
-        
+                self.filters &= Q(recording_date__month__in=months)
+
+
     def _register_year_filter(self):
         """From year and to year are compared to model field recording_date"""
         if 'from_year' in self.params and 'to_year' in self.params:
@@ -217,24 +227,24 @@ class AbstractQuery(ABC):
             # param from_year is empty
             if self.params['from_year'] != '1900' and self.params['from_year'] != '':
                 from_date = datetime(int(self.params['from_year']), 1, 1)
-                self.filters &= Q(recording_date__gte=from_date) 
-            
+                self.filters &= Q(recording_date__gte=from_date)
+
             # param to_year is empty
             if self.params['to_year'] != str(datetime.now().year) and self.params['to_year'] != '':
                 to_date = datetime(int(self.params['to_year']), 12, 31)
-                self.filters &= Q(recording_date__lte=to_date) 
+                self.filters &= Q(recording_date__lte=to_date)
 
     def _register_has_coords_filter(self):
         """
         Geo coordinates are present.
         """
         if 'has_coords' in self.params and self.params['has_coords'] == 'true':
-            self.filters &= Q(latitude__isnull=False) 
+            self.filters &= Q(latitude__isnull=False)
             self.filters &= Q(longitude__isnull=False)
-        
+
     def _register_country_filter(self):
         """
-        Country names have to be resolved 
+        Country names have to be resolved
         by first querying the Laender table (e.g. 'Deutschland' -> 'DE').
         """
         if 'country' in self.params and self.params['country']:
@@ -247,7 +257,7 @@ class AbstractQuery(ABC):
                 else:
                     # in the Laender table, the country full english name is called 'country'
                     iso_two_chars = Laender.objects.filter(country=self.params['country']).values_list('iso_two_chars', flat=True)[0]
-                    
+
                 # add a filter for the Main table with country iso 2 char code
                 # in the Main table, 'country' is the iso 2 char code
                 self.filters &= Q(country=iso_two_chars)
@@ -260,7 +270,7 @@ class AbstractQuery(ABC):
     def _register_description_filter(self):
         """
         Description filter searches the description and description_en fields,
-        no matter which language is selected, as descriptions are often 
+        no matter which language is selected, as descriptions are often
         in one language only.
         """
         if 'description' in self.params and self.params['description']:
@@ -276,7 +286,7 @@ class AbstractQuery(ABC):
         else:
             if 'notes' in self.params and self.params['notes']:
                 self.filters &= Q(notes__icontains=self.params['notes'])
-        
+
     def _register_species_filter(self):
         """
         Latin names are passed in the form "Latin name (DE or EN common name)",
@@ -284,7 +294,7 @@ class AbstractQuery(ABC):
         before registering the filter
         """
         if 'species' in self.params:
-            # remove the latin name between (), 
+            # remove the latin name between (),
             # e.g. Accipiter gentilis (Habicht) -> Accipiter gentilis
             value = self.params['species'].split('(')[0].strip()
             if 'search_background' in self.params:
@@ -298,11 +308,11 @@ class AbstractQuery(ABC):
         """
         Common names are passed in the form "Common name (Latin name)",
         first remove the part between ().
-        
-        Species common names have to be resolved 
+
+        Species common names have to be resolved
         by querying the System table.
         """
-        # remove the latin name between (), 
+        # remove the latin name between (),
         # e.g. Habicht (Accipiter gentilis) -> Habicht
         value = self.params[param_name].split('(')[0].strip()
         # get the latin name from the common name
@@ -312,11 +322,11 @@ class AbstractQuery(ABC):
         ).values_list('artname', flat=True)
         # register a new filter with the resolved species name
         self.filters &= Q(species=q_set[0])
-        
+
     def _register_filter(self, param_name):
         """
-        Check that param value is correct, 
-        create a Q object and 
+        Check that param value is correct,
+        create a Q object and
         concatenate it to filters.
         """
         if param_name in self.params and self.params[param_name]:
@@ -347,13 +357,13 @@ class AbstractQuery(ABC):
         Get the country name from table Laender,
         either 'bundesland' or 'country'.
         """
-        
+
         for result in results:
             q_set = Laender.objects.filter(
                                iso_two_chars=result.country
                          ).values_list('bundesland', flat=True)
             country_full = list(q_set.values())
-            
+
             if (len(country_full) > 0):
                 if self.language == 'english':
                     result.country_full = country_full[0]['country']
@@ -368,4 +378,3 @@ class AbstractQuery(ABC):
                 results.description = results.description
             else:
                 results.description = results.description_en
-

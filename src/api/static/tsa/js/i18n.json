@@ -157,6 +157,8 @@ const translations = {
         "tape_label": "Tape label",
         "new_search": "New search",
         "edit_last_search": "Edit last search",
+        "settings": "Settings",
+        "apply": "Apply",
     },
     "deutsch": {
         "tsa": "Tierstimmenarchiv",
@@ -316,5 +318,7 @@ const translations = {
         "tape_label": "Bandzettel",
         "new_search": "Neue Suche",
         "edit_last_search": "Letzte Suche bearbeiten",
+        "settings": "Einstellungen",
+        "apply": "Anwenden",
     },
 }

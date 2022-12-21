@@ -5,10 +5,11 @@
     <!-- Required meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta http-equiv="cache-control" content="no-cache" />
 
     {% load static %}
-    
-    <!-- Stuff required by all pages -->    
+
+    <!-- Stuff required by all pages -->
     <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
     <link rel="stylesheet" href="{% static 'css/tsa.css' %}">
     <script src="{% static 'jquery-3.6.1.min.js' %}"></script>
@@ -16,7 +17,7 @@
     <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
     <script src="{% static 'js/i18n.json' %}"></script>
     <script src="{% static 'js/tsa.js' %}"></script>
-    
+
     <!-- Stuff required for search pages -->
     <link rel="stylesheet" href="{% static 'css/range.css' %}">
     <script src="{% static 'bootstrap-autocomplete.min.js' %}"></script>
@@ -38,7 +39,7 @@
     {% include "alerts.html" %}
     {% block content %}{% endblock content %}
     </div>
-    
-    {% include "page_footer.html" %}    
+
+    {% include "page_footer.html" %}
   </body>
 </html>

@@ -49,6 +49,7 @@ class QueryView(TSAView):
 
                 if results:
                     context['results'] = results
+                    context['field_list'] = query._get_field_list()
                     # return results HTML
                     return render(request, 'results/list.html', context)
 

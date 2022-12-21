@@ -12,7 +12,8 @@
     <!-- TABS and DOWNLOAD BUTTONS -->
     <div class="container list_header">
         <div class="row">
-            <div class="col-9 tabs">
+            <div class="col-8 tabs">
+                <!-- Table / Map tabs -->
                 <ul>
                     <li class="selected"><span i18n-key="table">Table</span></li>
                     <li><a id="mapLink"><span i18n-key="map">Map</span></a></li>
@@ -21,7 +22,7 @@
             <div class="col-3 d-flex justify-content-end">
                 <!-- Download -->
                 <div class = "btn-group">
-                    <button type = "button" class = "btn btn-outline-secondary dropdown-toggle" data-toggle = "dropdown">
+                    <button type="button" class ="btn btn-outline-secondary dropdown-toggle" data-toggle="dropdown">
                         <span i18n-key="download">Download</span>
                     </button>
                     <ul class="dropdown-menu" role="menu">
@@ -29,6 +30,18 @@
                         <li class="dropdown-item"><a href="#" onclick="downloadJSON();return(false);"><span i18n-key="download_json">JSON file</span></a></li>
                     </ul>
                 </div>
+            </div>
+            <div class="col-1">
+                <!-- List results table settings -->
+                <div class="col-2 text-center">
+                    <button
+                        class="btn btn-link" data-toggle="modal"
+                        data-target="#idModal" onclick="return false;">
+                        <i class="fa fa-cog"></i>
+                    </button>
+                </div>
+
+                {% include "results/list_settings.html" %}
             </div>
         </div>
     </div>

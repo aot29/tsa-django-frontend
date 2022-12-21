@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 from django.urls import path
-from tsa.view.json import QueryJsonView, DetailsJsonView
+from tsa.view.json import QueryJsonView, DetailsJsonView, FieldListJsonView
 from tsa.view.html import QueryView, DetailsView
 from tsa.view.map import MapView
 from tsa.view.csv import QueryCsvView
@@ -16,6 +16,7 @@ from tsa.view.autocomplete import \
 urlpatterns = [
     path('', QueryView.as_view()),
     path('query.json', QueryJsonView.as_view()),
+    path('field_list.json', FieldListJsonView.as_view()),
     path('showdetails.json', DetailsJsonView.as_view()),
     path('showdetails.html', DetailsView.as_view()),
     path('query.html', QueryView.as_view()),

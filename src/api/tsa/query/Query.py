@@ -17,7 +17,7 @@ class Query(AbstractQuery):
     """
     def __init__(self, request):
         self.request = request
-               
+
         # query parameters
         self.params = dict(request.GET.items())
 
@@ -31,8 +31,6 @@ class Query(AbstractQuery):
 
         # a concatenation of filters
         self.filters = Q()
-        # list all the fields in the Main model
-        self.field_list = [str(entry).split('.')[-1] for entry in Main._meta.get_fields()]
 
     def run(self):
         """
@@ -69,18 +67,18 @@ class Query(AbstractQuery):
                 if sort == 'desc':
                     self.order[i] = '-' + self.order[i]
 
-        # locality is a combination of country, state and locality       
+        # locality is a combination of country, state and locality
         if 'locality' in self.order:
             self.order.append('state')
             self.order.append('country')
         elif '-locality' in self.order:
             self.order.append('-state')
             self.order.append('-country')
-            
-        
+
+
 class DetailsQuery(Query):
     """
-    A Query for detail views. 
+    A Query for detail views.
 
     Returns
     * If results found: A Django QuerySet containing recording metadata with all the fields in the Main model.
@@ -99,13 +97,13 @@ class DetailsQuery(Query):
         page_obj = None
         # make sure at least one param was set
         # so as not to return the whole database
-        if self.filters != Q():            
+        if self.filters != Q():
             # fetch the results
             page_obj = Main.objects.filter(self.filters)
             page_obj = self._set_country(page_obj)
             page_obj = self._set_common_name(page_obj)
             # URL to tape label PDF
-            q_set = self._set_tape_label_pdf(page_obj)
+            page_obj = self._set_tape_label_pdf(page_obj)
 
         return page_obj
 
@@ -126,7 +124,7 @@ class MapQuery(Query):
         Add filters for given GET parameters.
         Fetch results from database.
         """
-        # always filter for coords 
+        # always filter for coords
         self.params['has_coords'] = 'true'
         self._register_has_coords_filter()
         self._register_all_filters()
@@ -144,7 +142,7 @@ class MapQuery(Query):
 
 class PagedQuery(Query):
     """
-    A Query for paged views. 
+    A Query for paged views.
 
     Returns
     * If results found: A Django Paginator of recordings metadata with all the fields in the Main model.
@@ -153,7 +151,7 @@ class PagedQuery(Query):
 
     def __init__(self, request):
         super().__init__(request)
-        
+
         # pager: page requested
         if 'page' in self.params:
             self.page_number = self.params['page']
@@ -185,16 +183,15 @@ class PagedQuery(Query):
             page_obj = self._set_common_name(page_obj)
             # URL to short mp3 file
             page_obj = self._set_short_mp3(page_obj)
-            
-        # indexes for individual results (not pages) 
+
+        # indexes for individual results (not pages)
         page_obj.start_index = page_obj.start_index()
         page_obj.end_index = page_obj.end_index()
 
-        # add links to next and previous items to each item 
+        # add links to next and previous items to each item
         for i,result in enumerate(page_obj):
             if i != 0:
                 result.prev_result = page_obj[i-1].unique_identifier
             if i < len(page_obj)-1:
                 result.next_result = page_obj[i+1].unique_identifier
         return page_obj
-                
