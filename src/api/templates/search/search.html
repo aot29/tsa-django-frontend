@@ -2,7 +2,6 @@
 {% load static %}
 
 {% block content %}
-
 <!-- SEARCH FIELDS -->
 <form id="search_form" method="get" action="query.html">
     <!-- required to submit when user hits enter-->
@@ -50,6 +49,8 @@
     </div>
     <!-- LANGUAGE -->
     <input type="hidden" name="language" id="language" value="deutsch"/>
+    <!-- REQUESTED RESULT FIELDS -->
+    <input type="hidden" name="requested" id="requested" value=""/>
 </form>
 
 {% endblock content %}

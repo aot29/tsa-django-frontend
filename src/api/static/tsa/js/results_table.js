@@ -30,10 +30,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // get the 'order' param
         var orders = getOrderParam();
-            
+
         // get the 'sort' param
         var sorts = getSortParam();
-               
+
         // add onclick to column header, but only to those with class 'sortable'
         $('#results_table th.sortable').each(
             function(i) {
@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // add an arrow to the selected column headers
         for ( var i = 0; i < orders.length; i++ ) {
             var order = orders[i];
-            var sort = sorts[i];            
+            var sort = sorts[i];
             if (sort == 'desc')
                 arrow_fas = 'fa-long-arrow-down';
             else
@@ -63,7 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 /**
 Dealing with ordering and sorting of the result table.
-The table can be sorted by multiple columns (pressing CTRL-key) 
+The table can be sorted by multiple columns (pressing CTRL-key)
 */
 function OrderObj() {
     /** Initialize with defaults */
@@ -98,18 +98,18 @@ function OrderObj() {
         }
     },
 
-    /** 
+    /**
     Sets the order and sort values to a single value.
     */
     this.setValue = function(order, sort='asc') {
         this.value = [{
             'order': order,
             'sort': sort
-        }];   
+        }];
     },
 
     /**
-    Adds an order. 
+    Adds an order.
     */
     this.addValue = function(order, sort) {
         var found = false;
@@ -130,39 +130,39 @@ function OrderObj() {
         }
     },
 
-    /** Checks whether the requested "new_order" 
-    is already in the order array. */    
+    /** Checks whether the requested "new_order"
+    is already in the order array. */
     this.contains = function(new_order) {
         for ( var i = 0; i < this.value.length; i++ )
-            if (this.value[i].order == new_order) 
+            if (this.value[i].order == new_order)
                 return true;
         return false;
     },
-    
+
     /** Reverse the sorting order */
     this.reverseSort = function(new_order) {
         for ( var i = 0; i < this.value.length; i++ ) {
             if (this.value[i].order == new_order) {
                 if (this.value[i].sort == 'asc') this.value[i].sort = 'desc';
                 else this.value[i].sort = 'asc';
-            }    
+            }
         }
     },
-    
+
     /** Remove all other orders but this one */
     this.clearAllButThis = function(new_order) {
         new_value = [];
         for ( var i = 0; i < this.value.length; i++ ) {
             if (this.value[i].order == new_order) {
                 new_value.push(this.value[i]);
-                break; 
-            }    
+                break;
+            }
         }
         this.value = new_value;
     },
 
-    /** Returns the current page URL with GET parameters 
-    for order_by and sort set to this objects values. 
+    /** Returns the current page URL with GET parameters
+    for order_by and sort set to this objects values.
     When multiple orders and sorts are present, values are separated by '|'
     */
     this.toUrl = function() {
@@ -189,7 +189,7 @@ function orderBy(event, th_order) {
     var orderObj = new OrderObj();
     orderObj.parseFromParam();
 
-    // if the table is already ordered by the th that triggered the event, 
+    // if the table is already ordered by the th that triggered the event,
     // inverse the sorting
     if (orderObj.contains(th_order)) {
         orderObj.reverseSort(th_order);
@@ -199,12 +199,12 @@ function orderBy(event, th_order) {
     // clicked on a new column, while holding CTRL-Key
     } else if (event.ctrlKey) {
         orderObj.addValue(th_order, 'asc');
-        
+
     // clicked on a new column
     } else {
         orderObj.setValue(th_order, 'asc');
     }
-    
+
     window.location = orderObj.toUrl();
 }
 
@@ -242,11 +242,15 @@ document.addEventListener("DOMContentLoaded", () => {
         url.pathname = "/search/map.html";
         $('#mapLink').attr('href', url)
     }
-    
+
     if ($('#tableLink')) {
         var url = new URL(window.location);
         url.pathname = "/search/query.html";
         $('#tableLink').attr('href', url)
+    }
+
+    if ($('#settingsButton')) {
+      $('#settingsButton').attr('title', translations[locale]['settings']);
     }
 });
 
@@ -265,7 +269,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 var attName = key;
                 var attVal = value;
 
-                // skip year tags when the default values are shown, e.g. from year: 1900 
+                // skip year tags when the default values are shown, e.g. from year: 1900
                 if (key == 'from_year' && value == '1900') return;
                 if (key == 'to_year' && value == new Date().getFullYear()) return;
 
@@ -274,10 +278,10 @@ document.addEventListener("DOMContentLoaded", () => {
                     attName = value.split('_')[0];
                     attVal = value.split('_')[1];
                 }
-                
+
                 // translate tags
                 tagLabel.setAttribute('i18n-key', attName);
-                translateElement(tagLabel); 
+                translateElement(tagLabel);
 
                 // handle tags for recording types
                 if (key == 'recording_type') {
@@ -293,7 +297,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             ${tagLabel.innerHTML} <i class="fas fa-times"></i>
                         </button>
                     `;
-                                        
+
                 } else if (["map_sw_lon", "map_ne_lat", "map_ne_lon"].includes(key)) {
                     return;
 
@@ -351,13 +355,13 @@ document.addEventListener("DOMContentLoaded", () => {
     var last_url = new URL(window.location);
     last_url.searchParams.set('page', $('#num_pages').val());
     $('#last_page_link').attr('href', last_url)
-    
+
     /* results per page */
     var url = new URL(window.location);
     var results_per_page = url.searchParams.get('results_per_page');
     if (!results_per_page || results_per_page=='') results_per_page = 10;
     $('#results_per_page').val(results_per_page);
-    
+
 });
 
 /** change number of results per page */
@@ -366,4 +370,3 @@ function repage(el) {
     url.searchParams.set('results_per_page', el.value);
     window.location.href = url.href;
 }
-

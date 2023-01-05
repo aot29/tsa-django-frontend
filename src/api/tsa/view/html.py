@@ -49,7 +49,14 @@ class QueryView(TSAView):
 
                 if results:
                     context['results'] = results
+
+                    # all the fields in the main table, used in the "settings" dialog
                     context['field_list'] = query._get_field_list()
+
+                    # requested columns, used in the "results/list.html" template
+                    if 'requested' in params:
+                      context['requested'] = params['requested'].split(',')
+
                     # return results HTML
                     return render(request, 'results/list.html', context)
 

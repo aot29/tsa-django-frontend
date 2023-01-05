@@ -40,8 +40,7 @@ class QueryJsonView(TSAView):
             results = query.run()
 
             # serialize the results as JSON
-            # serialize by hand as some attributes (short_url)
-            # are not in the mode.
+            # serialize by hand as some attributes (short_url) are not in the model.
             # calling result.values() would return a dict with only keys from the model
             if len(results) > 0:
                 results_list = list(results.values())

@@ -1,3 +1,19 @@
+<script type="text/javascript">
+/*
+Put the names of the form fields together with their translation
+into a dict-like javascript object, then sort by their translation
+*/
+
+// load checked boxes from local storage
+settings = new Settings();
+settings.load();
+
+{% for key in field_list %}
+  settings.push("{{key}}");
+{% endfor %}
+settings.sort();
+</script>
+
 <!-- Open list settings modal popup -->
 <div
     class="modal fade" id="idModal"
@@ -14,42 +30,49 @@
             <div class="modal-body">
                 <!-- SETTINGS -->
                 <div class="row">
-                    <h6 i18n-key="choose_columns">Please chose which columns to display.</h6><br/>
+                    <h6 i18n-key="choose_columns">Please chose which columns to display.</h6>
                 </div>
                 <div class="row">
                     <div class="column">
-                        {% for field in field_list|slice:":15" %}
-                            <input type="checkbox" id="{{field}}" name="{{field}}" />
-                            <label for="{{field}}">{{field}} (<span i18n-key="{{field}}">{{field}}</span>)</label>
-                            <br/>
-                        {% endfor %}
+                        <script>
+                          var start = 0;
+                          var end = Math.floor(settings.length/4);
+                          settings.draw(start, end);
+                        </script>
                     </div>
                     <div class="column">
-                        {% for field in field_list|slice:"15:30" %}
-                            <input type="checkbox" id="{{field}}" name="{{field}}" />
-                            <label for="{{field}}">{{field}} (<span i18n-key="{{field}}">{{field}}</span>)</label>
-                            <br/>
-                        {% endfor %}
+                        <script>
+                          var start = Math.floor(settings.length/4);
+                          var end = Math.floor(settings.length/2);
+                          settings.draw(start, end);
+                        </script>
                     </div>
                     <div class="column">
-                        {% for field in field_list|slice:"30:45" %}
-                            <input type="checkbox" id="{{field}}" name="{{field}}" />
-                            <label for="{{field}}">{{field}} (<span i18n-key="{{field}}">{{field}}</span>)</label>
-                            <br/>
-                        {% endfor %}
+                        <script>
+                          var start = Math.floor(settings.length/2);
+                          var end = Math.floor(3*settings.length/4);
+                          settings.draw(start, end);
+                        </script>
                     </div>
                     <div class="column">
-                        {% for field in field_list|slice:"45:" %}
-                            <input type="checkbox" id="{{field}}" name="{{field}}" />
-                            <label for="{{field}}">{{field}} (<span i18n-key="{{field}}">{{field}}</span>)</label>
-                            <br/>
-                        {% endfor %}
+                        <script>
+                          var start = Math.floor(3*settings.length/4);
+                          var end = settings.length;
+                          settings.draw(start, end);
+                        </script>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-light" data-dismiss="modal"><span i18n-key="cancel">Cancel</span></button>
-                <button type="button" class="btn btn-primary" id="apply_list_settings" onclick=""><span i18n-key="apply">Apply</span></button>
+                <button type="button" class="btn btn-light" data-dismiss="modal" onclick="settings.reset();">
+                  <span i18n-key="reset">Reset</span>
+                </button>
+                <button type="button" class="btn btn-primary"
+                  id="apply_list_settings"
+                  onclick="settings.save();$('#idModal').modal('hide');">
+                  <span i18n-key="apply">Apply</span>
+                </button>
             </div>
         </div>
     </div>

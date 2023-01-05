@@ -7,22 +7,22 @@ from django.db.models import Q
 
 class AbstractAutocomplete(ABC):
     min_q_length = 3
-    
+
     def check(self, param_name):
         """Check parameter value"""
-        return (param_name in self.params and 
-        self.params[param_name] and 
+        return (param_name in self.params and
+        self.params[param_name] and
         len(self.params[param_name]) >= AbstractAutocomplete.min_q_length)
 
     @abstractmethod
     def run(self):
         raise NotImplementedError
-    
+
 
 class Species(AbstractAutocomplete):
     """
-    Query the 'system' table, columns 'artname', attempt to find entries 
-    fitting the string passed to autocomplete. 
+    Query the 'system' table, columns 'artname', attempt to find entries
+    fitting the string passed to autocomplete.
 
     Returns
     * If results found: A django.db.models.query.QuerySet of recordings metadata with all the fields in the Main model.
@@ -41,32 +41,32 @@ class Species(AbstractAutocomplete):
             if 'internal_material' not in self.params['user'].get_all_permissions():
                 filters &= Q(recording_type__in=('w', 'z'))
             resolved_names = Main.objects.filter(filters).values_list('species', flat=True).distinct()
-            # get the german names of species in the db 
+            # get the german names of species in the db
             # from the system table, append the common name to the latin name,
             # e.g. "Accipiter gentilis (northern goshawk)"
             results = System.objects.filter(artname__in=resolved_names).values_list('deutscher_name', flat=True)
             if 'language' in self.params and self.params['language'] == 'deutsch':
                 results = [
-                    "%s (%s)" % (result['artname'], result['deutscher_name']) 
+                    "%s (%s)" % (result['artname'], result['deutscher_name'])
                     if result['deutscher_name']
                     else result['artname']
-                    for result in results.values() 
+                    for result in results.values()
                 ]
             else:
                 results = [
-                    "%s (%s)" % (result['artname'], result['english_name']) 
+                    "%s (%s)" % (result['artname'], result['english_name'])
                     if result['english_name']
                     else result['artname']
                     for result in results.values()
                 ]
         return results
-        
+
 
 class AbstractCommonName(AbstractAutocomplete):
     def _filter_names(self, latin_names):
         """
-        The System table contains all species, 
-        not only those in the database. 
+        The System table contains all species,
+        not only those in the database.
         So those not in the db have to be filtered out.
 
         latin_names: a QuerySet of latin names corresponding to common name in System table
@@ -82,8 +82,8 @@ class AbstractCommonName(AbstractAutocomplete):
 
 class EnglishName(AbstractCommonName):
     """
-    Query the 'system' table, columns 'english_name', attempt to find entries 
-    fitting the string passed to autocomplete. 
+    Query the 'system' table, columns 'english_name', attempt to find entries
+    fitting the string passed to autocomplete.
 
     Returns
     * If results found: A django.db.models.query.QuerySet of recordings metadata with all the fields in the Main model.
@@ -103,17 +103,17 @@ class EnglishName(AbstractCommonName):
             latin_names = System.objects.filter(english_name__icontains=self.params['common_name']).values_list('artname', flat=True)
             # filter out names not in db
             resolved_names = self._filter_names(latin_names)
-            # get the english names of species in the db 
+            # get the english names of species in the db
             # from the system table
             results = System.objects.filter(artname__in=resolved_names).values_list('english_name', flat=True)
             results = ["%s (%s)" % (result['english_name'], result['artname']) for result in results.values()]
         return results
 
-        
+
 class GermanName(AbstractCommonName):
     """
-    Query the 'system' table, columns 'deutscher_name', attempt to find entries 
-    fitting the string passed to autocomplete. 
+    Query the 'system' table, columns 'deutscher_name', attempt to find entries
+    fitting the string passed to autocomplete.
 
     Returns
     * If results found: A django.db.models.query.QuerySet of recordings metadata with all the fields in the Main model.
@@ -131,18 +131,18 @@ class GermanName(AbstractCommonName):
             latin_names = System.objects.filter(deutscher_name__icontains=self.params['common_name']).values_list('artname', flat=True)
             # filter out names not in db
             resolved_names = self._filter_names(latin_names)
-            # get the german names of species in the db 
+            # get the german names of species in the db
             # from the system table
             results = System.objects.filter(artname__in=resolved_names).values_list('deutscher_name', flat=True)
             results = ["%s (%s)" % (result['deutscher_name'], result['artname']) for result in results.values()]
         return results
-        
+
 
 class Countries(AbstractAutocomplete):
     def __init__(self, params):
         # query parameters
         self.params = params
-        
+
     def run(self):
         """Fetch results from database."""
         results = []
@@ -159,7 +159,7 @@ class States(AbstractAutocomplete):
     def __init__(self, params):
         # query parameters
         self.params = params
-        
+
     def run(self):
         """Fetch results from database."""
         results = []
@@ -172,12 +172,12 @@ class Areas(AbstractAutocomplete):
     def __init__(self, params):
         # query parameters
         self.params = params
-        
+
     def run(self):
         """Fetch results from database."""
         results = []
-        if self.check('area'):
-            results = Main.objects.filter(administrative_area__icontains=self.params['area']).values_list('administrative_area', flat=True).distinct()
+        if self.check('administrative_area'):
+            results = Main.objects.filter(administrative_area__icontains=self.params['administrative_area']).values_list('administrative_area', flat=True).distinct()
         return results
 
 
@@ -185,7 +185,7 @@ class Scene(AbstractAutocomplete):
     def __init__(self, params):
         # query parameters
         self.params = params
-        
+
     def run(self):
         """Fetch results from database."""
         results = []
@@ -198,7 +198,7 @@ class Localities(AbstractAutocomplete):
     def __init__(self, params):
         # query parameters
         self.params = params
-        
+
     def run(self):
         """Fetch results from database."""
         results = []
@@ -211,7 +211,7 @@ class Recordist(AbstractAutocomplete):
     def __init__(self, params):
         # query parameters
         self.params = params
-        
+
     def run(self):
         """Fetch results from database."""
         results = []
@@ -224,7 +224,7 @@ class Equipment(AbstractAutocomplete):
     def __init__(self, params):
         # query parameters
         self.params = params
-        
+
     def run(self):
         """Fetch results from database."""
         results = []
@@ -237,7 +237,7 @@ class Collection(AbstractAutocomplete):
     def __init__(self, params):
         # query parameters
         self.params = params
-        
+
     def run(self):
         """Fetch results from database."""
         results = []
@@ -250,7 +250,7 @@ class Uid(AbstractAutocomplete):
     def __init__(self, params):
         # query parameters
         self.params = params
-        
+
     def run(self):
         """Fetch results from database."""
         results = []
@@ -263,7 +263,7 @@ class Habitat(AbstractAutocomplete):
     def __init__(self, params):
         # query parameters
         self.params = params
-        
+
     def run(self):
         """Fetch results from database."""
         results = []
@@ -276,11 +276,10 @@ class SoundType(AbstractAutocomplete):
     def __init__(self, params):
         # query parameters
         self.params = params
-        
+
     def run(self):
         """Fetch results from database."""
         results = []
         if self.check('sound_type'):
             results = Main.objects.filter(sound_type__icontains=self.params['sound_type']).values_list('sound_type', flat=True).distinct()
         return results
-    

@@ -312,6 +312,11 @@ label[disabled="true"] {
 }
 .results-wrapper th {
     border-top: 0;
+    text-align: center;
+}
+.results-wrapper td {
+    padding-right: 3rem;
+    text-align: right;
 }
 
 .species {
@@ -514,7 +519,7 @@ body.error button.close {
 /* settings */
 @media (min-width: 992px) {
   .modal-lg {
-    min-width: 80%;
+    min-width: 50%;
   }
   .modal-lg .row {
       margin-left: 0;

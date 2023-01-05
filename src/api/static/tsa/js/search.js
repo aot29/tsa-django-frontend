@@ -1,7 +1,8 @@
-// these GET parameters are not really search parameters.
+// these GET parameters are not really search parameters,
+// so they are not shown as tags in the results page
 var skipKeys = [
     'language', 'page', 'show', 'order_by', 'sort', 'results_per_page',
-    'map_max', 'prev_of', 'next_of', 'edit_search'
+    'map_max', 'prev_of', 'next_of', 'edit_search', 'requested'
 ]
 
 
@@ -22,6 +23,11 @@ document.addEventListener("DOMContentLoaded", () => {
         } else {
           $('#search-notes-hidden').val(null);
         }
+
+        // store requested fields in hidden input "requested"
+        settings = new Settings();
+        settings.load(); // load from local storage, set in result_settings.js
+        document.getElementById('requested').value = settings.checked;
     });
 });
 

@@ -22,7 +22,7 @@ class TSAView(View, ABC):
             # ignore these parameters when checking for empty parameter string
             if key in ['show', 'language', 'search_background', 'order_by',
                        'sort', 'results_per_page', 'map_max',
-                       'prev_of', 'next_of', 'edit_search']: continue
+                       'prev_of', 'next_of', 'edit_search', 'requested']: continue
             elif key == 'from_year' and params['from_year'] == '1900': continue
             elif key == 'to_year' and params['to_year'] == str(datetime.now().year): continue
 
