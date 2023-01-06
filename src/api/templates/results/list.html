@@ -72,7 +72,7 @@
                 {% for result in results %}
                 <tr>
                     <td class="play">
-                    <!-- PLAYER -->
+                    <!-- PLAYER (always first column) -->
                         {% if result.filename and result.short_url%}
                         <audio class="hidden"
                             id="audio_{{result.filename}}"
@@ -85,7 +85,7 @@
                             ></i>
                         {% endif %}
                     </td>
-                    <!-- SPECIES -->
+                    <!-- SPECIES (always second column) -->
                       <td class="species">
                           <a href="/search/query.html?species={{result.species}}&requested={{requested|join:','}}"><span class="species">{{result.species}}</span></a><br/>
                           {%if result.species_full%}
@@ -153,7 +153,7 @@
 
                       <!-- PLACE -->
                       {% elif 'locality' == field_name %}
-                        <td>
+                        <td class="text">
                             <script>
                                 var place = [];
                                 <!-- output locality or administrative area (not both)-->
@@ -178,13 +178,13 @@
 
                       <!-- COUNTRY -->
                       {% elif 'country' == field_name %}
-                        <td>
+                        <td class="text">
                           <a href="/search/query.html?country={{result.country_full}}&requested={{requested|join:','}}">{{result.country_full}}</a>
                         </td>
 
                       <!-- DESCRIPTION -->
                       {% elif 'description' == field_name %}
-                      <td>
+                      <td class="text">
                           {% if result.description|length > 60 %}
                               <span title="{{result.description}}">{{result.description|truncatechars:60}}</span>
                           {% elif result.description|length > 60 %}
@@ -194,32 +194,44 @@
 
                       <!-- RECORDING TYPE -->
                       {% elif 'recording_type' == field_name %}
-                        <td>
+                        <td class="tag">
                           <a href="/search/query.html?{{field_name}}={{result.recording_type}}&requested={{requested|join:','}}">
                             <span i18n-key="search_recording_type_{{result.recording_type}}">{{result.recording_type}}</span> ({{result.recording_type}})
                           </a>
                         </td>
 
-                      <!-- RECORDING TYPE -->
+                      <!-- SPECIMEN -->
                       {% elif 'specimen' == field_name %}
-                        <td>
+                        <td class="tag">
                           {% if result.specimen == '1' %}<i class="fa fa-check"></i>{% endif %}
                         </td>
 
                       {% elif 'visual_identification' == field_name %}
-                        <td style="text-align: right; padding-right: 3rem;">
+                        <td class="tag">
                           {% if result.visual_identification == 1 %}<i class="fa fa-check"></i>{% endif %}
                         </td>
 
+                      <!-- NOTES -->
+                      {% elif field_name in 'notes' %}
+                        <td class="text">
+                          {{result|get_obj_attr:field_name}}
+                        </td>
+
+                      <!-- durations and numbers -->
+                      {% elif field_name in 'durationinsec,endtimeinsec,end_position,starttimeinsec,recording_number,recording_time,track,altitude' %}
+                        <td class="numeral">
+                          {{result|get_obj_attr:field_name}}
+                        </td>
+
                       <!-- these fields are not sortable (not linked to a query) -->
-                      {% elif field_name in 'durationinsec,recording_number,recording_time,filename,alternate_filename,end_position,endtimeinsec,latitude,longitude,altitude,unique_identifier,track,starttimeinsec' %}
-                        <td style="text-align: right; padding-right: 3rem;">
+                      {% elif field_name in 'filename,alternate_filename,latitude,longitude,unique_identifier' %}
+                        <td class="tag">
                           {{result|get_obj_attr:field_name}}
                         </td>
 
                       <!-- other field, sortable (linked to a query) -->
                       {% else %}
-                        <td style="text-align: right; padding-right: 3rem;">
+                        <td class="tag">
                           <a href="/search/query.html?{{field_name}}={{result|get_obj_attr:field_name}}&requested={{requested|join:','}}">{{result|get_obj_attr:field_name}}</a>
                         </td>
                       {% endif %}
@@ -227,7 +239,7 @@
                     {% endfor %}
 
                     <td>
-                    <!-- DETAILS -->
+                    <!-- DETAILS (always last columns) -->
                         {% if 'view_details' in permissions %}
                         <a href="showdetails.html?unique_identifier={{result.unique_identifier}}&language={{language}}">
                             details...

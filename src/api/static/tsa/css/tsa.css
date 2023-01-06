@@ -320,13 +320,27 @@ label[disabled="true"] {
     text-align: center;
 }
 .results-wrapper td {
-    padding-right: 3rem;
+    padding-right: 1rem;
     text-align: right;
 }
 
-.species {
+.results-wrapper td.species {
     font-style: italic;
     white-space: nowrap;
+    text-align: left;
+    padding-right: 0;
+}
+.results-wrapper td.text {
+    text-align: left;
+    padding-right: 0;
+}
+.results-wrapper td.tag {
+    text-align: center;
+    padding-right: 0;
+}
+.results-wrapper td.numeral {
+    text-align: right;
+    padding-right: 0;
 }
 h1 .species {
     font-size: 70%;
