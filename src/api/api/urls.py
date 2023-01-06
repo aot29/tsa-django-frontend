@@ -30,4 +30,5 @@ urlpatterns = [
     # the search _api django app. Autocomplete is a module inside of the search_api
     path('search/', include('search_api.urls')),
     path('autocomplete/', include('search_api.urls')),
-] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)\
+  + static('/docs', document_root='/src/api/static/docs/html/')

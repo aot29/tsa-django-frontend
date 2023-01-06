@@ -54,8 +54,11 @@ class QueryView(TSAView):
                     context['field_list'] = query._get_field_list()
 
                     # requested columns, used in the "results/list.html" template
-                    if 'requested' in params:
+                    if 'requested' in params and params['requested']:
                       context['requested'] = params['requested'].split(',')
+                    else:
+                      context['requested'] = ['species', 'duration', 'recording_date', 'locality', 'sound_type', 'description', 'usage_permission']
+
 
                     # return results HTML
                     return render(request, 'results/list.html', context)

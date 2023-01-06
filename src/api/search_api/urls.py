@@ -12,6 +12,7 @@ from tsa.view.autocomplete import \
     SpeciesView, CountriesView, StatesView, AreasView, ScenesView, \
     LocalitiesView, RecordistView, EquipmentView, CollectionView, \
     HabitatsView, SoundTypesView, UidView
+from tsa.view.doc import DocView
 
 urlpatterns = [
     path('', QueryView.as_view()),
@@ -44,4 +45,5 @@ urlpatterns = [
     path('uid.json', UidView.as_view()),
     path('habitats.json', HabitatsView.as_view()),
     path('sound_types.json', SoundTypesView.as_view()),
+    path('api.doc', DocView.as_view()),
 ]

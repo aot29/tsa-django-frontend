@@ -12,13 +12,18 @@ class SpeciesView(TSAView):
     @require_permission('search')
     def get(self, request):
         """
-        Provide a list of autocomplete options
-        from the 'system' table.
+        Query the animal species in the database.
 
-        Example:
-            http://localhost:8000/autocomplete/species.json?q=acc&field=species
+        Example: Query the species in the database for latin names containing 'accipiter'
+            http://localhost:8000/autocomplete/species.json?q=accipiter&field=species&language=english
 
+        Parameters
+        * q: query string
+        * field: 'species' (query latin name) or 'common_name' (query species name in given language)
+        * language: 'english' or 'deutsch'
         Return a JSON list.
+        * When querying for 'species', returns a list of latin names followed by the common name in the requested language, e.g. "Accipiter gentilis (Northern Goshawk)"
+        * When queriying for 'common_name', returns a list og common names in the requested langague followed by the latin name in parentheses, e.g. "Northern Goshawk (Accipiter gentilis)"
         """
         try:
             # which field is requested by the autocomplete

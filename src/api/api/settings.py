@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'rest_framework',
     'search_api',
     'api'
 ]
@@ -138,6 +139,7 @@ STATIC_ROOT = '/src/api/static'
 STATIC_URL = 'static/'
 
 STATICFILES_DIRS = [
+    os.path.join(STATIC_ROOT, 'docs/'),
     os.path.join(STATIC_ROOT, 'bootstrap/'),
     os.path.join(STATIC_ROOT, 'bootstrap_plugins/'),
     os.path.join(STATIC_ROOT, 'tsa/'),
