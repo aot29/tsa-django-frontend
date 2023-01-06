@@ -302,8 +302,13 @@ label[disabled="true"] {
 }
 
 /* RESULTS LIST TABLE*/
+#results_table_row {
+  overflow: auto;
+  margin-right: 0;
+  margin-left: 0;
+  margin-top: 1rem;
+}
 .results-wrapper table {
-    margin: 1rem;
     width: 100%;
     font-size: 0.75rem;
 }
