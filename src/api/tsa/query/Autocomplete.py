@@ -54,7 +54,7 @@ class Species(AbstractAutocomplete):
                 ]
             else:
                 results = [
-                    "%s (%s)" % (result['artname'], result['english_name'])
+                    "%s (%s)" % (result['artname'], result['english_name'].capitalize())
                     if result['english_name']
                     else result['artname']
                     for result in results.values()
@@ -106,7 +106,7 @@ class EnglishName(AbstractCommonName):
             # get the english names of species in the db
             # from the system table
             results = System.objects.filter(artname__in=resolved_names).values_list('english_name', flat=True)
-            results = ["%s (%s)" % (result['english_name'], result['artname']) for result in results.values()]
+            results = ["%s (%s)" % (result['english_name'].capitalize(), result['artname']) for result in results.values()]
         return results
 
 

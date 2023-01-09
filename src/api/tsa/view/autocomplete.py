@@ -23,7 +23,7 @@ class SpeciesView(TSAView):
         * language: 'english' or 'deutsch'
         Return a JSON list.
         * When querying for 'species', returns a list of latin names followed by the common name in the requested language, e.g. "Accipiter gentilis (Northern Goshawk)"
-        * When queriying for 'common_name', returns a list og common names in the requested langague followed by the latin name in parentheses, e.g. "Northern Goshawk (Accipiter gentilis)"
+        * When queriying for 'common_name', returns a list og common names in the requested language followed by the latin name in parentheses, e.g. "Northern Goshawk (Accipiter gentilis)"
         """
         try:
             # which field is requested by the autocomplete

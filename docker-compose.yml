@@ -23,6 +23,7 @@ services:
       - "./src:/src"
       - "${SHORTS}:/var/apache/tierstimmenarchiv.de/html/recordings"
       - "${WAVDATA}:/wavdata"
+      - "./tests:/tests"
     links:
       - db
     depends_on:
@@ -40,7 +41,7 @@ services:
     volumes:
       - tsa-mysql-data-api:/var/lib/mysql
     environment:
-      <<: *tsa_variables  
+      <<: *tsa_variables
 
 volumes:
   tsa-mysql-data-api:

@@ -57,6 +57,16 @@ http://localhost:8000/search/query.html
 JSON API
 http://localhost:8000/search/showdetails.json?unique_id=TSA:Accipiter_gentilis_CoMC_28_3_1
 
+## Test
+Call Docker compose to start the container for testing
+
+`docker compose up -d`
+
+This will mount the ./src, ./tests dirs (among others).
+
+Run the tests:
+`docker exec -ti tsa-django-frontend bash /tests/run_tests.sh`
+
 ## Deploy
 The image contains a copy of the ./src and ./settings dirs,
 so if you edited those, rebuild the image:
