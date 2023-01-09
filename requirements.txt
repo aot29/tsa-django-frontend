@@ -1,0 +1,7 @@
+markdown
+mysqlclient
+simplekml
+geojson
+requests
+coverage
+green
