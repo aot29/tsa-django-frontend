@@ -61,8 +61,6 @@ class Main(models.Model):
     starttimeinsec = models.FloatField(db_column='StartTimeInSec', blank=True, null=True)  # Field name made lowercase.
     endtimeinsec = models.FloatField(db_column='EndTimeInSec', blank=True, null=True)  # Field name made lowercase.
     durationinsec = models.FloatField(db_column='DurationInSec', blank=True, null=True)  # Field name made lowercase.
-    startfrequency = models.FloatField(db_column='StartFrequency', blank=True, null=True)  # Field name made lowercase.
-    endfrequency = models.FloatField(db_column='EndFrequency', blank=True, null=True)  # Field name made lowercase.
     dbid = models.PositiveIntegerField(db_column='DbId', blank=True, null=True)  # Field name made lowercase.
 
     class Meta:
@@ -102,4 +100,3 @@ class Laender(models.Model):
     class Meta:
         managed = False
         db_table = 'laender'
-

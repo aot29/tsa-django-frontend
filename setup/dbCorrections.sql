@@ -17,10 +17,14 @@ insert into feldnamen values('description', 'StartFrequency', 'Startfrequenz', '
 insert into feldnamen values('description', 'EndFrequency', 'Endfrequenz', 'End frequency', NULL);
 insert into feldnamen values('description', 'DbId', 'Datenbank ID', 'Database ID', NULL);
 
+/* Patch tsa data  */
+alter table main drop column StartFrequency; /* not used */
+alter table main drop column EndFrequency; /* not used */
+
 /* Patch user permissions  */
 use tsa_user_data;
 alter table user_rights rename user_permissions;
 alter table user_permissions add column id int NOT NULL; /* this is required by Django,, even if id is mostly 0*/
 alter table user_permissions drop column public_material; /* not used */
-update user_permissions set view_details=1 where user_id=27; /* guest user can view details */ 
+update user_permissions set view_details=1 where user_id=27; /* guest user can view details */
 alter table user_permissions drop column edit_tables; /* bad idea to allow this in the GUI */
