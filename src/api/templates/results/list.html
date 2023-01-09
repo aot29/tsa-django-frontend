@@ -200,6 +200,18 @@
                           </a>
                         </td>
 
+                      <!-- SOUND_TYPE -->
+                      {% elif 'sound_type' == field_name and result.sound_type is not None %}
+                        <td class="text">
+                          <script>
+                          var list = [];
+                          {% for entry in result.sound_type|split_string:"," %}
+                            list.push('<a href="/search/query.html?sound_type={{entry}}&requested={{requested|join:','}}">{{entry}}</a>');
+                          {% endfor %}
+                          document.write(list.join(', '));
+                          </script>
+                        </td>
+
                       <!-- SPECIMEN -->
                       {% elif 'specimen' == field_name %}
                         <td class="tag">
