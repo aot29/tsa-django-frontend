@@ -3,7 +3,7 @@ from django.urls import path
 from tsa.view.json import QueryJsonView, DetailsJsonView, FieldListJsonView
 from tsa.view.html import QueryView, DetailsView
 from tsa.view.map import MapView
-from tsa.view.csv import QueryCsvView
+from tsa.view.csv import CsvView
 from tsa.view.geo import GeoKmlView, GeoJsonView
 from tsa.view.taxon import TaxonJsonView
 from tsa.view.error import Error403View
@@ -22,7 +22,7 @@ urlpatterns = [
     path('showdetails.html', DetailsView.as_view()),
     path('query.html', QueryView.as_view()),
     path('map.html', MapView.as_view()),
-    path('query.csv', QueryCsvView.as_view()),
+    path('query.csv', CsvView.as_view()),
     path('taxon.json', TaxonJsonView.as_view()),
     path('geo.kml', GeoKmlView.as_view()),
     path('geo.json', GeoJsonView.as_view()),
