@@ -305,7 +305,7 @@ class UidView(TSAView):
         Search unique_identifiers in the "Main" table of the database
 
         Example:
-            http://localhost:8000/autocomplete/UID.json?q=FRA
+            http://localhost:8000/autocomplete/uid.json?q=FRA
 
         Return a JSON list.
         """
@@ -370,7 +370,18 @@ class SoundTypesView(TSAView):
 
             query = autocomplete.SoundType(params)
             results = query.run()
-            return JsonResponse(list(results), safe=False)
+            # call types will be refactored, but for now
+            # each database entry is a strings that may contain several calls,
+            # hence the additional filtering here
+            call_list = []
+            for result in results:
+                for item in result.split(','):
+                    item = item.strip().lower()
+                    if item and params['sound_type'] in item:
+                        call_list.append(item)
+            call_list = set(call_list)
+
+            return JsonResponse(list(call_list), safe=False)
 
         except Exception as error:
             logging.exception(error)
