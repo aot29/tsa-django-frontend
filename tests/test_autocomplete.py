@@ -6,7 +6,6 @@ from tests.test_API import test_API
 
 
 class test_autocomplete(test_API):
-    API_URL = "http://localhost:8000"
 
     def setUp(self):
         super().setUp()

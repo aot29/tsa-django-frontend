@@ -7,7 +7,12 @@ from tsa.view.decorators import require_authentication, require_permission
 import logging
 logging.basicConfig(level='INFO')
 
+
 class QueryView(TSAView):
+
+    # which fields to return if none specified in the GET request
+    default_fields = ['species', 'duration', 'recording_date', 'locality',
+                      'sound_type', 'description', 'usage_permission']
 
     @require_authentication
     @require_permission('search')
@@ -55,10 +60,9 @@ class QueryView(TSAView):
 
                     # requested columns, used in the "results/list.html" template
                     if 'requested' in params and params['requested']:
-                      context['requested'] = params['requested'].split(',')
+                        context['requested'] = params['requested'].split(',')
                     else:
-                      context['requested'] = ['species', 'duration', 'recording_date', 'locality', 'sound_type', 'description', 'usage_permission']
-
+                        context['requested'] = self.default_fields
 
                     # return results HTML
                     return render(request, 'results/list.html', context)

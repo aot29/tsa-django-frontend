@@ -44,7 +44,7 @@ class QueryJsonView(TSAView):
             # calling result.values() would return a dict with only keys from the model
             if len(results) > 0:
                 results_list = list(results.values())
-                for i,result in enumerate(results_list):
+                for i, result in enumerate(results_list):
                     result['short_url'] = results[i].short_url
                 return JsonResponse(results_list, safe=False)
             else:

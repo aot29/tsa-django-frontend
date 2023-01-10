@@ -5,3 +5,4 @@ geojson
 requests
 coverage
 green
+beautifulsoup4

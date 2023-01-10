@@ -1,9 +1,5 @@
 # -*- coding: utf-8 -*-
 
-# 
-# see https://docs.djangoproject.com/en/4.1/howto/outputting-csv/
-#
-
 import logging
 from simplekml import Kml
 from geojson import Point, Feature, FeatureCollection
@@ -21,10 +17,10 @@ class GeoKmlView(TSAView):
     def get(self, request):
         """
         Get Keyhole Markup Language (KML) list of recording geodata.
-        
-        Example: 
+
+        Example:
             http://localhost:8000/search/geo.kml?species=Accipiter%20gentilis
-    
+
         Returns response in KML format:
         * If results found: KML of recording locations.
         * If no parameters are given: returns a warning
@@ -33,21 +29,23 @@ class GeoKmlView(TSAView):
         try:
             # put GET parameters in a dict
             params = dict(request.GET.items())
-    
+
             if self._params_empty(params):
                 # return empty form
                 return 'Warning: no search parameters found'
-    
+
             # pass the parameters to a query handler object, run the query
             query = Query(request)
             results = query.run()
-            
+
             # serialize the results as KML
             if len(results) > 0:
                 kml = Kml(name='TSA')
                 for result in results.values():
-                    if 'longitude' in result.keys() and result['longitude'] \
-                        and 'latitude' in result.keys() and result['latitude']:
+                    if 'longitude' in result.keys()\
+                        and result['longitude']\
+                        and 'latitude' in result.keys()\
+                            and result['latitude']:
                         kml.newpoint(
                             name=result['unique_identifier'],
                             coords=[(result['longitude'], result['latitude'])]
@@ -61,7 +59,7 @@ class GeoKmlView(TSAView):
                 return response
             else:
                 return 'Warning: empty set'
-    
+
         except Exception as error:
             logging.exception(error)
             return "Error: ${str(error)}"
@@ -74,10 +72,10 @@ class GeoJsonView(TSAView):
     def get(self, request):
         """
         Get GeoJSON list of recording geodata.
-        
-        Example: 
+
+        Example:
             http://localhost:8000/search/geo.json?species=Accipiter%20gentilis
-    
+
         Returns response in GeoJSON format:
         * If results found: GeoJSON of recording locations.
         * If no parameters are given: returns a warning
@@ -86,21 +84,23 @@ class GeoJsonView(TSAView):
         try:
             # put GET parameters in a dict
             params = dict(request.GET.items())
-    
+
             if self._params_empty(params):
                 # return empty form
                 return 'Warning: no search parameters found'
-    
+
             # pass the parameters to a query handler object, run the query
             query = Query(request)
             results = query.run()
-    
-            # serialize the results as GeoJSON        
+
+            # serialize the results as GeoJSON
             if len(results) > 0:
                 features = []
                 for result in results.values():
-                    if 'longitude' in result.keys() and result['longitude'] \
-                        and 'latitude' in result.keys() and result['latitude']:
+                    if 'longitude' in result.keys()\
+                        and result['longitude']\
+                        and 'latitude' in result.keys()\
+                            and result['latitude']:
                         point = Point((result['longitude'], result['latitude']))
                         feature = Feature(
                                     geometry=point,
@@ -109,14 +109,13 @@ class GeoJsonView(TSAView):
                                     }
                                   )
                         features.append(feature)
-                        
-                geo_json = FeatureCollection(features)                
+
+                geo_json = FeatureCollection(features)
                 return JsonResponse(geo_json, safe=False)
-    
+
             else:
                 return JsonResponse({'Warning': 'empty set'})
-            
+
         except Exception as error:
             logging.exception(error)
             return JsonResponse({'Error': str(error)})
-    

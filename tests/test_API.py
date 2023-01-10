@@ -6,6 +6,16 @@ from os import path
 
 class test_API(unittest.TestCase):
     API_URL = "http://localhost:8000"
+    fields = ['species', 'subspecies', 'locality', 'administrative_area',
+              'country', 'state', 'scenic_area', 'latitude', 'longitude',
+              'altitude', 'recording_date', 'recording_time', 'habitat',
+              'sex', 'age', 'specimen', 'visual_identification', 'description',
+              'description_en', 'sound_type', 'background_species',
+              'sound_quality', 'recording_type', 'author', 'weather',
+              'recording_equipment', 'tape_speed', 'tape_identifier',
+              'tape_number', 'recording_number', 'track',
+              'start_position', 'end_position', 'duration',
+              'filename', 'filepath', 'alternate_filename', 'sample_rate']
 
     def setUp(self):
         self.client = requests.session()
@@ -25,8 +35,8 @@ class test_API(unittest.TestCase):
         # use client.post, not requests.post
         self.client.post(URL, data=login_data, headers=dict(Referer=URL))
 
-        # return csrftoken after login
-        return self.client.cookies['csrftoken']
+        # return logged-in client
+        return self.client
 
     def tearDown(self):
         self.client.close()

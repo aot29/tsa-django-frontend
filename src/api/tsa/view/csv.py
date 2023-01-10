@@ -11,6 +11,7 @@ from tsa.query.Query import Query
 from tsa.view.TSAView import TSAView
 from tsa.view.decorators import require_authentication, require_permission
 
+
 class CsvView(TSAView):
     """
     View for CSV representation of query results.
@@ -46,7 +47,7 @@ class CsvView(TSAView):
             )
 
             # required by Excel!!!
-            writer = csv.writer(response, delimiter = ';')
+            writer = csv.writer(response, delimiter=';')
 
             if self._params_empty(params):
                 # return empty form
