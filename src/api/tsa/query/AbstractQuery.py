@@ -346,7 +346,7 @@ class AbstractQuery(ABC):
             species_full = list(q_set.values())
             if len(species_full) > 0:
                 if self.language == 'english':
-                    result.species_full = species_full[0]['english_name']
+                    result.species_full = species_full[0]['english_name'].capitalize()
                 else:
                     result.species_full = species_full[0]['deutscher_name']
         return page_obj
