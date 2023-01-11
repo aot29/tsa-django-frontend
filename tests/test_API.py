@@ -2,6 +2,7 @@
 import requests
 import unittest
 from os import path
+import json
 
 
 class test_API(unittest.TestCase):
@@ -37,6 +38,15 @@ class test_API(unittest.TestCase):
 
         # return logged-in client
         return self.client
+
+    def _get_attributes(self):
+        """Get the full list of attributes for recordings
+        Returns: Python list
+        """
+        resp = self.client.get(path.join(
+                test_API.API_URL, "search/field_list.json"))
+        json_obj = json.loads(resp.text)
+        return list(json_obj)
 
     def tearDown(self):
         self.client.close()

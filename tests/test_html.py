@@ -65,5 +65,41 @@ class test_download(test_API):
         map_el = soup.find(id="map")
         self.assertTrue(map_el, "Unexpected API response %s" % resp.text)
 
+    def test05(self):
+        """Test the details view for a single entry"""
+        client = self._login('guest', 'guest')
+        uid = "FRA:Accipiter_nisus_PF03631"
+        resp = client.get(path.join(
+                test_API.API_URL,
+                "search/showdetails.html?unique_identifier=%s" % uid))
+        soup = BeautifulSoup(resp.content, "html.parser")
+
+        # check unique id is present
+        self.assertEqual(
+            uid, soup.find(id="unique_identifier").get_text().strip(),
+            "Unexpected API response %s" % resp.text)
+
+        # check species name is present
+        title = soup.find(id="species_full").get_text().strip()
+        self.assertTrue(
+            'Sperber' in title and 'Accipiter nisus' in title,
+            "Unexpected API response %s" % resp.text)
+
+        # check some attributes
+        all_attributes = self._get_attributes()
+
+        count = 0
+        for attribute in all_attributes:
+            tag = soup.select('[i18n-key="%s"]' % attribute)
+            if tag and len(tag) > 0:
+                tag_value = tag[0].get_text().strip()
+                if tag_value:
+                    count += 1
+
+        self.assertTrue(
+            count > 0,
+            "Unexpected API response %s" % resp.text)
+
+
     def tearDown(self):
         super().tearDown()

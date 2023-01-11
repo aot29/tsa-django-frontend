@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import logging
+# import logging
 from search_api.models import Main
 from tsa.query.AbstractQuery import AbstractQuery
 from django.db.models import Q
@@ -12,9 +12,11 @@ class Query(AbstractQuery):
     Any field in the Main model can be queried.
 
     Returns
-    * If results found: A Django QuerySet of recordings metadata with all the fields in the Main model.
+    * If results found: A Django QuerySet of recordings metadata
+        with all the fields in the Main model.
     * If no results found: None
     """
+
     def __init__(self, request):
         self.request = request
 
@@ -52,7 +54,6 @@ class Query(AbstractQuery):
             q_set = self._set_short_mp3(q_set)
         return q_set
 
-
     def _set_order(self):
         # the requested order (default by species)
         if 'order_by' in self.params:
@@ -63,7 +64,7 @@ class Query(AbstractQuery):
         # the requested sorting direction
         if 'sort' in self.params:
             sorts = self.params['sort'].split('|')
-            for i,sort in enumerate(sorts):
+            for i, sort in enumerate(sorts):
                 if sort == 'desc':
                     self.order[i] = '-' + self.order[i]
 
@@ -81,7 +82,8 @@ class DetailsQuery(Query):
     A Query for detail views.
 
     Returns
-    * If results found: A Django QuerySet containing recording metadata with all the fields in the Main model.
+    * If results found: A Django QuerySet containing recording metadata
+        with all the fields in the Main model.
     * If no results found: None
     """
 
@@ -113,9 +115,11 @@ class MapQuery(Query):
     A Query for search results map view. Filters out results with no coordinates.
 
     Returns
-    * If results found: A Django QuerySet containing recording metadata with all the fields in the Main model.
+    * If results found: A Django QuerySet containing recording metadata
+        with all the fields in the Main model.
     * If no results found: None
     """
+
     def __init__(self, request):
         super().__init__(request)
 
@@ -145,7 +149,8 @@ class PagedQuery(Query):
     A Query for paged views.
 
     Returns
-    * If results found: A Django Paginator of recordings metadata with all the fields in the Main model.
+    * If results found: A Django Paginator of recordings metadata
+        with all the fields in the Main model.
     * If no results found: None
     """
 
@@ -189,7 +194,7 @@ class PagedQuery(Query):
         page_obj.end_index = page_obj.end_index()
 
         # add links to next and previous items to each item
-        for i,result in enumerate(page_obj):
+        for i, result in enumerate(page_obj):
             if i != 0:
                 result.prev_result = page_obj[i-1].unique_identifier
             if i < len(page_obj)-1:

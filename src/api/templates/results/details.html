@@ -11,7 +11,7 @@
 
         <!-- unique id -->
         <div class="row">
-            <div class="col-12">
+            <div class="col-12" id="unique_identifier">
                 <b>{{result.unique_identifier}}</b>
             </div>
         </div>
@@ -21,7 +21,7 @@
             <div class="col-12">
                 {%if result.species_full %}
                 <!-- Common name and latin name -->
-                    <h1>{{result.species_full}}
+                    <h1 id="species_full">{{result.species_full}}
                     <span class="species">(
                     {% if result.subspecies %}
                         {{result.species}} {{result.subspecies}}
@@ -31,7 +31,7 @@
                     )</span></h1>
                 {%else%}
                 <!-- Latin name only -->
-                    <h1>
+                    <h1 id="species_full">
                     <span class="species">
                     {% if result.subspecies %}
                         {{result.species}} {{result.subspecies}}

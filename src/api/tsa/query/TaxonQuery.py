@@ -1,17 +1,17 @@
 # -*- coding: utf-8 -*-
-import logging
+# import logging
 from search_api.models import System
-from django.db.models import Q
+
 
 class TaxonQuery():
     """
     Query the System table.
-    
+
     Returns
     * If results found: A QuerySet of the children taxa of the requested taxon.
     * If no results found: An empty QuerySet
-
     """
+
     def __init__(self, request):
         self.request = request
         # query parameters
@@ -20,7 +20,7 @@ class TaxonQuery():
     def run(self):
         """Fetch results from database."""
 
-        # get children of most specific taxon passed in params
+        # get CHILDREN of most specific taxon passed in params
         if 'genus' in self.params:
             results = self._get_species(self.params['genus'])
         elif 'familia' in self.params:
@@ -32,7 +32,7 @@ class TaxonQuery():
         else:
             # no taxon param passed, return all classes
             results = self._get_class()
-            
+
         return results
 
     def _count(self, level, name):
@@ -44,82 +44,90 @@ class TaxonQuery():
         name is the name of a taxon, e.g. "Actinopterygii"
         """
         from django.db import connection
-        # make a sql query template for the query, 
+        # make a sql query template for the query,
         # convert "level" parameter to fields in "system" model
         # do not use string replacement here, to prevent sql injection.
         query_level_tpl = {
-            'class': "system.klasse=%(name)s", 
-            'ordo': "system.ordo=%(name)s", 
-            'familia': "system.familia=%(name)s",  
-            'genus': "system.genus=%(name)s", 
+            'class': "system.klasse=%(name)s",
+            'ordo': "system.ordo=%(name)s",
+            'familia': "system.familia=%(name)s",
+            'genus': "system.genus=%(name)s",
             'species': "system.artname=%(name)s"
         }
-        if level not in query_level_tpl.keys(): raise Exception('unknown taxon level')
+        if level not in query_level_tpl.keys():
+            raise Exception('unknown taxon level')
 
         # constrain results to allowed recording types
         if 'internal_material' not in self.request.user.get_all_permissions():
-            query_tpl = "select count(main.unique_identifier) from system,main where main.species=system.artname and %s and main.recording_type in ('w', 'z')" % query_level_tpl[level]
+            query_tpl = """select count(main.unique_identifier)
+                from system, main
+                where main.species=system.artname
+                and %s and main.recording_type in ('w', 'z')""" % query_level_tpl[level]
         else:
-            query_tpl = "select count(main.unique_identifier) from system,main where main.species=system.artname and %s" % query_level_tpl[level]
+            query_tpl = """select count(main.unique_identifier)
+                from system,main
+                where main.species=system.artname and %s""" % query_level_tpl[level]
 
         with connection.cursor() as cursor:
-            cursor.execute(query_tpl, {'name': name})
+            cursor.execute(query_tpl, {'name': name})  # using named parameters for safety
             row = cursor.fetchone()
         return row[0]
-        
+
     def _get_class(self):
         """Return classes in system table"""
-        vals = System.objects.filter(klasse__isnull=False).values('klasse').distinct().order_by('klasse')
+        vals = System.objects\
+            .filter(klasse__isnull=False)\
+            .values('klasse').distinct().order_by('klasse')
         for taxon in vals:
             taxon['count'] = self._count("class", taxon['klasse'])
-            
-        results =   {taxon['klasse']:{
+
+        results = {taxon['klasse']: {
                         'children': None,
                         'count': taxon['count']
-                    } for taxon in vals}
+                  } for taxon in vals}
         return results
 
     def _get_ordo(self, class_name):
         """
         Return from 'system' table
-        * all classes and 
-        * orders in this class 
+        * all classes and
+        * orders in this class
         """
         tree = self._get_class()
         vals = System.objects\
-                .filter(klasse=class_name, ordo__isnull=False)\
-                .values('ordo', 'ordnung_dt_field')\
-                .distinct().order_by('ordo')
+            .filter(klasse=class_name, ordo__isnull=False)\
+            .values('ordo', 'ordnung_dt_field')\
+            .distinct().order_by('ordo')
         for taxon in vals:
             taxon['count'] = self._count("ordo", taxon['ordo'])
-        results =   {
-                        taxon['ordo']:{
-                            'children': None, 
+        results = {
+                        taxon['ordo']: {
+                            'children': None,
                             'de': taxon['ordnung_dt_field'],
                             'count': taxon['count']
-                        } 
+                        }
                         for taxon in vals
                     }
         tree[class_name]['children'] = results
         return tree
 
-    def _get_familia(self, order_name):      
+    def _get_familia(self, order_name):
         """Return families in this order in system table"""
         class_name = self.params['class']
         tree = self._get_ordo(class_name)
         vals = System.objects\
-                .filter(ordo=order_name, familia__isnull=False)\
-                .values('familia', 'familie_dt_field', 'familia_en')\
-                .distinct().order_by('familia')
+            .filter(ordo=order_name, familia__isnull=False)\
+            .values('familia', 'familie_dt_field', 'familia_en')\
+            .distinct().order_by('familia')
         for taxon in vals:
             taxon['count'] = self._count("familia", taxon['familia'])
-        results =   {
-                        taxon['familia']:{
-                            'children': None, 
+        results = {
+                        taxon['familia']: {
+                            'children': None,
                             'de': taxon['familie_dt_field'],
                             'en': taxon['familia_en'],
                             'count': taxon['count']
-                        } 
+                        }
                         for taxon in vals
                     }
         tree[class_name]['children'][order_name]['children'] = results
@@ -131,13 +139,13 @@ class TaxonQuery():
         order_name = self.params['ordo']
         tree = self._get_familia(order_name)
         vals = System.objects\
-                .filter(familia=family_name, genus__isnull=False)\
-                .values('genus')\
-                .distinct().order_by('genus')
+            .filter(familia=family_name, genus__isnull=False)\
+            .values('genus')\
+            .distinct().order_by('genus')
         for taxon in vals:
             taxon['count'] = self._count("genus", taxon['genus'])
         results = {
-                taxon['genus']:{
+                taxon['genus']: {
                     'children': None,
                     'count': taxon['count']
                 } for taxon in vals}
@@ -145,25 +153,25 @@ class TaxonQuery():
         return tree
 
     def _get_species(self, genus_name):
-        """Return all species in this genus in system table"""        
+        """Return all species in this genus in system table"""
         class_name = self.params['class']
         order_name = self.params['ordo']
         family_name = self.params['familia']
         tree = self._get_genus(family_name)
         vals = System.objects\
-                .filter(genus=genus_name, species__isnull=False)\
-                .values('species', 'deutscher_name', 'english_name')\
-                .distinct().order_by('species')
+            .filter(genus=genus_name, species__isnull=False)\
+            .values('species', 'deutscher_name', 'english_name')\
+            .distinct().order_by('species')
         for taxon in vals:
             taxon['count'] = self._count("species", "%s %s" % (genus_name, taxon['species']))
-        results =   {
-                        "%s %s" % (genus_name, taxon['species']):{
-                            'children': None, 
-                            'de': taxon['deutscher_name'],
-                            'en': taxon['english_name'],
-                            'count': taxon['count']
-                        } 
-                        for taxon in vals
+        results = {
+                    "%s %s" % (genus_name, taxon['species']): {
+                        'children': None,
+                        'de': taxon['deutscher_name'],
+                        'en': taxon['english_name'],
+                        'count': taxon['count']
                     }
+                    for taxon in vals
+                }
         tree[class_name]['children'][order_name]['children'][family_name]['children'][genus_name]['children'] = results
         return tree

@@ -340,10 +340,9 @@ class AbstractQuery(ABC):
         either 'deutscher_name' or 'english_name'.
         """
         for result in page_obj:
-            q_set = System.objects.filter(
-                               artname=result.species
-                         )
+            q_set = System.objects.filter(artname=result.species)
             species_full = list(q_set.values())
+
             if len(species_full) > 0:
                 if self.language == 'english':
                     result.species_full = species_full[0]['english_name'].capitalize()

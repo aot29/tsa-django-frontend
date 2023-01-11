@@ -324,7 +324,7 @@ label[disabled="true"] {
     text-align: right;
 }
 
-.results-wrapper td.species {
+.results-wrapper .species a {
     font-style: italic;
     white-space: nowrap;
     text-align: left;
@@ -344,6 +344,7 @@ label[disabled="true"] {
 }
 h1 .species {
     font-size: 70%;
+    font-style: italic;
 }
 .results-wrapper .date {
     white-space: nowrap;

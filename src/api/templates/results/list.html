@@ -86,8 +86,8 @@
                         {% endif %}
                     </td>
                     <!-- SPECIES (always second column) -->
-                      <td class="species">
-                          <a href="/search/query.html?species={{result.species}}&requested={{requested|join:','}}"><span class="species">{{result.species}}</span></a><br/>
+                      <td>
+                          <span class="species"><a href="/search/query.html?species={{result.species}}&requested={{requested|join:','}}">{{result.species}}</a></span><br/>
                           {%if result.species_full%}
                               ({{result.species_full}})
                           {%endif%}
