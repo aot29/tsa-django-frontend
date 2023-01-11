@@ -85,9 +85,8 @@ class test_download(test_API):
             'Sperber' in title and 'Accipiter nisus' in title,
             "Unexpected API response %s" % resp.text)
 
-        # check some attributes
+        # check at least some attributes have a value
         all_attributes = self._get_attributes()
-
         count = 0
         for attribute in all_attributes:
             tag = soup.select('[i18n-key="%s"]' % attribute)
@@ -99,7 +98,6 @@ class test_download(test_API):
         self.assertTrue(
             count > 0,
             "Unexpected API response %s" % resp.text)
-
 
     def tearDown(self):
         super().tearDown()
