@@ -270,21 +270,26 @@
                 <p>
                     <!-- PLACE -->
                     <span class="details_header" i18n-key="place">Place</span>
-                    {% if result.scenic_area %}
-                        {{result.scenic_area}}
-                    {% endif %}
-                    {% if result.locality %}
-                        {{result.locality}},
-                    {% endif %}
-                    {% if result.administrative_area %}
-                        {{result.administrative_area}},
-                    {% endif %}
-                    {% if result.state %}
-                        {{result.state}},
-                    {% endif %}
-                    {% if result.country_full %}
-                        {{result.country_full}}
-                    {% endif %}
+                    <script>
+                        var place = [];
+                        <!-- output locality or administrative area (not both)-->
+                        {% if result.locality %}
+                            place.push('<a href="/search/query.html?locality={{result.locality}}&requested={{requested|join:','}}">{{result.locality}}</a>');
+                        {% elif result.administrative_area %}
+                            place.push('<a href="/search/query.html?administrative_area={{result.administrative_area}}&requested={{requested|join:','}}">{{result.administrative_area}}</a>');
+                        {% endif %}
+                        <!-- STATE -->
+                        {% if result.state %}
+                            place.push('<a href="/search/query.html?state={{result.state}}&requested={{requested|join:','}}">{{result.state}}</a>');
+                        {% endif %}
+                        <!-- COUNTRY -->
+                        {% if result.country_full %}
+                            if ('{{result.country_full}}'.trim() != '')
+                                place.push('<a href="/search/query.html?country={{result.country_full}}&requested={{requested|join:','}}">{{result.country_full}}</a>');
+                        {% endif %}
+
+                        document.write(place.join(', '));
+                    </script>
                 </p><p>
                     <!-- MAP -->
                     {% if result.longitude and result.latitude %}

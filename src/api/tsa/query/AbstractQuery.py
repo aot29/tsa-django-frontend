@@ -359,7 +359,7 @@ class AbstractQuery(ABC):
         either 'bundesland' or 'country'.
         """
         for result in results:
-            if not result.country:
+            if result.country == '':
                 continue
             q_set = Laender.objects.filter(
                                iso_two_chars=result.country
