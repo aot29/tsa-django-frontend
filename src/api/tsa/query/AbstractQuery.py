@@ -345,9 +345,11 @@ class AbstractQuery(ABC):
 
             if len(species_full) > 0:
                 if self.language == 'english':
-                    result.species_full = species_full[0]['english_name'].capitalize()
+                    if species_full[0]['english_name']:
+                        result.species_full = species_full[0]['english_name'].capitalize()
                 else:
-                    result.species_full = species_full[0]['deutscher_name']
+                    if species_full[0]['deutscher_name']:
+                        result.species_full = species_full[0]['deutscher_name']
         return page_obj
 
     def _set_country(self, results):
@@ -356,8 +358,9 @@ class AbstractQuery(ABC):
         Get the country name from table Laender,
         either 'bundesland' or 'country'.
         """
-
         for result in results:
+            if not result.country:
+                continue
             q_set = Laender.objects.filter(
                                iso_two_chars=result.country
                          ).values_list('bundesland', flat=True)
