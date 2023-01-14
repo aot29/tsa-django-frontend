@@ -131,8 +131,17 @@ function check_param(key, value) {
 function fill_form_field(el, value) {
     if (el && el.length > 0 && el.get(0).nodeName == 'INPUT') {
         var el_type = el.get(0).type
-        // text inputs
-        if ( el_type == 'search' || el_type == 'text' || el_type == 'hidden' )
+
+        // special treatment for date slider
+        if (el.get(0).name == 'from_year') {
+            document.getElementById('fromSlider').value = value
+        }
+        if (el.get(0).name == 'to_year') {
+            document.getElementById('toSlider').value = value
+        }
+
+        // text, hidden, etc. inputs
+        if ( el_type == 'search' || el_type == 'text' || el_type == 'hidden' || el_type == 'number')
             el.val(value);
         // checkboxes
         else if ( el_type == 'checkbox')
