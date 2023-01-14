@@ -25,9 +25,7 @@ function getSortParam() {
 
 /** add onclick events and arrows to the results table */
 document.addEventListener("DOMContentLoaded", () => {
-    if ( $('#results_table')) {
-        var url = new URL(window.location);
-
+    if ( document.getElementById('results_table')) {
         // get the 'order' param
         var orders = getOrderParam();
 
@@ -58,7 +56,12 @@ document.addEventListener("DOMContentLoaded", () => {
             var arrow = `<i class="fa ${arrow_fas}" aria-hidden="true"></i>`;
             $(`#th_${order}`).html($(`#th_${order}`).html() + '&nbsp;' + arrow);
         }
+
+        // store last search params in local storage
+        var url = new URL(window.location);
+        localStorage.setItem("last_search_params", url.searchParams);
     }
+
 });
 
 /**

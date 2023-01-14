@@ -181,7 +181,22 @@ function get_collapsible(el, counter = 0) {
 /* "Edit last search" button */
 
 /** enable "edit last search" button */
+/** enable "edit last search" button */
 document.addEventListener("DOMContentLoaded", () => {
+    var url = get_search_url();
+    var keys = Array.from( url.searchParams.keys() );
+    if (keys.includes('edit_search')) return; // editing a search already
+
+    var edit_el = document.getElementById('edit_last_search');
+    if (edit_el) {
+        var last_search_params = localStorage.getItem('last_search_params');
+        if (last_search_params) {
+            $('#edit_last_search').removeClass('disabled');
+        }
+    }
+});
+
+/* document.addEventListener("DOMContentLoaded", () => {
     if ( $('#edit_last_search') ) {
         var url = get_search_url();
 
@@ -196,6 +211,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 });
+*/
 
 /** get the URL of the search coresponding to this page, which is different
 depending on whether this page is a results list or a details view.
@@ -214,8 +230,13 @@ function get_search_url() {
 
 /** add edit_search=true GET parameter to search parameters, reload */
 function edit_search() {
-    var url = get_search_url();
-    url.searchParams.set('edit_search', true);
-    url.searchParams.set('language', locale);
-    document.location.href = url.href;
+//    url.searchParams.set('edit_search', true);
+//    url.searchParams.set('language', locale);
+    var last_search_params = localStorage.getItem('last_search_params');
+    document.location.href = `/search/query.html?${last_search_params}&edit_search=true`;
+}
+
+function new_search() {
+    localStorage.removeItem('last_search_params');
+    document.location.href = '/search/query.html';
 }

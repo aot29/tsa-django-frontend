@@ -340,11 +340,15 @@
         <div class="col-2 text-right">
         </div>
         <div class="col-8 text-center">
-            {% if referer_search %}
-                <a href="/search/query.html?{{ referer_search }}">
-                    <span i18n-key="back_to_list">Back to results list</span>
-                </a>
-            {% endif %}
+            <script>
+                var last_search_params = localStorage.getItem('last_search_params');
+                if (last_search_params) {
+                    var url = `/search/query.html?${last_search_params}`;
+                    document.write(
+                        `<a href="${url}"><span i18n-key="back_to_list">Back to results list</span></a>`
+                    );
+                }
+            </script>
         </div>
         <div class="col-2 text-left">
         </div>
