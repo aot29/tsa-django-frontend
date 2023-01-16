@@ -23,7 +23,6 @@ function getSortParam() {
     return sort;
 }
 
-/** add onclick events and arrows to the results table */
 document.addEventListener("DOMContentLoaded", () => {
     if ( document.getElementById('results_table')) {
         // get the 'order' param
@@ -60,8 +59,11 @@ document.addEventListener("DOMContentLoaded", () => {
         // store last search params in local storage
         var url = new URL(window.location);
         localStorage.setItem("last_search_params", url.searchParams);
-    }
 
+        // store unique id's of current results page in local storage
+        // id's are collected in list.html template
+        localStorage.setItem("page_result_ids", page_result_ids);
+    }
 });
 
 /**

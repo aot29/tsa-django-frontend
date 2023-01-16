@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# import logging
+import logging
 from search_api.models import Main
 from tsa.query.AbstractQuery import AbstractQuery
 from django.db.models import Q
@@ -96,6 +96,7 @@ class DetailsQuery(Query):
         Fetch results from database.
         """
         self._register_all_filters()
+
         page_obj = None
         # make sure at least one param was set
         # so as not to return the whole database

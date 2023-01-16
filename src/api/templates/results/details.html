@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block content %}
-<div class="container details-wrapper">
+<div class="container details-wrapper" id="details">
     <!-- PLAYER -->
     {% include "results/player.html" %}
 
@@ -335,22 +335,13 @@
         </div>
     </div>
     <p>&nbsp;</p>
-    <!-- prev/back/next buttons -->
+    <!-- prev/back/next buttons (see details.js)-->
     <div class="row">
-        <div class="col-2 text-right">
+        <div class="col-2 text-right" id="prev">
         </div>
-        <div class="col-8 text-center">
-            <script>
-                var last_search_params = localStorage.getItem('last_search_params');
-                if (last_search_params) {
-                    var url = `/search/query.html?${last_search_params}`;
-                    document.write(
-                        `<a href="${url}"><span i18n-key="back_to_list">Back to results list</span></a>`
-                    );
-                }
-            </script>
+        <div class="col-8 text-center" id="back_to_search">
         </div>
-        <div class="col-2 text-left">
+        <div class="col-2 text-left" id="next">
         </div>
     </div>
 

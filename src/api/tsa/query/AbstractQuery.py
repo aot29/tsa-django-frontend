@@ -43,6 +43,8 @@ class AbstractQuery(ABC):
             # licenses are combined with OR
             elif param_name == 'usage_permission':
                 self._register_license_filter()
+            elif param_name == 'unique_identifier':
+                self._register_unique_identifier_filter()
             # remaining filters look for fields in Main table
             else:
                 self._register_filter(param_name)
@@ -322,6 +324,11 @@ class AbstractQuery(ABC):
         ).values_list('artname', flat=True)
         # register a new filter with the resolved species name
         self.filters &= Q(species=q_set[0])
+
+    def _register_unique_identifier_filter(self):
+        if 'unique_identifier' in self.params and self.params['unique_identifier'] and self.params['unique_identifier']!='null':
+            self.filters &= Q(unique_identifier__icontains=self.params['unique_identifier'])
+
 
     def _register_filter(self, param_name):
         """

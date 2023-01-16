@@ -4,6 +4,15 @@
 {% load split_string %}
 
 {% block content %}
+<script>
+    // store unique id's of current results page
+    // these will be read in results_table.js
+    var page_result_ids = [];
+    {% for result in results %}
+        page_result_ids.push("{{result.unique_identifier}}");
+    {% endfor %}
+</script>
+
 <!-- RESULT TAGS -->
 <div class="container">
     <div class="row">

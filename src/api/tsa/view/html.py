@@ -96,14 +96,13 @@ class DetailsView(TSAView):
         * If found: JSON of recording metadata with all the fields in the Main model.
         * If no unique_id is given: returns {"error": "'unique_id'"}
         """
+
         context = self._prepare_context(request)
         try:
-            # put GET parameters in a dict
-            params = dict(request.GET.items())
-
             # pass the parameters to a query handler object, run the query
             query = DetailsQuery(request)
             results = query.run()
+
             # serialize the results as HTML
             if results:
                 # return results HTML
