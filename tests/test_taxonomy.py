@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import requests
 from os import path
-import logging
+# import logging
 from tests.test_API import test_API
 import json
 
@@ -54,7 +54,7 @@ class test_taxonomy(test_API):
             json_obj['Aves']['count'] > 0,
             "Unexpected API response %s" % resp.text)
 
-    def test02(self):
+    def test03(self):
         """
         Get the taxonomy tree for ordo 'Accipitriformes'
         The expected result is:
@@ -83,7 +83,7 @@ class test_taxonomy(test_API):
             json_obj['Aves']['children']['Accipitriformes']['count'] > 0,
             "Unexpected API response %s" % resp.text)
 
-    def test03(self):
+    def test04(self):
         """
         Get the taxonomy tree for family 'Accipitridae'
         The expected result is:
@@ -110,15 +110,19 @@ class test_taxonomy(test_API):
 
         # check that the family Accipitridae has children
         self.assertTrue(
-            len(json_obj['Aves']['children']['Accipitriformes']['children']['Accipitridae']['children']) > 0,
+            len(
+                json_obj['Aves']['children']
+                ['Accipitriformes']['children']['Accipitridae']['children']
+            ) > 0,
             "Unexpected API response %s" % resp.text)
 
         # check that the family Accipitridae has a count
         self.assertTrue(
-            json_obj['Aves']['children']['Accipitriformes']['children']['Accipitridae']['count'] > 0,
+            json_obj['Aves']['children']
+            ['Accipitriformes']['children']['Accipitridae']['count'] > 0,
             "Unexpected API response %s" % resp.text)
 
-    def test04(self):
+    def test05(self):
         """
         Get the taxonomy tree for genus 'Accipiter'
         The expected result is:
@@ -151,12 +155,17 @@ class test_taxonomy(test_API):
 
         # check that the genus Accipiter has children
         self.assertTrue(
-            len(json_obj['Aves']['children']['Accipitriformes']['children']['Accipitridae']['children']['Accipiter']['children']) > 0,
+            len(
+                json_obj['Aves']['children']
+                ['Accipitriformes']['children']
+                ['Accipitridae']['children']['Accipiter']['children']) > 0,
             "Unexpected API response %s" % resp.text)
 
         # check that the genus Accipiter has a count
         self.assertTrue(
-            json_obj['Aves']['children']['Accipitriformes']['children']['Accipitridae']['children']['Accipiter']['count'] > 0,
+            json_obj['Aves']['children']
+            ['Accipitriformes']['children']
+            ['Accipitridae']['children']['Accipiter']['count'] > 0,
             "Unexpected API response %s" % resp.text)
 
     def tearDown(self):
