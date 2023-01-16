@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import logging
+# import logging
 import os
 from os.path import exists, getsize
 from abc import ABC, abstractmethod
@@ -15,6 +15,7 @@ class AbstractMediaResolver(ABC):
         """Abstract class method"""
         raise NotImplementedError
 
+
 class TapeLabelResolver(AbstractMediaResolver):
     """Get file path to tape label pdf file"""
     PATH = "/wavdata/tapes/Bandzettel/"
@@ -26,22 +27,23 @@ class TapeLabelResolver(AbstractMediaResolver):
         return full_path, download_filename, download_length
         or None,None,None if the file doesn't exist'
         """
-        
+
         tape_id = result.tape_identifier
         tape_nr = result.tape_number
         download_filename = "%s%s.pdf" % (tape_id, str(tape_nr).rjust(4, '0'))
         full_path = "%s%s" % (TapeLabelResolver.PATH, download_filename)
-        
+
         # check that the file exists on the server
-        if not exists(full_path): 
+        if not exists(full_path):
             return None, None, None
         else:
             download_length = getsize(full_path)
             return full_path, download_filename, download_length
 
+
 class FileResolver(AbstractMediaResolver):
     """
-    Get the file path to the full-size media files on the server, 
+    Get the file path to the full-size media files on the server,
     for download through a view.
     Check view permissions in the view first.
     see search_api/tsa/download/views_audio.py
@@ -56,15 +58,15 @@ class FileResolver(AbstractMediaResolver):
 
         # map collection names in main table to paths in /wavdata
         collections = {
-            'FAB': 'recordings_Faber', 'FRA': 'recordings_Franke', 
-            'J_Orn': 'recordings_J_Orn', 
-            'SUB': 'recordings_Schubert', 'SSC': 'soundscapes', 
+            'FAB': 'recordings_Faber', 'FRA': 'recordings_Franke',
+            'J_Orn': 'recordings_J_Orn',
+            'SUB': 'recordings_Schubert', 'SSC': 'soundscapes',
             'TAP': 'tapes', 'TSA': 'recordings',
             'vibro': 'recordings_vibro', 'VN': 'recordings_Vietnam',
             'SP': 'recordings_Schellack/accessCopies'
         }
 
-        # put together the path to the file        
+        # put together the path to the file
         collection = recording.collection
         # there are a few (currently 3) recordings without a collection
         if recording.collection is None:
@@ -79,7 +81,7 @@ class FileResolver(AbstractMediaResolver):
                         collection, filepath, download_filename
                     )
         # check that the file exists on the server
-        if not exists(full_path): 
+        if not exists(full_path):
             return None, None, None
         else:
             download_length = getsize(full_path)
@@ -89,21 +91,21 @@ class FileResolver(AbstractMediaResolver):
 class PortalShortResolver(AbstractMediaResolver):
     """
     Use the portal API to get the URL of the short MP3 in the media portal.
-    
+
     see: https://code.naturkundemuseum.berlin/Alvaro.Ortiz/tsa_notebooks/-/blob/main/notebooks/MfN-Media-Portal.ipynb
     """
     # the portal API endpoint
     ENDPOINT_URL = 'https://portal.museumfuernaturkunde.berlin/api/v1/graph/'
-    
+
     # query template for the portal API
     QUERY = """
     query search($q: String, $filters: dsQueryFilters, $pagination: dsPagination) {
         dsSearch(q: $q, filters: $filters, pagination: $pagination) {
             count
             documents {
-                key            
+                key
                 title
-                description      
+                description
                 attribution {
                     authors
                     license
@@ -122,7 +124,7 @@ class PortalShortResolver(AbstractMediaResolver):
                 }
                 versions {
                     name
-                    absolute_url      
+                    absolute_url
                     metadata {
                         mimetype
                     }
@@ -131,7 +133,7 @@ class PortalShortResolver(AbstractMediaResolver):
         }
     }
     """
-    
+
     def resolve(result):
         """
         Return absolute URL to file in portal
@@ -141,72 +143,76 @@ class PortalShortResolver(AbstractMediaResolver):
         """
         data = PortalShortResolver._query_collection_id(result.unique_identifier)
         return PortalShortResolver._resolve_portal_url(data)
-    
+
     def _query_collection_id(unique_identifier):
         """
         Gets portal metadata for a recording
         unique_identifier: String unique_identifier of a recording, as in TSA database
         returns JSON object
         """
-        variables = { "filters": { 
+        variables = {"filters": {
             "key_value": [{
                 "key": "features.common.catalogNumber",
                 "value": unique_identifier
             }]
         }}
-        
+
         # read proxy settings from env variable (as may be set in .env)
         if 'HTTP_PROXY' in os.environ and 'HTTPS_PROXY' in os.environ:
             proxies = {
                 'http': os.environ['HTTP_PROXY'],
                 'https': os.environ['HTTPS_PROXY']
             }
-        else: proxies = None
+        else:
+            proxies = None
 
         response = requests.post(
-                        PortalShortResolver.ENDPOINT_URL, 
-                        json = {
-                            'query': PortalShortResolver.QUERY, 
+                        PortalShortResolver.ENDPOINT_URL,
+                        json={
+                            'query': PortalShortResolver.QUERY,
                             'variables': variables},
-                        proxies = proxies
+                        proxies=proxies
                    )
         return response.json()
 
     def _resolve_portal_url(data):
-        """ 
+        """
         Gets the web version of the audio file.
         data: JSON object, obtained from portal API
         returns URL to mp3 file on portal or None
         """
         search_results = data['data']['dsSearch']
 
-        if search_results['count'] == 0: return None
+        if search_results['count'] == 0:
+            return None
         versions = data['data']['dsSearch']['documents'][0]['versions']
         for version in versions:
             if version['name'] == 'web' and 'audio/mpeg' in version['metadata']['mimetype']:
-                 return version['absolute_url']
+                return version['absolute_url']
         return None
 
 
-class LocalShortResolver(AbstractMediaResolver):    
+class LocalShortResolver(AbstractMediaResolver):
 
     def resolve(result):
         """
         Return absolute URL to local file
-        
+
         result: Django model object, as in tsa_data.main
         return: String URL to local MP3 file
         """
-        if not result.filename: return None
+        if not result.filename:
+            return None
 
         # check if local file exists
-        # MP3 folder SHORTS is set in .env 
+        # MP3 folder SHORTS is set in .env
         # and is mounted in docker-compose.yml
-        short_file = '/var/apache/tierstimmenarchiv.de/html/recordings/%s_short.mp3' % result.filename
-        if not exists(short_file): return None
+        short_file = '/var/apache/tierstimmenarchiv.de/html/recordings/%s_short.mp3'\
+            % result.filename
+        if not exists(short_file):
+            return None
 
         # return the (absolute) url of the file
         short_url_tpl = 'https://www.tierstimmenarchiv.de/recordings/%s_short.mp3'
         short_url = short_url_tpl % result.filename
         return short_url
-        
