@@ -12,8 +12,9 @@ import hashlib
 import logging
 import traceback
 
+
 class TSAUser(User):
-    """Proxy model for django.contrib.auth.models.User, 
+    """Proxy model for django.contrib.auth.models.User,
     with modified has_perm()
     see https://docs.djangoproject.com/en/4.1/topics/db/models/#proxy-models"""
 
@@ -21,7 +22,7 @@ class TSAUser(User):
         """
         Check if logged-in user has a specific permission
         Read permissions from tsa_user_data.user_permissions
-        
+
         perm_name: string permission name as in tsa_user_data.user_permissions
         returns: boolean
         """
@@ -34,7 +35,7 @@ class TSAUser(User):
                 return True
             else:
                 return False
-        except:
+        except Exception:
             logging.error(traceback.print_exc())
             return False
 
@@ -43,7 +44,7 @@ class TSAUser(User):
         Get all permissions of logged-in user.
         Read permissions from tsa_user_data.user_permissions
         To do: read group permissions?
-        
+
         returns: set of strings
         """
         try:
@@ -51,22 +52,26 @@ class TSAUser(User):
             tsa_user = Users.objects.using('user').get(user_name=self.username)
             # get the perms as dict from tsa_user_data.user_rights table
             perms = UserPerms.objects.using('user').filter(user_id=tsa_user.user_id).values()[0]
-            perms = set([key for key,val in perms.items() if key not in ['id', 'user_id'] and val!=0])            
+            perms = set(
+                    [key for key, val in perms.items()
+                     if key not in ['id', 'user_id'] and val != 0]
+                )
             return perms
-        except:
+        except Exception:
             logging.error(traceback.print_exc())
             return False
-        
+
     class Meta:
         """Mark this model as a proxy (of django.contrib.auth.models.User)"""
         proxy = True
-        app_label='tsa'
+        app_label = 'tsa'
 
 
 class TSAGuestBackend(BaseBackend):
     """
     Authenticate the guest user with password guest.
     """
+
     def authenticate(self, request, username=None, password=None):
         login_valid = ('guest' == username)
         pwd_valid = ('guest' == password)
@@ -78,8 +83,8 @@ class TSAGuestBackend(BaseBackend):
                 user = TSAUser(username=username, password=password)
                 user.save()
             return user
-        
-        # login failed           
+
+        # login failed
         return None
 
     def get_user(self, user_id):
@@ -93,6 +98,7 @@ class TSAAuthBackend(BaseBackend):
     """
     Authenticate against the tsa_user_data DB.
     """
+
     def authenticate(self, request, username=None, password=None):
         try:
             # check username/password against tsa_user_data.users
@@ -100,12 +106,13 @@ class TSAAuthBackend(BaseBackend):
             login_valid = (tsa_user.user_name == username)
             hex_password = hashlib.md5(password.encode('utf-8')).hexdigest()
             pwd_valid = (tsa_user.user_pass == hex_password)
-        except:
-            # no user for provided credentials in tsa_user_data.users 
+
+        except Exception:
+            # no user for provided credentials in tsa_user_data.users
             logging.error(traceback.print_exc())
             logging.error('User credentials could not be authenticated')
             return None
-            
+
         if login_valid and pwd_valid:
             # get the corresponding Django User object, or create one
             try:
@@ -115,12 +122,11 @@ class TSAAuthBackend(BaseBackend):
                 user.save()
             return user
 
-        # login failed           
+        # login failed
         return None
-            
+
     def get_user(self, user_id):
         try:
             return TSAUser.objects.get(pk=user_id)
         except User.DoesNotExist:
             return None
-            
