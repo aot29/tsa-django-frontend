@@ -27,15 +27,20 @@
                 <a id="first_page_link" href=""><i class="fas fa-fast-backward"></i></a>
                 <a id="previous_page_link" href=""><i class="fas fa-step-backward"></i></a>
             {% endif %}
-    
+
             <span class="current">
                 <script>
                     var page_num = {{results.number}};
                     var total_pages = {{results.paginator.num_pages}};
                     if (locale == 'deutsch')
                         document.write( `Seite ${page_num} von ${total_pages}` );
-                    else 
+                    else
                         document.write( `Page ${page_num} of ${total_pages}` );
+
+                    // store total number of pages and current page
+                    // for using in next/prev buttons in details view
+                    localStorage.setItem("total_pages", total_pages);
+                    localStorage.setItem("page_num", page_num);
                 </script>
             </span>
 

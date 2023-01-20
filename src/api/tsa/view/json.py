@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 from django.http import JsonResponse
-from tsa.query.Query import Query
+from tsa.query.Query import Query, PagedQuery
 from tsa.view.TSAView import TSAView
 from tsa.view.decorators import require_authentication, require_permission
 
 import logging
 logging.basicConfig(level='INFO')
-
+from django.forms.models import model_to_dict
 
 class QueryJsonView(TSAView):
 
@@ -36,16 +36,21 @@ class QueryJsonView(TSAView):
                 return JsonResponse({'Warning': 'no search parameters found'})
 
             # pass the parameters to a query handler object, run the query
-            query = Query(request)
-            results = query.run()
+            if 'page' in params:
+                # page param given, do a paged query
+                query = PagedQuery(request)
+                page_obj = query.run()
+                results_list = []
+                for i, result in enumerate(page_obj.object_list):
+                    results_list.append(model_to_dict(result))
+            else:
+                # no page param, do a simple query, return everything (may be huge!)
+                query = Query(request)
+                results = query.run()
+                results_list = list(results.values())
 
             # serialize the results as JSON
-            # serialize by hand as some attributes (short_url) are not in the model.
-            # calling result.values() would return a dict with only keys from the model
-            if len(results) > 0:
-                results_list = list(results.values())
-                for i, result in enumerate(results_list):
-                    result['short_url'] = results[i].short_url
+            if len(results_list) > 0:
                 return JsonResponse(results_list, safe=False)
             else:
                 return JsonResponse({'Warning': 'empty set'})

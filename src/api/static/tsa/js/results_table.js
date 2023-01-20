@@ -63,6 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // store unique id's of current results page in local storage
         // id's are collected in list.html template
         localStorage.setItem("page_result_ids", page_result_ids);
+
     }
 });
 
