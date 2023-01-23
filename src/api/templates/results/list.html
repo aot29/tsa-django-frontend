@@ -95,12 +95,15 @@
                         {% endif %}
                     </td>
                     <!-- SPECIES (always second column) -->
-                      <td>
-                          <span class="species"><a href="/search/query.html?species={{result.species}}&requested={{requested|join:','}}">{{result.species}}</a></span><br/>
-                          {%if result.species_full%}
-                              ({{result.species_full}})
-                          {%endif%}
-                      </td>
+                    <td class="species">
+                        <a href="/search/query.html?species={{result.species}}&requested={{requested|join:','}}">
+                            {{result.species}}
+                        </a>
+                        <br/>
+                        {%if result.species_full%}
+                            ({{result.species_full}})
+                        {%endif%}
+                    </td>
 
                     {% for field_name in requested %}
                       {% if 'species' == field_name %}
