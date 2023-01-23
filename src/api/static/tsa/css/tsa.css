@@ -517,6 +517,10 @@ td.play {
     color: white;
     text-decoration: underline;
 }
+.details-wrapper button.btn-link {
+    white-space: nowrap;
+}
+
 /* SEARCH MAP */
 #searchMap {
     display: none;

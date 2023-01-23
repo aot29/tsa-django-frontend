@@ -213,7 +213,8 @@ document.addEventListener("DOMContentLoaded", () => {
         // previous result button
         var prev_el = document.getElementById('prev');
         if (page_navigator.has_prev(current_id)) {
-            prev_el.innerHTML = `<button class="btn btn-link" onclick="load_prev_page('${current_id}')"><span i18n-key="previous">&lt; Previous</span></button>`;
+            var prev_label = translations[locale]['previous'];
+            prev_el.innerHTML = `<button class="btn btn-link" onclick="load_prev_page('${current_id}')">&lt; ${prev_label}</button>`;
         }
 
         // link back to search
@@ -221,15 +222,17 @@ document.addEventListener("DOMContentLoaded", () => {
         if (back_el) {
             if (page_navigator.last_search_params) {
                 var url = `/search/query.html?${page_navigator.last_search_params}`;
+                var back_label = translations[locale]['back_to_list'];
                 back_el.innerHTML =
-                    `<a href="${url}" class="btn btn-link"><span i18n-key="back_to_list">Back to results list</span></a>`;
+                    `<a href="${url}" class="btn btn-link">${back_label}</a>`;
             }
         }
 
         // next result button
         var next_el = document.getElementById('next');
         if (page_navigator.has_next(current_id)) {
-            next_el.innerHTML = `<button class="btn btn-link" onclick="load_next_page('${current_id}')"><span i18n-key="previous">Next &gt;</span></button>`;
+            var next_label = translations[locale]['next'];
+            next_el.innerHTML = `<button class="btn btn-link" onclick="load_next_page('${current_id}')">${next_label} &gt;</button>`;
         }
     }
 });
