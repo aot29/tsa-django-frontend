@@ -6,6 +6,7 @@ from search_api.models import Laender, System, Main
 from tsa.media.MediaResolver import\
     PortalShortResolver, LocalShortResolver, FileResolver, TapeLabelResolver
 from abc import ABC, abstractmethod
+import re
 
 
 class AbstractQuery(ABC):
@@ -22,6 +23,7 @@ class AbstractQuery(ABC):
 
         # list all the fields in the Main model
         self.field_list = self._get_field_list()
+        self.field_list.append('tape')
 
         # most filters map to model fields
         # one filter for each model field
@@ -46,6 +48,8 @@ class AbstractQuery(ABC):
                 self._register_license_filter()
             elif param_name == 'unique_identifier':
                 self._register_unique_identifier_filter()
+            elif param_name == 'tape':
+                self._register_tape_filter()
             # remaining filters look for fields in Main table
             else:
                 self._register_filter(param_name)
@@ -343,6 +347,20 @@ class AbstractQuery(ABC):
                 and self.params['unique_identifier']\
                 and self.params['unique_identifier'] != 'null':
             self.filters &= Q(unique_identifier__icontains=self.params['unique_identifier'])
+
+    def _register_tape_filter(self):
+        logging.info('============= 350')
+        if 'tape' in self.params\
+                and self.params['tape']\
+                and self.params['tape'] != 'null':
+            # split tape name into tape identifier and number
+            # e.g. V1987 into ('V', 1987)
+            pattern = re.compile("(\D+)(\d*)") #  noqa
+            match = pattern.match(self.params['tape'])
+            if match and match.groups():
+                self.filters &=\
+                    Q(tape_identifier__iexact=match.groups()[0])\
+                    & Q(tape_number=match.groups()[1])
 
     def _register_filter(self, param_name):
         """

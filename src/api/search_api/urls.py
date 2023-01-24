@@ -11,7 +11,7 @@ from tsa.view.download import DownloadWav, DownloadMp3, DownloadFlac, DownloadLo
 from tsa.view.autocomplete import \
     SpeciesView, CountriesView, StatesView, AreasView, ScenesView, \
     LocalitiesView, RecordistView, EquipmentView, CollectionView, \
-    HabitatsView, SoundTypesView, UidView
+    HabitatsView, SoundTypesView, UidView, TapesView
 from tsa.view.doc import DocView
 
 urlpatterns = [
@@ -45,5 +45,6 @@ urlpatterns = [
     path('uid.json', UidView.as_view()),
     path('habitats.json', HabitatsView.as_view()),
     path('sound_types.json', SoundTypesView.as_view()),
+    path('tapes.json', TapesView.as_view()),
     path('api.doc', DocView.as_view()),
 ]

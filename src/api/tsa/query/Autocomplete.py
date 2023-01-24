@@ -331,3 +331,29 @@ class SoundType(AbstractAutocomplete):
                 .filter(sound_type__icontains=self.params['sound_type'])\
                 .values_list('sound_type', flat=True).distinct()
         return results
+
+
+class Tape(AbstractAutocomplete):
+    def __init__(self, params):
+        # query parameters
+        self.params = params
+
+    def run(self):
+        """Fetch results from database."""
+        results = []
+        # combine tape identifier and tape number for checking length
+        self.params['tape'] = self.params['tape_identifier'] + self.params['tape_number']
+        if self.check('tape'):
+            if not self.params['tape_number']:
+                # only tape identifier has been requested so far
+                results = Main.objects\
+                    .filter(tape_identifier__istartswith=self.params['tape_identifier'])\
+                    .values('tape_identifier', 'tape_number')
+            else:
+                # tape identifier and number requested
+                results = Main.objects\
+                    .filter(
+                        Q(tape_identifier__iexact=self.params['tape_identifier'])
+                        & Q(tape_number__istartswith=self.params['tape_number'])
+                    ).values('tape_identifier', 'tape_number')
+        return results

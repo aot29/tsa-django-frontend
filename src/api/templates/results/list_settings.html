@@ -9,7 +9,9 @@ settings = new Settings();
 settings.load();
 
 {% for key in field_list %}
-  settings.push("{{key}}");
+    {% if key != 'tape_number' %}
+      settings.push("{{key}}");
+    {% endif %}
 {% endfor %}
 settings.sort();
 </script>

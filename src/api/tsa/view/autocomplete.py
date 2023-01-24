@@ -4,7 +4,7 @@ from django.http import JsonResponse
 import tsa.query.Autocomplete as autocomplete
 from tsa.view.TSAView import TSAView
 from tsa.view.decorators import require_authentication, require_permission
-
+import re
 
 class SpeciesView(TSAView):
 
@@ -19,11 +19,16 @@ class SpeciesView(TSAView):
 
         Parameters
         * q: query string
-        * field: 'species' (query latin name) or 'common_name' (query species name in given language)
+        * field: 'species' (query latin name) or 'common_name'
+            (query species name in given language)
         * language: 'english' or 'deutsch'
         Return a JSON list.
-        * When querying for 'species', returns a list of latin names followed by the common name in the requested language, e.g. "Accipiter gentilis (Northern Goshawk)"
-        * When queriying for 'common_name', returns a list og common names in the requested language followed by the latin name in parentheses, e.g. "Northern Goshawk (Accipiter gentilis)"
+        * When querying for 'species', returns a list of latin names
+            followed by the common name in the requested language,
+            e.g. "Accipiter gentilis (Northern Goshawk)"
+        * When queriying for 'common_name', returns a list of common names
+            in the requested language followed by the latin name in parentheses,
+            e.g. "Northern Goshawk (Accipiter gentilis)"
         """
         try:
             # which field is requested by the autocomplete
@@ -382,6 +387,50 @@ class SoundTypesView(TSAView):
             call_list = set(call_list)
 
             return JsonResponse(list(call_list), safe=False)
+
+        except Exception as error:
+            logging.exception(error)
+            return JsonResponse({'Error': str(error)})
+
+
+class TapesView(TSAView):
+    @require_authentication
+    @require_permission('search')
+    def get(self, request):
+        """
+        Search tape identifier and number in the "Main" table of the database
+
+        Example:
+            http://localhost:8000/autocomplete/tapes.json?q=V19
+
+        Return a JSON list.
+        """
+        try:
+            # split tape name into tape identifier and number
+            # e.g. V1987 into ('V', 1987)
+            pattern = re.compile("(\D+)(\d*)") #  noqa
+            match = pattern.match(request.GET['q'])
+
+            if match and match.groups():
+                params = dict({
+                            'tape_identifier': match.groups()[0],
+                            'tape_number': match.groups()[1]
+                        })
+                query = autocomplete.Tape(params)
+                results = query.run()
+
+                tapes = []
+                for result in results:
+                    if 'tape_number' not in result:
+                        tapes.append(result['tape_identifier'])
+                    else:
+                        tapes.append(
+                            '%s%d' % (result['tape_identifier'], result['tape_number'])
+                        )
+                tapes = sorted(set(tapes))
+                return JsonResponse(list(tapes), safe=False)
+            else:
+                return JsonResponse([], safe=False)
 
         except Exception as error:
             logging.exception(error)

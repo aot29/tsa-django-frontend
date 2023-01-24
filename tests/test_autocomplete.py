@@ -16,7 +16,7 @@ class test_autocomplete(test_API):
             'species.json', 'countries.json', 'states.json',
             'areas.json', 'scenes.json', 'localities.json',
             'recordist.json', 'equipment.json', 'collection.json',
-            'uid.json', 'habitats.json', 'sound_types.json'
+            'uid.json', 'habitats.json', 'sound_types.json', 'tapes.json'
         ]
         for json_path in paths:
             resp = requests.get(path.join(test_API.API_URL, "autocomplete", json_path))
@@ -224,6 +224,19 @@ class test_autocomplete(test_API):
         resp = self.client.get(url)
         self.assertTrue(
             "alarm call" in resp.text,
+            "Unexpected API response %s" % resp.text)
+
+    def test17(self):
+        """Test the tapes autocomplete by
+        listing tapes with name containing "Fa_"
+        """
+        self._login('guest', 'guest')
+        url = path.join(
+                test_API.API_URL,
+                "autocomplete/tapes.json?q=Fa_")
+        resp = self.client.get(url)
+        self.assertTrue(
+            "Fa_B4" in resp.text,
             "Unexpected API response %s" % resp.text)
 
     def tearDown(self):

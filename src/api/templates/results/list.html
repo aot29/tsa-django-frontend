@@ -68,7 +68,7 @@
                       <span i18n-key="species">species</span>
                     </th>
                     {% for field_name in requested %}
-                      {% if field_name != 'species' %}
+                      {% if field_name != 'species' and field_name != 'tape_number' %}
                         <th scope="col" class="sortable" id="th_{{field_name}}" style="text-align:center">
                           <span i18n-key="{{field_name}}">{{field_name}}</span>
                         </th>
@@ -238,8 +238,19 @@
                       <!-- NOTES -->
                       {% elif field_name in 'notes' %}
                         <td class="text">
-                          {{result|get_obj_attr:field_name}}
+                          {{result.notes}}
                         </td>
+
+                      <!-- TAPE -->
+                      {% elif field_name in 'tape_identifier' %}
+                        <td class="tag">
+                          <a href="/search/query.html?tape={{result.tape_identifier}}{{result.tape_number}}&language={{language}}&requested={{requested|join:','}}">
+                              {{result.tape_identifier}}{{result.tape_number}}
+                          </a>
+                        </td>
+                      {% elif field_name in 'tape_number' %}
+                          {# do nothing #}
+
 
                       <!-- durations and numbers -->
                       {% elif field_name in 'durationinsec,endtimeinsec,end_position,starttimeinsec,recording_number,recording_time,track,altitude' %}
