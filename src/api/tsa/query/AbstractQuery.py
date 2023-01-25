@@ -340,7 +340,8 @@ class AbstractQuery(ABC):
             Q(**{param_name.lower(): value})
         ).values_list('artname', flat=True)
         # register a new filter with the resolved species name
-        self.filters &= Q(species=q_set[0])
+        if len(q_set) > 0:
+            self.filters &= Q(species=q_set[0])
 
     def _register_unique_identifier_filter(self):
         if 'unique_identifier' in self.params\
@@ -349,7 +350,6 @@ class AbstractQuery(ABC):
             self.filters &= Q(unique_identifier__icontains=self.params['unique_identifier'])
 
     def _register_tape_filter(self):
-        logging.info('============= 350')
         if 'tape' in self.params\
                 and self.params['tape']\
                 and self.params['tape'] != 'null':

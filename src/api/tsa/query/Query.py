@@ -191,8 +191,9 @@ class PagedQuery(Query):
             page_obj = self._set_short_mp3(page_obj)
 
         # indexes for individual results (not pages)
-        page_obj.start_index = page_obj.start_index()
-        page_obj.end_index = page_obj.end_index()
+        if page_obj:
+            page_obj.start_index = page_obj.start_index()
+            page_obj.end_index = page_obj.end_index()
 
         # add links to next and previous items to each item
 #        for i, result in enumerate(page_obj):
