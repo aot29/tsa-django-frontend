@@ -62,7 +62,7 @@ class TaxonQuery():
             query_tpl = """select count(main.unique_identifier)
                 from system, main
                 where main.species=system.artname
-                and %s and main.recording_type in ('w', 'z')""" % query_level_tpl[level]
+                and %s and main.recording_type not in ('c', 'd')""" % query_level_tpl[level]
         else:
             query_tpl = """select count(main.unique_identifier)
                 from system,main

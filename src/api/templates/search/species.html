@@ -3,10 +3,10 @@
 <!--
     <div class="col-10">
         <div>
-            <button class="btn btn-collapse" data-toggle="collapse" 
-                data-target="#collapseSpecies" aria-expanded="true" 
+            <button class="btn btn-collapse" data-toggle="collapse"
+                data-target="#collapseSpecies" aria-expanded="true"
                 aria-controls="collapseSpecies"
-                onClick="return(false)" 
+                onClick="return(false)"
                 accesskey="a">
               <span i18n-key="search_species_name">Search</span>
               <span class="collapse-arrow">&#x25BE;</span>
@@ -51,10 +51,10 @@
                 </div>
             </div>
         </div>
-        <!-- SYTEMATICS Button -->
+        <!-- SYSTEMATICS Button -->
         <div class="col-2  text-center">
             <button class="btn-sm btn-outline-secondary"
-                onClick="initTaxa(); return(false);" 
+                onClick="initTaxa(); return(false);"
                 >
                 <span i18n-key="browse_taxonomy">Browse systematics</span>
             </button>
@@ -72,7 +72,7 @@
                 <label class="btn btn-sm btn-secondary" onClick="initTaxa(show_all=true); return(false);">
                   <input type="radio" name="show" id="show_all" autocomplete="off" />
                       <span i18n-key="show_all_taxa">Show all taxa</span>
-                </label>              
+                </label>
             </div>
 
             <button class="btn-sm btn-light" id="collapse_tree"
@@ -81,7 +81,7 @@
             </button>
         </div>
 
-        <!-- Taxonomy tree -->        
+        <!-- Taxonomy tree -->
         <div class="col-6 text-left" style="border-right: 1px solid #ddd;">
             <label i18n-key="browse_taxonomy">Browse taxonomy</label>
             <div id="tree"></div>
@@ -96,4 +96,3 @@
         </div>
     </div>
 </div>
-

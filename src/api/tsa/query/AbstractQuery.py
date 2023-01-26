@@ -19,7 +19,7 @@ class AbstractQuery(ABC):
     def _register_all_filters(self):
         # constrain results to allowed recording types
         if 'internal_material' not in self.request.user.get_all_permissions():
-            self.filters &= Q(recording_type__in=('w', 'z'))
+            self.filters &= ~Q(recording_type__in=('c', 'd'))
 
         # list all the fields in the Main model
         self.field_list = self._get_field_list()
@@ -186,7 +186,7 @@ class AbstractQuery(ABC):
         query_tpl = """
             select unique(main.species) from system,main
             where main.species=system.artname
-            and %s and main.recording_type in ('w', 'z')""" % query_level_tpl[level]
+            and %s and main.recording_type not in ('c', 'd')""" % query_level_tpl[level]
 
         # params passed as named parameters, so safe
         with connection.cursor() as cursor:

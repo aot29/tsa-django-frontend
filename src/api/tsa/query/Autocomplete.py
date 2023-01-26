@@ -41,7 +41,7 @@ class Species(AbstractAutocomplete):
             filters = Q(species__icontains=self.params['species'])
             # constrain results to allowed recording types
             if 'internal_material' not in self.params['user'].get_all_permissions():
-                filters &= Q(recording_type__in=('w', 'z'))
+                filters &= ~Q(recording_type__in=('c', 'd'))
             resolved_names =\
                 Main.objects.filter(filters).values_list('species', flat=True).distinct()
             # get the german names of species in the db
