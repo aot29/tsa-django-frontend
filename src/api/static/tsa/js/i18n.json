@@ -81,7 +81,7 @@ const translations = {
         "no_coords": "No data with geographical coordinates were found.",
         "server_error": "Server-side error",
         "species": "Species",
-        "details_time": "Time",
+        "time": "Time",
         "author": "Recordist",
         "place": "Place",
         "date": "Date",
