@@ -171,7 +171,7 @@ const translations = {
         "choose_columns": "Please chose which columns to display",
         "back_to_list": "Back to results list",
         "next": "Next",
-        "previous": "Previous",
+        "previous": "Previous"
     },
     "deutsch": {
         "tsa": "Tierstimmenarchiv",
@@ -345,6 +345,6 @@ const translations = {
         "choose_columns": "Bitte wählen Sie aus, welche Spalten angezeigt werden sollen",
         "back_to_list": "Zurück zur Ergebnisliste",
         "next": "Nächtes Ergebnis",
-        "previous": "Vorheriges Ergebnis",
-    },
+        "previous": "Vorheriges Ergebnis"
+    }
 }
