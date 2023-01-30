@@ -23,12 +23,13 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     # redirect to login by default
     path("", include('search_api.urls')),
-    # login and logout are at the root, but are also under /accounts/* as included in django.contrib.auth.urls
+    # login and logout are at the root, but are also under
+    # /accounts/* as included in django.contrib.auth.urls
     path("login/", LoginView.as_view(), name="login"),
     path("logout/", LogoutView.as_view(), name="logout"),
-    path('accounts/', include('django.contrib.auth.urls')), # Django admin login
+    path('accounts/', include('django.contrib.auth.urls')),  # Django admin login
     # the search _api django app. Autocomplete is a module inside of the search_api
     path('search/', include('search_api.urls')),
-    path('autocomplete/', include('search_api.urls')),
+    path('autocomplete/', include('search_api.urls'))
 ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)\
   + static('/docs', document_root='/src/api/static/docs/html/')

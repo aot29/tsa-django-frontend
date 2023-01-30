@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# import logging
+import logging
 import os
 from os.path import exists, getsize
 from abc import ABC, abstractmethod
@@ -55,11 +55,10 @@ class FileResolver(AbstractMediaResolver):
         return full_path, download_filename, download_length
         """
         recording = result[0]
-
         # map collection names in main table to paths in /wavdata
         collections = {
             'FAB': 'recordings_Faber', 'FRA': 'recordings_Franke',
-            'J_Orn': 'recordings_J_Orn',
+            'J_Orn': 'recordings_J_Orn', 'ROS': 'soundscapes',
             'SUB': 'recordings_Schubert', 'SSC': 'soundscapes',
             'TAP': 'tapes', 'TSA': 'recordings',
             'vibro': 'recordings_vibro', 'VN': 'recordings_Vietnam',
@@ -75,7 +74,11 @@ class FileResolver(AbstractMediaResolver):
             raise Exception('Unknown Collection %s' % collection)
         collection = collections[collection]
         filepath = recording.filepath
-        download_filename = '%s.wav' % recording.filename
+
+        if not recording.filename:
+            return None, None, None
+
+        download_filename = '%s.wav' % recording.filename.strip()
         # this is the path as mounted in the container
         full_path = '/wavdata/%s/%s/%s' % (
                         collection, filepath, download_filename

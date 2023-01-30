@@ -13,6 +13,7 @@ from tsa.view.autocomplete import \
     LocalitiesView, RecordistView, EquipmentView, CollectionView, \
     HabitatsView, SoundTypesView, UidView, TapesView
 from tsa.view.doc import DocView
+from django.views.generic import RedirectView
 
 urlpatterns = [
     path('', QueryView.as_view()),
@@ -32,7 +33,7 @@ urlpatterns = [
     path('download.mp3', DownloadMp3.as_view()),
     path('download.flac', DownloadFlac.as_view()),
     path('download.pdf', DownloadPdf.as_view()),
-    # autocomplte
+    # autocomplete
     path('species.json', SpeciesView.as_view()),
     path('countries.json', CountriesView.as_view()),
     path('states.json', StatesView.as_view()),
@@ -47,4 +48,11 @@ urlpatterns = [
     path('sound_types.json', SoundTypesView.as_view()),
     path('tapes.json', TapesView.as_view()),
     path('api.doc', DocView.as_view()),
+    # redirect old URLs to new ones
+    path('webinterface/contents/', RedirectView.as_view(url='/search/query.html')),
+    path('webinterface/contents/index.php', RedirectView.as_view(url='/search/query.html')),
+    path('webinterface/contents/searchtext.php', RedirectView.as_view(url='/search/query.html')),
+    path('webinterface/contents/treebrowser.php', RedirectView.as_view(url='/search/query.html')),
+    path('webinterface/contents/querytext.php', RedirectView.as_view(url='/search/query.html')),
+    path('webinterface/contents/showdetails.php', DetailsView.as_view())
 ]

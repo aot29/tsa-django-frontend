@@ -22,6 +22,9 @@ class Query(AbstractQuery):
 
         # query parameters
         self.params = dict(request.GET.items())
+        # compatibility with legacy version
+        if 'unique_id' in self.params:
+            self.params['unique_identifier'] = self.params['unique_id']
 
         self._set_order()
 
