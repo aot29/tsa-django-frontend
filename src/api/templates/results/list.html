@@ -75,6 +75,13 @@
                       {% endif %}
                     {% endfor %}
                     <th scope="col" id="th_unique_identifier"><span i18n-key="details">Details</span></th>
+                    <!-- Add all to basket button -->
+                    <th scope="col">
+                        <div id="add_all_to_basket" class="btn btn-outline-secondary"
+                            title="add_all_to_basket">
+                            <i class="fa fa-check"></i>
+                        </div>
+                    </th>
                 </tr>
             </thead>
             <tbody>
@@ -244,9 +251,11 @@
                       <!-- TAPE -->
                       {% elif field_name in 'tape_identifier' %}
                         <td class="tag">
-                          <a href="/search/query.html?tape={{result.tape_identifier}}{{result.tape_number}}&language={{language}}&requested={{requested|join:','}}">
-                              {{result.tape_identifier}}{{result.tape_number}}
-                          </a>
+                          {% if result.tape_identifier and result.tape_number %}
+                              <a href="/search/query.html?tape={{result.tape_identifier}}{{result.tape_number}}&language={{language}}&requested={{requested|join:','}}">
+                                  {{result.tape_identifier}}{{result.tape_number}}
+                              </a>
+                          {% endif %}
                         </td>
                       {% elif field_name in 'tape_number' %}
                           {# do nothing #}
@@ -274,12 +283,15 @@
                     {% endfor %}
 
                     <td>
-                    <!-- DETAILS (always last columns) -->
+                    <!-- DETAILS and SELECT for BASKET (always last columns) -->
                         {% if 'view_details' in permissions %}
                         <a href="showdetails.html?unique_identifier={{result.unique_identifier}}&language={{language}}">
                             details...
                         </a>
                         {% endif %}
+                    </td>
+                    <td class="select">
+                        <input type="checkbox" value="{{result.unique_identifier}}" name="basket" title="add_to_basket"></input>
                     </td>
                 </tr>
                 {% endfor %}

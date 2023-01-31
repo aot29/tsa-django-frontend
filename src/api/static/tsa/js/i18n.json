@@ -171,7 +171,9 @@ const translations = {
         "choose_columns": "Please chose which columns to display",
         "back_to_list": "Back to results list",
         "next": "Next",
-        "previous": "Previous"
+        "previous": "Previous",
+        "add_all_to_basket": "Add all to basket",
+        "remove_all_from_basket": "Remove all from basket"
     },
     "deutsch": {
         "tsa": "Tierstimmenarchiv",
@@ -345,6 +347,8 @@ const translations = {
         "choose_columns": "Bitte wählen Sie aus, welche Spalten angezeigt werden sollen",
         "back_to_list": "Zurück zur Ergebnisliste",
         "next": "Nächtes Ergebnis",
-        "previous": "Vorheriges Ergebnis"
+        "previous": "Vorheriges Ergebnis",
+        "add_all_to_basket": "Alles in den Korb legen",
+        "remove_all_from_basket": "Alles aus dem Korb entfernen"
     }
 }
