@@ -205,3 +205,23 @@ class PagedQuery(Query):
 #            if i < len(page_obj)-1:
 #                result.next_result = page_obj[i+1].unique_identifier
         return page_obj
+
+
+class BasketQuery(Query):
+    def __init__(self, request):
+        super().__init__(request)
+
+    def run(self):
+        """
+        request parameter "basket" is a list of unique_identifiers
+        Fetch results from database.
+        """
+        logging.info(self.params['basket'])
+
+        page_obj = None
+        # make sure at least one param was set
+        # so as not to return the whole database
+        if self.filters != Q():
+            # fetch the results
+            page_obj = Main.objects.filter(self.filters)
+        return page_obj

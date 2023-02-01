@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container results-wrapper">
+    <div class="row">
+        <div class="col-1"></div>
+        <div class="col-11">
+            <h1><span i18n-key="basket">Basket</span></h1>
+        </div>
+    </div>
+    <!-- RESULTS TABLE -->
+    <div class="row" id="results_table_row">
+        <table class="table table-hover table-sm" id="results_table" >
+            <thead">
+                <tr class="table_header_tr">
+                    <th scope="col" class="th_player"><span i18n-key="preview">Preview</span></th>
+                    <th scope="col" class="sortable" id="th_species">
+                      <span i18n-key="species">species</span>
+                    </th>
+                    {% for field_name in requested %}
+                      {% if field_name != 'species' and field_name != 'tape_number' %}
+                        <th scope="col" class="sortable" id="th_{{field_name}}" style="text-align:center">
+                          <span i18n-key="{{field_name}}">{{field_name}}</span>
+                        </th>
+                      {% endif %}
+                    {% endfor %}
+                    <th scope="col" id="th_unique_identifier"><span i18n-key="details">Details</span></th>
+                    <th scope="col">
+                        <div id="add_all_to_basket" class="btn btn-outline-secondary"
+                            title="add_all_to_basket">
+                            <i class="fa fa-check"></i>
+                        </div>
+                    </th>
+                </tr>
+            </thead>
+            <!-- BASKET CONTENTS -->
+            <tbody id="basket_content">
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock content %}

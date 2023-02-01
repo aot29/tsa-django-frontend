@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render
 from tsa.query.Query import PagedQuery, DetailsQuery
 from tsa.view.TSAView import TSAView
 from tsa.view.decorators import require_authentication, require_permission

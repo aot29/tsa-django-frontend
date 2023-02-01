@@ -172,10 +172,13 @@ const translations = {
         "back_to_list": "Back to results list",
         "next": "Next",
         "previous": "Previous",
+        "basket": "Contents of basket",
         "add_to_basket": "Add to basket",
         "remove_from_basket": "Remove from basket",
         "add_all_to_basket": "Add all to basket",
-        "remove_all_from_basket": "Remove all from basket"
+        "remove_all_from_basket": "Remove all from basket",
+        "empty_basket": "Basket is empty",
+        "full_basket": "Recordings in basket"
     },
     "deutsch": {
         "tsa": "Tierstimmenarchiv",
@@ -350,9 +353,12 @@ const translations = {
         "back_to_list": "Zurück zur Ergebnisliste",
         "next": "Nächtes Ergebnis",
         "previous": "Vorheriges Ergebnis",
+        "basket": "Korbinhalt",
         "add_to_basket": "In den Korb legen",
         "remove_from_basket": "Aus dem Korb entfernen",
         "add_all_to_basket": "Alles in den Korb legen",
-        "remove_all_from_basket": "Alles aus dem Korb entfernen"
+        "remove_all_from_basket": "Alles aus dem Korb entfernen",
+        "empty_basket": "Der Korb ist leer",
+        "full_basket": "Aufnahmen im Korb"
     }
 }

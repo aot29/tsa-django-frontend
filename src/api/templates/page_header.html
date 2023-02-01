@@ -12,7 +12,7 @@
                         </a>
                     </div>
                 </div>
-                <div class="col-lg-2 col-sm-3 text-left">
+                <div class="col-lg-2 col-sm-2 text-left">
                     <div class="mfn-system-branding-block">
                         <a href="https://www.museumfuernaturkunde.berlin/de/wissenschaft/tierstimmenarchiv">
                             <img src="{% static 'img/tierstimmenarchiv-logo.jpg' %}" alt="Startseite">
@@ -26,13 +26,13 @@
             </div>
 
             <div class="row menu_row">
-                <div class="col-lg-8 col-sm-6"></div>
+                <div class="col-7"></div>
 
                 <!-- SEARCH BUTTON -->
+                <div class="col-1">
                 {% if 'search' in permissions %}
-                <div class="col-md-1 col-sm-2 text-right">
                     <div class="dropdown search_main_menu">
-                        <button class="btn btn-outline-secondary dropdown-toggle"
+                        <button class="btn btn-link dropdown-toggle"
                             type="button" id="searchMenuButton"
                             data-toggle="dropdown"
                             aria-haspopup="true" aria-expanded="false">
@@ -48,11 +48,16 @@
                             </a>
                         </div>
                     </div>
-                </div>
                 {% endif %}
+                </div>
+
+                <!-- BASKET -->
+                <div class="col-1 text-center">
+                    <button class="btn btn-link disabled" id="basket" onclick="open_basket()"><i class="fa fa-shopping-basket"></i></button>
+                </div>
 
                 <!-- LANGUAGE -->
-                <div class="col-md-1 col-sm-2 text-right">
+                <div class="col-1 text-left">
                     <div class="language-switcher">
                         <ul>
                             <li><a id="language_deutsch" class="active" href="#" onclick="setLanguage('deutsch');">de</a></li>
@@ -62,10 +67,9 @@
                 </div>
 
                 <!--USER-->
-                <div class="col-md-1 col-sm-1 text-right">
+                <div class="col-1">
                     {% if authenticated %}
-                    <div class="dropdown main_menu">
-                        <button class="btn btn-link btn-sm dropdown-toggle"
+                        <button class="btn btn-link dropdown-toggle"
                             type="button" id="dropdownUserButton"
                             data-toggle="dropdown"
                             aria-haspopup="true" aria-expanded="false">
@@ -86,16 +90,14 @@
                             <!-- logout -->
                             <a class="dropdown-item" href="/logout"><span i18n-key="logout">Log out</span></a>
                         </div>
-                    </div>
                     {% endif %}
                 </div>
 
                 <!--MENU-->
-                <div class="col-md-1 col-sm-1 text-right">
+                <div class="col-1">
                     {% if authenticated %}
                     {%if 'suggest_data' in permissions or 'user_administration' in permissions %}
-                    <div class="dropdown main_menu">
-                        <button class="btn btn-link btn-sm dropdown-toggle"
+                        <button class="btn btn-link dropdown-toggle"
                             type="button" id="dropdownMenuButton"
                             data-toggle="dropdown"
                             aria-haspopup="true" aria-expanded="false">
@@ -113,12 +115,12 @@
                                 <a class="dropdown-item" href="/accounts"><span i18n-key="user_administration">User administration</span></a>
                             {% endif %}
                         </div>
-                    </div>
                     {% endif %}
                     {% endif %}
                 </div>
-            </div>
 
+                </div>
+            </div>
         </div>
     </div>
 </div>
