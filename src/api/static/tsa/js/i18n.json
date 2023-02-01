@@ -172,6 +172,8 @@ const translations = {
         "back_to_list": "Back to results list",
         "next": "Next",
         "previous": "Previous",
+        "add_to_basket": "Add to basket",
+        "remove_from_basket": "Remove from basket",
         "add_all_to_basket": "Add all to basket",
         "remove_all_from_basket": "Remove all from basket"
     },
@@ -348,6 +350,8 @@ const translations = {
         "back_to_list": "Zurück zur Ergebnisliste",
         "next": "Nächtes Ergebnis",
         "previous": "Vorheriges Ergebnis",
+        "add_to_basket": "In den Korb legen",
+        "remove_from_basket": "Aus dem Korb entfernen",
         "add_all_to_basket": "Alles in den Korb legen",
         "remove_all_from_basket": "Alles aus dem Korb entfernen"
     }

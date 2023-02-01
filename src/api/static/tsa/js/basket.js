@@ -1,96 +1,125 @@
 /* Initialize the basket checkboxes on the results list page */
+
 var all_checked = false;
 document.addEventListener("DOMContentLoaded", () => {
-    // instantiate a Basket object
-    var basket = new Basket();
 
+    // instantiate a Basket object and a basket controller
+    let basket = new Basket();
     // get all checkboxes on a results table
     var checkboxes = document.querySelectorAll('[name="basket"]')
+    // toggle button
+    var toggle_button = document.getElementById('add_all_to_basket');
 
-    // checkbox events
+    /**
+    Save a single checkbox to basket (or remove it)
+    param element: a checkbox DOM element
+    */
+    function save_checkbox(element) {
+        /* the recording unique identifier for this checkbox */
+        let uid = element.value;
+        /* use the global basket object to write to local storage */
+        if (element.checked) {
+            basket.write(uid);
+        } else {
+            basket.delete(uid);
+        }
+    }
+
     checkboxes.forEach(function(element) {
+        // toggle on page load the checkboxes already in basket
+        if ( basket.in(element.value) ) {
+            element.checked = true;
+        }
+        // add click event on checkboxes
         element.addEventListener('click', function() {
-            /* the recording unique identifier for this checkbox */
-            var uid = element.value;
-            if (element.checked) {
-                basket.write(uid);
-            } else {
-                basket.delete(uid);
-            }
+            save_checkbox(element);
         });
     });
 
-    // toggle button events
-    if ( $('#add_all_to_basket') ) {
-        // add toggle function
-        $('#add_all_to_basket').on('click', function() {
+    if (toggle_button) {
+        // add click event on toggle button
+        toggle_button.addEventListener('click', function() {
             all_checked = !all_checked;
 
             // toggle all checkboxes on page
             checkboxes.forEach(function(element) {
-                /* the recording unique identifier for this checkbox */
                 element.checked = all_checked;
-                var uid = element.value;
-                if (element.checked) {
-                    basket.write(uid);
-                } else {
-                    basket.delete(uid);
-                }
+                save_checkbox(element);
             });
             // toggle button icon and popup text
             if (all_checked) {
-                $('#add_all_to_basket').attr('title', translations[locale]['remove_all_from_basket']);
-                $('#add_all_to_basket').html('<i class="fa fa-times"></i>');
+                toggle_button.title = translations[locale]['remove_all_from_basket'];
+                toggle_button.innerHTML = '<i class="fa fa-times"></i>';
             } else {
-                $('#add_all_to_basket').attr('title', translations[locale]['add_all_to_basket']);
-                $('#add_all_to_basket').html('<i class="fa fa-check"></i>');
+                toggle_button.title = translations[locale]['add_all_to_basket'];
+                toggle_button.innerHTML = '<i class="fa fa-check"></i>';
             }
         });
-        // set text and popup text on buttons and checkboxes
-        $('#add_all_to_basket').attr('title', translations[locale]['add_all_to_basket']);
+        // set initial popup text on toggle button
+        toggle_button.title = translations[locale]['add_all_to_basket'];
     }
 });
 
-function basket_click_handler(element) {
-}
-
 /* Reads and writes uid's of recordings
 to the basket in local storage */
-function Basket() {
+class Basket {
 
     /**
     Read the basket from local storage
     returns array of uid's of recordings
     */
-    this.get = function() {
-        return localStorage.getItem('basket').split(',');
+    get() {
+        let storage = localStorage.getItem('basket')
+        if (storage) {
+            return localStorage.getItem('basket').split(',');
+        }
     }
 
     /**
     Save the complete basket to local storage
     param values: array of uid's of recordings
     */
-    this.set = function(values) {
+    set(values) {
         localStorage.setItem('basket', values);
     }
 
-    /** Write a uid to basket */
-    this.write = function(uid) {
-        basket = this.get();
-        if (!basket) {
-            basket = [uid];
-        } else if (!basket.includes(uid)) {
-            basket.push([uid]);
+    /**
+    Test whether a recording is already in the basket
+    param uid: unique_identifier of a recording
+    returns boolean
+    */
+    in(uid) {
+        let storage = this.get();
+        if (storage) {
+            return storage.includes(uid);
+        } else {
+            return false;
         }
-        this.set(basket);
     }
 
-    /** Delete a uid to basket */
-    this.delete = function(uid) {
-        basket = this.get();
-        if (basket && basket.includes(uid)) {
-            basket.splice( basket.indexOf(uid), 1 );
+    /**
+    Write a uid to basket
+    param uid: unique_identifier of a recording
+    */
+    write(uid) {
+        let storage = this.get();
+        if (!storage) {
+            storage = [uid];
+        } else if (!storage.includes(uid)) {
+            storage.push([uid]);
         }
-        this.set(basket);
+        this.set(storage);
+    }
+
+    /**
+    Delete a uid to basket
+    param uid: unique_identifier of a recording
+    */
+    delete(uid) {
+        let storage = this.get();
+        if (storage && storage.includes(uid)) {
+            storage.splice( storage.indexOf(uid), 1 );
+        }
+        this.set(storage);
     }
 }

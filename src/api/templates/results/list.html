@@ -291,7 +291,7 @@
                         {% endif %}
                     </td>
                     <td class="select">
-                        <input type="checkbox" value="{{result.unique_identifier}}" name="basket" title="add_to_basket"></input>
+                        <input type="checkbox" value="{{result.unique_identifier}}" name="basket"></input>
                     </td>
                 </tr>
                 {% endfor %}
@@ -300,7 +300,6 @@
     </div>
     <p>&nbsp;</p>
     {% include "results/pager.html" %}
-
 
 </div>
 {% endblock content %}
