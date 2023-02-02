@@ -359,6 +359,6 @@ const translations = {
         "add_all_to_basket": "Alles in den Korb legen",
         "remove_all_from_basket": "Alles aus dem Korb entfernen",
         "empty_basket": "Der Korb ist leer",
-        "full_basket": "Aufnahmen im Korb"
+        "full_basket": "Aufnahme(n) im Korb"
     }
 }

@@ -50,6 +50,8 @@ class AbstractQuery(ABC):
                 self._register_unique_identifier_filter()
             elif param_name == 'tape':
                 self._register_tape_filter()
+            elif param_name == 'basket':
+                self._register_basket_filter()
             # remaining filters look for fields in Main table
             else:
                 self._register_filter(param_name)

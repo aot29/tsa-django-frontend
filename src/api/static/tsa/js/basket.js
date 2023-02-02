@@ -53,7 +53,7 @@ class Basket {
     param uid: unique_identifier of a recording
     returns boolean
     */
-    in(uid) {
+    includes(uid) {
         let storage = this.get();
         if (storage) {
             return storage.includes(uid);
@@ -117,12 +117,15 @@ function update_basket_button() {
     }
 }
 
-/* Initialize the basket checkboxes on the results list page */
+/**
+    Initialize the basket checkboxes on the
+    RESULTS LIST PAGE
+*/
 var all_checked = false;
 document.addEventListener("DOMContentLoaded", () => {
 
     // get all checkboxes on a results table
-    var checkboxes = document.querySelectorAll('[name="basket_check"]')
+    var checkboxes = document.querySelectorAll('.results-wrapper [name="basket_check"]')
     // toggle button
     var toggle_button = document.getElementById('add_all_to_basket');
 
@@ -144,7 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     checkboxes.forEach(function(element) {
         // toggle on page load the checkboxes already in basket
-        if ( basket.in(element.value) ) {
+        if ( basket.includes(element.value) ) {
             element.checked = true;
         }
         // add click event on checkboxes
@@ -179,5 +182,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
 /* open basket page */
 function open_basket() {
-    window.location.href = "/search/basket.html";
+    // pass basket contents as GET parameter to backend
+    window.location.href = `/search/basket.html?basket=${basket.get().join(',')}`;
 }
+
+/** Called on basket page when removing a recording from the basket. */
+function remove_from_basket() {
+
+}
+
+/**
+    Initialize the basket checkboxes on the
+    BASKET PAGE
+*/
+document.addEventListener("DOMContentLoaded", () => {
+
+});

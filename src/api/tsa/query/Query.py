@@ -198,12 +198,6 @@ class PagedQuery(Query):
             page_obj.start_index = page_obj.start_index()
             page_obj.end_index = page_obj.end_index()
 
-        # add links to next and previous items to each item
-#        for i, result in enumerate(page_obj):
-#            if i != 0:
-#                result.prev_result = page_obj[i-1].unique_identifier
-#            if i < len(page_obj)-1:
-#                result.next_result = page_obj[i+1].unique_identifier
         return page_obj
 
 
@@ -216,7 +210,8 @@ class BasketQuery(Query):
         request parameter "basket" is a list of unique_identifiers
         Fetch results from database.
         """
-        logging.info(self.params['basket'])
+        self._register_all_filters()
+        self._register_basket_filter()
 
         page_obj = None
         # make sure at least one param was set
@@ -225,3 +220,10 @@ class BasketQuery(Query):
             # fetch the results
             page_obj = Main.objects.filter(self.filters)
         return page_obj
+
+    def _register_basket_filter(self):
+        if 'basket' in self.params\
+                and self.params['basket']\
+                and self.params['basket'] != 'null':
+            basket = self.params['basket'].split(',')
+            self.filters &= Q(unique_identifier__in=basket)

@@ -62,10 +62,15 @@ a:hover {
 .menu_row {
     margin-top: -1rem;
 }
-.search-wrapper, .results-wrapper, .details-wrapper {
+.search-wrapper, .results-wrapper, .details-wrapper, .basket-wrapper {
     margin-top: 1em;
     padding: 0rem 0rem 1rem 0rem;
     background-color: white;
+}
+.basket-wrapper #results_table {
+    margin: 0rem 2rem 2rem 2rem;
+    padding: 0rem 0rem 1rem 0rem;
+    background-color: #7da30b20;
 }
 .form-outline {
     width: 100%;
@@ -308,51 +313,57 @@ label[disabled="true"] {
   margin-left: 0;
   margin-top: 1rem;
 }
-.results-wrapper table {
+.results-wrapper table, .basket-wrapper table {
     width: 100%;
     font-size: 0.75rem;
 }
 .table-hover tbody tr.table_header_tr:hover {
     background-color: white;
 }
-.results-wrapper th {
+.results-wrapper th, .basket-wrapper th {
     border-top: 0;
     text-align: center;
 }
-.results-wrapper th .btn {
+.results-wrapper th .btn, .basket-wrapper th .btn, .basket-wrapper td .btn {
     font-size: 0.5rem;
     margin: 0;
     padding: 3px 4px 2px 4px;
     cursor: pointer;
 }
-.results-wrapper td.select {
+.basket-wrapper td .btn {
+    margin-right: 0.5rem;
+}
+.results-wrapper td.select, .basket-wrapper td.select {
     text-align: center;
     padding: 0.25rem 0 0 0;
 }
-.results-wrapper td.select input[type='checkbox']{
+/*
+.results-wrapper td.select input[type='checkbox'],
+.basket-wrapper div[name='basket_remove'] {
     width: 0.75rem;
     height: 0.75rem;
 }
-.results-wrapper td {
+*/
+.results-wrapper td, .basket-wrapper td {
     padding-right: 1rem;
     text-align: right;
 }
 
-.results-wrapper td.species {
+.results-wrapper td.species, .basket-wrapper td.species {
     font-style: italic;
     white-space: nowrap;
     text-align: left;
     padding-right: 0;
 }
-.results-wrapper td.text {
+.results-wrapper td.text, .basket-wrapper td.text {
     text-align: left;
     padding-right: 0;
 }
-.results-wrapper td.tag {
+.results-wrapper td.tag, .basket-wrapper td.tag {
     text-align: center;
     padding-right: 0;
 }
-.results-wrapper td.numeral {
+.results-wrapper td.numeral, .basket-wrapper td.numeral {
     text-align: right;
     padding-right: 0;
 }
@@ -360,12 +371,16 @@ h1 .species {
     font-size: 70%;
     font-style: italic;
 }
-.results-wrapper .date {
+.results-wrapper .date, .basket-wrapper .date {
     white-space: nowrap;
 }
-.results-wrapper .check {
+.results-wrapper .check, .basket-wrapper .check {
     text-align: center;
 }
+.basket-wrapper .table-hover tbody tr.table_header_tr:hover {
+    background-color: #7da30b08;
+}
+
 .pagination {
     margin-right: auto;
 }
@@ -596,8 +611,9 @@ input[type="checkbox"]:checked {
 }
 
 /* fix width so that table headers don't jump around when changing the button icon */
-#add_all_to_basket {
+#add_all_to_basket, #remove_from_basket {
     width: 1.25rem;
+    height: 1.25rem;
 }
 
 #basket {
