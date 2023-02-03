@@ -43,7 +43,7 @@ class CsvView(TSAView):
             # Create the HttpResponse object with the appropriate CSV header.
             response = HttpResponse(
                 content_type='text/csv',
-                headers={'Content-Disposition': 'attachment; filename="somefilename.csv"'},
+                headers={'Content-Disposition': 'attachment; filename="animal_sound_archive.csv"'},
             )
 
             # required by Excel!!!

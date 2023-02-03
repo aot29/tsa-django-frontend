@@ -243,18 +243,21 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+
     /** Enable / disable download button */
+    let download_button = document.getElementById('download_basket_button');
     function toggle_download_button() {
-        let download_button = document.getElementById('download_basket_button');
         if (download_button) {
             if (
                 document.querySelectorAll('.basket-wrapper [name="metadata_format"]:checked').length > 0
-                &&
+                ||
                 document.querySelectorAll('.basket-wrapper [name="audio_format"]:checked').length > 0
             ) {
                 download_button.classList.remove('disabled')
+                download_button.disabled = false;
             } else {
                 download_button.classList.add('disabled')
+                download_button.disabled = true;
             }
         }
     }
@@ -274,6 +277,18 @@ document.addEventListener("DOMContentLoaded", () => {
             element.addEventListener('click', function() {
                 toggle_download_button();
             });
+        });
+    }
+
+    /* onsubmit action called before form is submitted */
+    let basket_form = document.getElementById('basket_form');
+    if (basket_form) {
+        basket_form.addEventListener('onsubmit', function() {
+            // Update the hidden field to latest contents of basket
+            hidden_field = document.getElementById('hidden_basket');
+            if (hidden_field) {
+                hidden_field.value = basket.get().join(',');
+            }
         });
     }
 });

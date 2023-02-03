@@ -3,7 +3,7 @@
 
 {% block content %}
 <div class="container basket-wrapper">
-
+    <form id="basket_form">
     <!-- Basket contents collapsible -->
     <div class="row basket_sub">
         <div class="col-11">
@@ -60,11 +60,11 @@
                 <div class="basket_header" i18n-key="metadata_format">Metadata format</div>
                 <ul>
                     <li>
-                        <input type="radio" id="download_csv" name="metadata_format" />
+                        <input type="radio" id="download_csv" name="metadata_format" value="csv"/>
                         <label for="download_csv" i18n-key="download_csv">CSV</label>
                     </li>
                     <li>
-                        <input type="radio" id="download_json" name="metadata_format" />
+                        <input type="radio" id="download_json" name="metadata_format" value="json"/>
                         <label for="download_json" i18n-key="download_json">JSON</label>
                     </li>
                 </ul>
@@ -73,16 +73,20 @@
                 <div class="basket_header" i18n-key="audio_format">Audio format</div>
                 <ul>
                     <li>
-                        <input type="radio" id="download_flac" name="audio_format" />
+                        <input type="radio" id="download_flac" name="audio_format" value="flac"/>
                         <label for="download_flac" i18n-key="download_flac">FLAC</label>
                     </li>
                     <li>
-                        <input type="radio" id="download_mp3" name="audio_format" />
+                        <input type="radio" id="download_mp3" name="audio_format" value="mp3"/>
                         <label for="download_mp3" i18n-key="download_mp3">MP3</label>
                     </li>
                     <li>
-                        <input type="radio" id="download_wav" name="audio_format" />
-                        <label for="download_wav" i18n-key="download_wav">WAV</label>
+                        <input type="radio" id="download_wav" name="audio_format" value="wav_high"/>
+                        <label for="download_wav" i18n-key="wav_high">WAV high</label>
+                    </li>
+                    <li>
+                        <input type="radio" id="download_wav" name="audio_format" value="wav_low"/>
+                        <label for="download_wav" i18n-key="wav_low">WAV low</label>
                     </li>
                 </ul>
             </div>
@@ -101,11 +105,15 @@
         </div>
         <div class="col-8 search_buttons">
             <!-- download basket button -->
-            <button type="submit" class="btn btn-primary disabled" id="download_basket_button">
+            <button type="submit" class="btn btn-primary disabled" id="download_basket_button" disabled>
                 <i class="fas fa-download"></i>
                 <span i18n-key="download">Download</span>
             </button>
         </div>
     </div>
+
+    <!-- HIDDEN FIELD, holds all the recording UIDs, set in basket.js / submit_basket() -->
+    <input type="hidden" name="basket" id="hidden_basket"/>
+    </form>
 </div>
 {% endblock content %}

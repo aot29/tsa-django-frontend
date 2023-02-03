@@ -146,8 +146,8 @@ const translations = {
         "logout": "Log out",
         "guest": "Guest user",
         "preview": "Pre-listen",
-        "wav_high": "Wav high resolution",
-        "wav_low": "Wav low resolution",
+        "wav_high": "WAV high resolution",
+        "wav_low": "WAV low resolution",
         "results_per_page": "Results per page",
         "display_max": "Display at most",
         "tape_label": "Tape label",
@@ -185,7 +185,6 @@ const translations = {
         "audio_format": "Audio format",
         "download_flac": "FLAC",
         "download_mp3": "MP3",
-        "download_wav": "WAV"
     },
     "deutsch": {
         "tsa": "Tierstimmenarchiv",
@@ -334,8 +333,8 @@ const translations = {
         "logout": "Abmelden",
         "guest": "Gastbenutzer",
         "preview": "Vorhören",
-        "wav_high": "Wav high resolution",
-        "wav_low": "Wav low resolution",
+        "wav_high": "WAV high resolution",
+        "wav_low": "WAV low resolution",
         "results_per_page": "Ergebnisse pro Seite",
         "display_max": "Zeige maximal",
         "tape_label": "Bandzettel",
@@ -370,9 +369,8 @@ const translations = {
         "full_basket": "Aufnahme(n) im Korb",
         "basket_format": "Downloadformat",
         "metadata_format": "Metadatenformat",
-        "audio_format": "Audio format",
+        "audio_format": "Audioformat",
         "download_flac": "FLAC",
         "download_mp3": "MP3",
-        "download_wav": "WAV"
     }
 }

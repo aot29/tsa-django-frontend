@@ -5,8 +5,9 @@ from tsa.view.TSAView import TSAView
 from tsa.view.decorators import require_authentication, require_permission
 
 import logging
-logging.basicConfig(level='INFO')
 from django.forms.models import model_to_dict
+logging.basicConfig(level='INFO')
+
 
 class QueryJsonView(TSAView):
 

@@ -58,7 +58,8 @@ def require_permission(perm_name):
                         as in tsa_user_data.user_rights table, e.g. "search"
             """
             try:
-                if not request.user.has_perm(perm_name):
+                # view_details is never checked, as otherwise you couldn't link from DDB
+                if perm_name != 'view_details' and not request.user.has_perm(perm_name):
                     raise PermissionDenied()
                 return func(self, request)
 

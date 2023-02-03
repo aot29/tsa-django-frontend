@@ -29,9 +29,9 @@ class AbstractDownloadView(TSAView, ABC):
 
         query = DetailsQuery(request)
         results = query.run()
-        
+
         # if no recording matches this id, return empty form
-        if len(results) != 1: 
+        if len(results) != 1:
             raise Exception('No recording matches id %s' % params['unique_identifier'])
 
         full_path, download_filename, download_length = FileResolver.resolve(results)
@@ -52,22 +52,22 @@ class DownloadPdf(AbstractDownloadView):
         try:
             # put GET parameters in a dict
             params = dict(request.GET.items())
-    
+
             # if no recording id passed in get params, return empty form
             if 'unique_identifier' not in params:
                 raise Exception('No recording id passed to request')
-    
+
             query = DetailsQuery(request)
             results = query.run()
-            
+
             # if no recording matches this id, return empty form
-            if len(results) != 1: 
+            if len(results) != 1:
                 raise Exception('No recording matches id %s' % params['unique_identifier'])
-    
+
             full_path, download_filename, download_length = TapeLabelResolver.resolve(results[0])
             if not full_path:
                 raise Exception('File not found id %s' % results[0].unique_identifier)
-    
+
             # Create the HttpResponse object with the appropriate header.
             with open(full_path, 'rb') as fsock:
                 response = HttpResponse(fsock.read())
@@ -81,7 +81,7 @@ class DownloadPdf(AbstractDownloadView):
             logging.exception(error)
             context['error'] = 'server_error'
             return render(request, 'search/search.html', context)
-        
+
 
 class DownloadWav(AbstractDownloadView):
 
@@ -137,7 +137,7 @@ class DownloadLowWav(AbstractDownloadView):
 
 
 class DownloadMp3(AbstractDownloadView):
-    
+
     @require_authentication
     @require_permission('view_details')
     def get(self, request):
