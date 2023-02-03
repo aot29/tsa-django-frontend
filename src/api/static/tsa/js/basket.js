@@ -1,5 +1,8 @@
-/* Reads and writes uid's of recordings
-to the basket in local storage */
+/**************************************************************
+    BASKET CLASS
+    Reads and writes uid's of recordings
+    to the basket in local storage
+**************************************************************/
 class Basket {
 
     /**
@@ -96,6 +99,11 @@ class Basket {
     }
 }
 
+/*************************************************************
+    Basket button
+    in PAGE HEADER of all pages
+**************************************************************/
+
 // instantiate a Basket object
 let basket = new Basket();
 
@@ -117,10 +125,18 @@ function update_basket_button() {
     }
 }
 
-/**
+/* open basket page */
+function open_basket() {
+    // pass basket contents as GET parameter to backend
+    if (basket.get()) {
+        window.location.href = `/search/basket.html?basket=${basket.get().join(',')}`;
+    }
+}
+
+/*************************************************************
     Initialize the basket checkboxes on the
     RESULTS LIST PAGE
-*/
+**************************************************************/
 var all_checked = false;
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -180,21 +196,84 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
-/* open basket page */
-function open_basket() {
-    // pass basket contents as GET parameter to backend
-    window.location.href = `/search/basket.html?basket=${basket.get().join(',')}`;
-}
 
-/** Called on basket page when removing a recording from the basket. */
-function remove_from_basket() {
-
-}
-
-/**
-    Initialize the basket checkboxes on the
-    BASKET PAGE
-*/
+/*************************************************************
+    Initialize the basket checkboxes and buttons
+    on the BASKET PAGE
+**************************************************************/
 document.addEventListener("DOMContentLoaded", () => {
+    // "remove from basket" buttons on the basket page
+    var basket_removes = document.querySelectorAll('.basket-wrapper [name="basket_remove"]')
+    basket_removes.forEach(function(element) {
+        element.addEventListener('click', function() {
+            // read the recordings unique_identifier stored as "value" attribute of the remove button
+            let uid = element.getAttribute('value');
+            basket.delete(uid);
+            // hide the corresponding table row
+            let tr = element.parentElement.parentElement;
+            tr.style.display = "none";
+        });
+    });
 
+    /** Leave basket page and return to previous page */
+    function return_from_basket() {
+        let last_search_params = localStorage.getItem("last_search_params");
+        if (last_search_params) {
+            window.location = `/search/query.html?${last_search_params}`;
+        } else {
+            window.location = `/search/query.html`;
+        }
+    }
+
+    // close basket, return to search
+    let close_basket_button = document.getElementById('close_basket_button');
+    if (close_basket_button) {
+        close_basket_button.addEventListener('click', function() {
+            // read last search params from local storage, set in results_table.js
+            return_from_basket();
+        });
+    }
+
+    // clear basket button, return to search
+    let clear_basket_button = document.getElementById('clear_basket_button');
+    if (clear_basket_button) {
+        clear_basket_button.addEventListener('click', function() {
+            basket.clear();
+            return_from_basket();
+        });
+    }
+
+    /** Enable / disable download button */
+    function toggle_download_button() {
+        let download_button = document.getElementById('download_basket_button');
+        if (download_button) {
+            if (
+                document.querySelectorAll('.basket-wrapper [name="metadata_format"]:checked').length > 0
+                &&
+                document.querySelectorAll('.basket-wrapper [name="audio_format"]:checked').length > 0
+            ) {
+                download_button.classList.remove('disabled')
+            } else {
+                download_button.classList.add('disabled')
+            }
+        }
+    }
+
+    // Enable / disable download button when download format selected
+    let metadata_format_buttons = document.querySelectorAll('.basket-wrapper [name="metadata_format"]');
+    if (metadata_format_buttons) {
+        metadata_format_buttons.forEach(function(element) {
+            element.addEventListener('click', function() {
+                toggle_download_button();
+            });
+        });
+    }
+    let audio_format_buttons = document.querySelectorAll('.basket-wrapper [name="audio_format"]');
+    if (audio_format_buttons) {
+        audio_format_buttons.forEach(function(element) {
+            element.addEventListener('click', function() {
+                toggle_download_button();
+            });
+        });
+    }
 });

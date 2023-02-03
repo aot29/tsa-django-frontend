@@ -181,7 +181,6 @@ function get_collapsible(el, counter = 0) {
 /* "Edit last search" button */
 
 /** enable "edit last search" button */
-/** enable "edit last search" button */
 document.addEventListener("DOMContentLoaded", () => {
     var url = get_search_url();
     var keys = Array.from( url.searchParams.keys() );

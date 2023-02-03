@@ -3,15 +3,109 @@
 
 {% block content %}
 <div class="container basket-wrapper">
-    <div class="row">
-        <div class="col-1"></div>
+
+    <!-- Basket contents collapsible -->
+    <div class="row basket_sub">
         <div class="col-11">
-            <h1><span i18n-key="basket">Basket</span></h1>
+        <h1><span i18n-key="basket">Basket</span></h1>
+        </div>
+        <div class="col-1">
+            <!-- close basket button -->
+            <button type="submit" class="btn btn-link" id="close_basket_button">
+                <i class="fas fa-times"></i></a>
+            </button>
         </div>
     </div>
-    <!-- RESULTS TABLE -->
-    <div class="row" id="results_table_row">
-    {% include "results/results_table.html" %}
+
+    <div class="row">
+        <div class="col-12">
+            <div>
+                <button class="btn btn-collapse" data-toggle="collapse"
+                    data-target="#collapseBasket" aria-expanded="true"
+                    aria-controls="collapseBasket"
+                    onClick="return(false)"
+                    >
+                  <span i18n-key="basket_contents">Basket contents</span>
+                  <span class="collapse-arrow">&#x25BE;</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="collapse show" id="collapseBasket">
+        <!-- RESULTS TABLE -->
+        <div class="row" id="results_table_row">
+        {% include "results/results_table.html" %}
+        </div>
+    </div>
+
+    <!-- Download format collapsible -->
+    <div class="row basket_sub">
+        <div class="col-12">
+            <div>
+                <button class="btn btn-collapse" data-toggle="collapse"
+                    data-target="#collapseBasketFormat" aria-expanded="true"
+                    aria-controls="collapseBasketFormat"
+                    onClick="return(false)">
+                  <span i18n-key="basket_format">Download format</span>
+                  <span class="collapse-arrow">&#x25BE;</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="collapse show" id="collapseBasketFormat">
+        <div class="row" id="basket_formats">
+            <div class="col-2"></div>
+            <!-- METADATA FORMATS -->
+            <div class="col-4">
+                <div class="basket_header" i18n-key="metadata_format">Metadata format</div>
+                <ul>
+                    <li>
+                        <input type="radio" id="download_csv" name="metadata_format" />
+                        <label for="download_csv" i18n-key="download_csv">CSV</label>
+                    </li>
+                    <li>
+                        <input type="radio" id="download_json" name="metadata_format" />
+                        <label for="download_json" i18n-key="download_json">JSON</label>
+                    </li>
+                </ul>
+            </div>
+            <div class="col-4">
+                <div class="basket_header" i18n-key="audio_format">Audio format</div>
+                <ul>
+                    <li>
+                        <input type="radio" id="download_flac" name="audio_format" />
+                        <label for="download_flac" i18n-key="download_flac">FLAC</label>
+                    </li>
+                    <li>
+                        <input type="radio" id="download_mp3" name="audio_format" />
+                        <label for="download_mp3" i18n-key="download_mp3">MP3</label>
+                    </li>
+                    <li>
+                        <input type="radio" id="download_wav" name="audio_format" />
+                        <label for="download_wav" i18n-key="download_wav">WAV</label>
+                    </li>
+                </ul>
+            </div>
+            <div class="col-2"></div>
+        </div>
+    </div>
+
+    <!-- DOWNLOAD BUTTONS -->
+    <div class="row" id="basket_buttons_row">
+        <div class="col-4">
+            <!-- clear basket button -->
+            <button type="button" class="btn btn-light" id="clear_basket_button">
+                <i class="fa fa-trash-o"></i>&nbsp;
+                <span i18n-key="remove_all_from_basket">Remove all from basket</span>
+            </button>
+        </div>
+        <div class="col-8 search_buttons">
+            <!-- download basket button -->
+            <button type="submit" class="btn btn-primary disabled" id="download_basket_button">
+                <i class="fas fa-download"></i>
+                <span i18n-key="download">Download</span>
+            </button>
+        </div>
     </div>
 </div>
 {% endblock content %}

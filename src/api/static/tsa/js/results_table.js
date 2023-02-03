@@ -58,7 +58,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // store last search params in local storage
         var url = new URL(window.location);
-        localStorage.setItem("last_search_params", url.searchParams);
+        if (url.href.includes('search/query.html')) {
+            localStorage.setItem("last_search_params", url.searchParams);
+        }
 
         // store unique id's of current results page in local storage
         // id's are collected in list.html template

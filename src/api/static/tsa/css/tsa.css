@@ -62,16 +62,26 @@ a:hover {
 .menu_row {
     margin-top: -1rem;
 }
-.search-wrapper, .results-wrapper, .details-wrapper, .basket-wrapper {
+.search-wrapper, .results-wrapper, .details-wrapper {
     margin-top: 1em;
     padding: 0rem 0rem 1rem 0rem;
     background-color: white;
 }
+.basket-wrapper {
+    margin-top: 1em;
+    padding: 0rem 1rem 1rem 1rem;
+    background-color: white;
+}
+
 .basket-wrapper #results_table {
-    margin: 0rem 2rem 2rem 2rem;
+    margin: 0rem 1rem 2rem 1rem;
     padding: 0rem 0rem 1rem 0rem;
     background-color: #7da30b20;
 }
+.basket-wrapper #basket_formats ul li {
+    list-style: none;
+}
+
 .form-outline {
     width: 100%;
     padding: 0.25em;
@@ -194,7 +204,7 @@ button.btn-primary:not(:disabled):not(.disabled):active,
 .form_label {
     line-height: 1.2em;
 }
-.search_sub {
+.search_sub, .basket_sub {
     border-top: 2px solid #f0f0f0;
     padding-top: 0rem;
     margin-top: 0.5rem;
@@ -381,6 +391,10 @@ h1 .species {
     background-color: #7da30b08;
 }
 
+#basket_buttons_row {
+    margin: 0 0rem 0 0rem;
+}
+
 .pagination {
     margin-right: auto;
 }
@@ -399,7 +413,7 @@ h1 .species {
     color: black;
     cursor: pointer;
 }
-.details_header {
+.details_header, .basket_header {
     display: block;
     font-weight: 700;
 }
@@ -622,4 +636,13 @@ input[type="checkbox"]:checked {
 }
 #basket.disabled {
     color: #aaa;
+}
+#close_basket_button {
+    font-size: x-large;
+}
+
+#download_basket_button.disabled {
+    background-color: #aaa;
+    border-color: #aaa;
+    cursor: default;
 }
