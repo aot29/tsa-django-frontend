@@ -283,7 +283,7 @@ document.addEventListener("DOMContentLoaded", () => {
     /* onsubmit action called before form is submitted */
     let basket_form = document.getElementById('basket_form');
     if (basket_form) {
-        basket_form.addEventListener('onsubmit', function() {
+        basket_form.addEventListener('submit', function() {
             // Update the hidden field to latest contents of basket
             hidden_field = document.getElementById('hidden_basket');
             if (hidden_field) {
