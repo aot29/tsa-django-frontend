@@ -78,7 +78,7 @@
                 </p><p>
                     <!-- WEATHER -->
                     <span class="details_header" i18n-key="weather">Weather</span>
-                    {% if result.weather|cut:" " %}
+                    {% if result.weather != None and result.weather|cut:" " %}
                         {{result.weather}}
                     {% else %} <span i18n-key="not_specified"  class="details_warning"/></span>
                     {% endif %}
