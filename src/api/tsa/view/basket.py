@@ -4,11 +4,15 @@ from django.shortcuts import render
 from tsa.query.Query import BasketQuery
 from tsa.view.TSAView import TSAView
 from tsa.view.decorators import require_authentication, require_permission
+from tsa.media.MediaResolver import FileResolver
 import csv
 from django.http import HttpResponse, JsonResponse, FileResponse
 import hashlib
 import os
 from zipfile import ZipFile
+import shutil
+import json
+from tsa.media.Encoder import Mp3Encoder, FlacEncoder, WavLowEncoder
 
 
 class BasketView(TSAView):
@@ -69,7 +73,7 @@ class BasketView(TSAView):
 
             # no results: return search form and warning
             else:
-                context['warning'] = 'empty_set'
+                # context['warning'] = 'empty_basket'
                 return render(request, 'search/search.html', context)
 
         except Exception as error:
@@ -82,28 +86,16 @@ class BasketView(TSAView):
         Zip the requested metadata and audio data to a zip file
         return: FileResponse
         """
-        # create new folder if it doesn't already exist.
-        # The name of the folder is hashed from the request parameters
-        md5_str = hashlib.md5()
-        md5_str.update(str(params).encode())
-        folder_name = md5_str.hexdigest()
-        folder_path = os.path.join('/tmp', folder_name)
-        if not os.path.isdir(folder_path):
-            os.makedirs(folder_path)
+        folder_path = self._make_zip_folder(params)
 
         # metadata was requested
-        if 'metadata_format' in params:
-            if params['metadata_format'] == "csv":
-                with open(os.path.join(folder_path, 'animal_sound_archive.csv'), 'w') as csv_file:
-                    self._write_csv(results, csv_file)
+        self._prepare_metadata(params, folder_path, results)
+
+        # audio was requested
+        self._prepare_audio_data(params, folder_path, results)
 
         # zip the dir
-        file_path = '{}.zip'.format(folder_path)
-        with ZipFile(file_path, 'w') as zip_file:
-            for path, directories, files in os.walk(folder_path):
-                for file in files:
-                    file_name = os.path.join(path, file)
-                    zip_file.write(file_name, file)
+        file_path = self._zip(folder_path)
 
         # Return a FileResponse object with the appropriate ZIP header.
         return FileResponse(
@@ -112,6 +104,72 @@ class BasketView(TSAView):
             content_type='application/zip',
             filename='animal_sound_archive.zip'
         )
+
+    def _prepare_metadata(self, params, folder_path, results):
+        """put requested metadata in zip folder"""
+        if 'metadata_format' in params:
+            if params['metadata_format'] == "csv":
+                with open(os.path.join(folder_path, 'animal_sound_archive.csv'), 'w')\
+                        as csv_file:
+                    self._write_csv(results, csv_file)
+
+            elif params['metadata_format'] == "json":
+                with open(os.path.join(folder_path, 'animal_sound_archive.json'), 'w')\
+                        as json_file:
+                    json.dump(list(results.values()), json_file, default=str)
+
+    def _prepare_audio_data(self, params, folder_path, results):
+        """put requested audio data in zip folder"""
+        if 'audio_format' in params:
+            if params['audio_format'] == "wav_high":
+                for result in results:
+                    from_path, filename, _ = FileResolver.resolve([result])
+                    to_path = os.path.join(folder_path, filename)
+
+            elif params['audio_format'] == "mp3":
+                for result in results:
+                    wav_path, _, _ = FileResolver.resolve([result])
+                    from_path, filename, _ = Mp3Encoder.encode(wav_path)
+                    to_path = os.path.join(folder_path, filename)
+
+            elif params['audio_format'] == "flac":
+                for result in results:
+                    wav_path, _, _ = FileResolver.resolve([result])
+                    from_path, filename, _ = FlacEncoder.encode(wav_path)
+                    to_path = os.path.join(folder_path, filename)
+
+            elif params['audio_format'] == "wav_low":
+                for result in results:
+                    wav_path, _, _ = FileResolver.resolve([result])
+                    from_path, filename, _ = WavLowEncoder.encode(wav_path)
+                    to_path = os.path.join(folder_path, filename)
+
+            else:
+                raise Exception('Unknown audio format requested')
+
+            shutil.copy(from_path, to_path)
+
+    def _make_zip_folder(self, params):
+        """create new folder if it doesn't already exist.
+        The name of the folder is hashed from the request parameters"""
+
+        md5_str = hashlib.md5()
+        md5_str.update(str(params).encode())
+        folder_name = md5_str.hexdigest()
+        folder_path = os.path.join('/tmp', folder_name)
+        if not os.path.isdir(folder_path):
+            os.makedirs(folder_path)
+        return folder_path
+
+    def _zip(self, folder_path):
+        """ zip the dir """
+        file_path = '{}.zip'.format(folder_path)
+        with ZipFile(file_path, 'w') as zip_file:
+            for path, directories, files in os.walk(folder_path):
+                for file in files:
+                    file_name = os.path.join(path, file)
+                    zip_file.write(file_name, file)
+        return file_path
 
     def _csv_response(self, results):
         # Create the HttpResponse object with the appropriate CSV header.

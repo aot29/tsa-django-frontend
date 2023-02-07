@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# import logging
+import logging
 from abc import ABC, abstractmethod
 from os.path import basename, exists, getsize
 import subprocess
@@ -32,9 +32,9 @@ class Mp3Encoder(AbstractEncoder):
         """
         Parameters:
         inpath: string, required, path to a WAV file
-        outpath: string, required, path where to store encoded file
+
         Returns:
-            full_mp3_path, mp3_filename, mp3_download_length
+            full_path, filename, download_length
         Raises ValueError if:
         - no filepath was given
         - infile not found
@@ -67,9 +67,9 @@ class FlacEncoder(AbstractEncoder):
         """
         Parameters:
         inpath: string, required, path to a WAV file
-        outpath: string, required, path where to store encoded file
+
         Returns:
-            full_flac_path, mflac_filename, flac_download_length
+            full_path, filename, download_length
         Raises ValueError if:
         - no filepath was given
         - infile not found
@@ -102,9 +102,9 @@ class WavLowEncoder(AbstractEncoder):
         """
         Parameters:
         inpath: string, required, path to a WAV file
-        outpath: string, required, path where to store encoded file
+
         Returns:
-            full_flac_path, mflac_filename, flac_download_length
+            full_path, filename, download_length
         Raises ValueError if:
         - no filepath was given
         - infile not found
@@ -113,9 +113,10 @@ class WavLowEncoder(AbstractEncoder):
             - when call to external converter (lame) fails
         """
         WavLowEncoder._check_inpath(inpath)
-
         low_filename = '%s_low.wav' % basename(inpath)[0:-4]
         full_low_path = '/tmp/%s' % low_filename
+        logging.info(inpath)
+        logging.info(full_low_path)
         if not exists(full_low_path):
             resp = subprocess.call([
                 'ffmpeg', '-i', inpath, '-f', 'wav',
