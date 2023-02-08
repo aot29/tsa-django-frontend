@@ -42,7 +42,7 @@ class CsvView(TSAView):
 
             # Create the HttpResponse object with the appropriate CSV header.
             response = HttpResponse(
-                content_type='text/csv',
+                content_type='text/csv; charset=ISO-8859-1',
                 headers={'Content-Disposition': 'attachment; filename="animal_sound_archive.csv"'},
             )
 

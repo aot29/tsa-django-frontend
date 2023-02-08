@@ -57,7 +57,10 @@ class BasketView(TSAView):
                     if params['metadata_format'] == "csv":
                         return self._csv_response(results)
 
-                    if params['metadata_format'] == "json":
+                    elif params['metadata_format'] == "csv2":
+                        return self._csv2_response(results)
+
+                    elif params['metadata_format'] == "json":
                         return self._json_response(results)
 
                 else:
@@ -174,25 +177,43 @@ class BasketView(TSAView):
     def _csv_response(self, results):
         # Create the HttpResponse object with the appropriate CSV header.
         response = HttpResponse(
-            content_type='text/csv',
+            content_type='text/csv; charset=ISO-8859-1',
             headers={'Content-Disposition': 'attachment; filename="animal_sound_archive.csv"'},
+        )
+        self._write_csv(results.values(), response)
+        return response
+
+    def _csv2_response(self, results):
+        # Create the HttpResponse object with the appropriate CSV header.
+        # Return only specific columns
+        response = HttpResponse(
+            content_type='text/csv; charset=ISO-8859-1',
+            headers={'Content-Disposition': 'attachment; filename="animal_sound_archive.csv"'},
+        )
+        results = results.order_by('recording_number').values(
+            'tape_identifier', 'tape_number', 'recording_number',
+            'track', 'recording_date', 'species', 'filename',
+            'start_position', 'end_position', 'duration',
+            'locality', 'latitude', 'longitude', 'visual_identification',
+            'sound_type', 'background_species', 'sound_quality', 'notes',
+            'unique_identifier', 'description'
         )
         self._write_csv(results, response)
         return response
 
-    def _write_csv(self, results, file_obj):
+    def _write_csv(self, result_values, file_obj):
         """
         https://docs.python.org/3/library/csv.html
 
-        results: Django query results
+        results: Django query results.values()
         file_obj: file-like object, may be response or a file
         """
         # required by Excel!!!
         writer = csv.writer(file_obj, delimiter=';')
 
         # write all rows returned from query into csv table
-        writer.writerow(results.values()[0].keys())
-        for row in results.values():
+        writer.writerow(result_values[0].keys())
+        for row in result_values:
             writer.writerow(row.values())
 
     def _json_response(self, results):

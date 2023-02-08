@@ -17,7 +17,11 @@ class TSAView(View, ABC):
         raise NotImplementedError
 
     def _params_empty(self, params):
-        """Checks if params list is empty or contains no values."""
+        """
+        Checks if params is empty or contains no values.
+        params: dict
+        returns: bool
+        """
         is_empty = True
         if not params or len(params) == 0:
             is_empty = True

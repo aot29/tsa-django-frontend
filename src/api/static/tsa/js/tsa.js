@@ -1,8 +1,7 @@
-
 /** GUI elements localizations */
 locale = readLocale();
 
-// Read locale from URL 
+// Read locale from URL
 function readLocale() {
     var url = new URL(window.location);
     var locale = url.searchParams.get('language');
@@ -11,7 +10,7 @@ function readLocale() {
 }
 
 // mark language button active
-// "deutsch" is default, so onload 
+// "deutsch" is default, so onload
 // only change for "english" in GET param language
 document.addEventListener("DOMContentLoaded", () => {
     if (locale == "english") {
@@ -37,16 +36,15 @@ document.addEventListener("DOMContentLoaded", () => {
     .querySelectorAll("[i18n-key]")
     .forEach(translateElement);
 });
-// Translate each GUI element 
+// Translate each GUI element
 // (e.g. "Artname (Latein)" -> "Species scientific name (Latin)")
 function translateElement(element) {
     try {
-      const key = element.getAttribute("i18n-key");
-      const translation = translations[locale][key];
-      if (typeof translation == 'undefined') throw(`No translation found for locale "${locale}" and key "${key}".`);
-      element.innerText = translation;
-  } catch(err) {
-      console.log(err);
-  }
+        const key = element.getAttribute("i18n-key");
+        const translation = translations[locale][key];
+        if (typeof translation == 'undefined') throw(`No translation found for locale "${locale}" and key "${key}".`);
+        element.innerText = translation;
+    } catch(err) {
+        console.log(err);
+    }
 }
-

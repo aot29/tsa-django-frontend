@@ -219,13 +219,13 @@ document.addEventListener("DOMContentLoaded", () => {
     function return_from_basket() {
         let last_search_params = localStorage.getItem("last_search_params");
         if (last_search_params) {
-            window.location = `/search/query.html?${last_search_params}`;
+            window.location.href = `/search/query.html?${last_search_params}`;
         } else {
-            window.location = `/search/query.html`;
+            window.location.href = `/search/query.html`;
         }
     }
 
-    // close basket, return to search
+    /** close basket, return to search */
     let close_basket_button = document.getElementById('close_basket_button');
     if (close_basket_button) {
         close_basket_button.addEventListener('click', function() {
@@ -234,7 +234,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // clear basket button, return to search
+    /** clear basket button, return to search */
     let clear_basket_button = document.getElementById('clear_basket_button');
     if (clear_basket_button) {
         clear_basket_button.addEventListener('click', function() {
