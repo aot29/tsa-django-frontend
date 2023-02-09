@@ -3,7 +3,6 @@
 
 {% block content %}
 <div class="container basket-wrapper">
-    <form id="basket_form">
     <!-- Basket contents collapsible -->
     <div class="row basket_sub">
         <div class="col-10">
@@ -23,11 +22,12 @@
         <div class="col-1">
             <!-- close basket button -->
             <button type="submit" class="btn btn-link" id="close_basket_button" onclick="return(false)">
-                <i class="fas fa-times"></i></a>
+                <i class="fas fa-times"></i>
             </button>
         </div>
     </div>
 
+    <form id="basket_form">
     <div class="row">
         <div class="col-12">
             <div>
@@ -133,6 +133,11 @@
 
     <!-- HIDDEN FIELD, holds all the recording UIDs, set in basket.js / submit_basket() -->
     <input type="hidden" name="basket" id="hidden_basket"/>
+    <!-- HIDDEN FIELD, holds requested columns for when requesting CSV, set in basket.js / submit_basket() -->
+    <input type="hidden" name="requested" id="hidden_requested"/>
+    <!-- HIDDEN FIELD, holds "order by" and "sorting" for when requesting CSV, set in basket.js / submit_basket() -->
+    <input type="hidden" name="order" id="hidden_order"/>
+    <input type="hidden" name="sort" id="hidden_sort"/>
     </form>
 </div>
 {% endblock content %}

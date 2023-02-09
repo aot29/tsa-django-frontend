@@ -301,9 +301,28 @@ document.addEventListener("DOMContentLoaded", () => {
     if (basket_form) {
         basket_form.addEventListener('submit', function() {
             // Update the hidden field to latest contents of basket
-            hidden_field = document.getElementById('hidden_basket');
+            let hidden_field = document.getElementById('hidden_basket');
             if (hidden_field) {
                 hidden_field.value = basket.get().join(',');
+            }
+            // Update the "requested" field to requested columns (as set in settings)
+            // used by download "CSV (only requested columns)" option
+            hidden_field = document.getElementById('hidden_requested');
+            if (hidden_field) {
+                hidden_field.value = settings.load();
+            }
+            // Update the "order_by" field to requested columns (as set in settings)
+            // used by download "CSV (only requested columns)" option
+            hidden_field = document.getElementById('hidden_order');
+            if (hidden_field) {
+                let url = new URL(window.location);
+                let order = url.searchParams.get('order_by');
+                hidden_field.value = order;
+            }
+            hidden_field = document.getElementById('hidden_sort');
+            if (hidden_field) {
+                let sort = url.searchParams.get('sort');
+                hidden_field.value = sort;
             }
         });
     }

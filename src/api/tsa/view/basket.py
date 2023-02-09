@@ -76,7 +76,7 @@ class BasketView(TSAView):
                     return self._csv_response(results)
 
                 elif params['metadata_format'] == "csv2":
-                    return self._csv2_response(results)
+                    return self._csv2_response(results, params)
 
                 elif params['metadata_format'] == "json":
                     return self._json_response(results)
@@ -215,21 +215,36 @@ class BasketView(TSAView):
         self._write_csv(results.values(), response)
         return response
 
-    def _csv2_response(self, results):
+    def _csv2_response(self, results, params):
         # Create the HttpResponse object with the appropriate CSV header.
-        # Return only specific columns
+        # Return only requested columns
         response = HttpResponse(
             content_type='text/csv; charset=ISO-8859-1',
             headers={'Content-Disposition': 'attachment; filename="animal_sound_archive.csv"'},
         )
-        results = results.order_by('recording_number').values(
-            'tape_identifier', 'tape_number', 'recording_number',
-            'track', 'recording_date', 'species', 'filename',
-            'start_position', 'end_position', 'duration',
-            'locality', 'latitude', 'longitude', 'visual_identification',
-            'sound_type', 'background_species', 'sound_quality', 'notes',
-            'unique_identifier', 'description'
-        )
+        if 'requested' in params and params['requested']:
+            requested = params['requested'].split(',')
+        else:
+            requested = self.default_fields  # set in TSAView
+
+        if 'order' in params and params['order']:
+            orders = params['order'].split('|')
+        else:
+            orders = ['species']
+
+        if 'sort' in params and params['sort']:
+            sorts = params['sort'].split('|')
+        else:
+            sorts = ['asc']
+
+        order_by = []
+        for i, order in enumerate(orders):
+            signed_order = order
+            if sorts[i] == 'desc':
+                signed_order = "-" + signed_order
+            order_by.append(signed_order)
+
+        results = results.order_by(*order_by).values(*requested)
         self._write_csv(results, response)
         return response
 
