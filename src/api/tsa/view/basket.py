@@ -97,12 +97,17 @@ class BasketView(TSAView):
 
         if results:
             context['results'] = results
+
+            # all the fields in the main table, used in the "settings" dialog
+            context['field_list'] = query._get_field_list()
+
             # requested columns, used in the "results/list.html" template
             if 'requested' in params and params['requested']:
                 context['requested'] = params['requested'].split(',')
             else:
                 # default fields defined in TSAView.py
                 context['requested'] = self.default_fields
+
             # return basket HTML
             return render(request, 'results/basket.html', context)
 

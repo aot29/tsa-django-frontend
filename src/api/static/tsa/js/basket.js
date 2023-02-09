@@ -107,6 +107,10 @@ class Basket {
 // instantiate a Basket object
 let basket = new Basket();
 
+// get settings from local storage
+settings = new Settings();
+settings.load();
+
 /* Initialize the basket button in the page header */
 document.addEventListener("DOMContentLoaded", () => {
     update_basket_button();
@@ -129,7 +133,7 @@ function update_basket_button() {
 function open_basket() {
     // pass basket contents as GET parameter to backend
     if (basket.get()) {
-        window.location.href = `/search/basket.html?basket=${basket.get().join(',')}`;
+        window.location.href = `/search/basket.html?basket=${basket.get().join(',')}&requested=${settings.load()}`;
     }
 }
 
@@ -216,9 +220,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /** Leave basket page and return to previous page */
     function return_from_basket() {
+        // settings may have been changed in the basket
+        // so update the query parameters before re-opening the search results page
+        // do not update "order_by" and "sort", but definitely update "requested" columns
         let last_search_params = localStorage.getItem("last_search_params");
+
         if (last_search_params) {
-            window.location.href = `/search/query.html?${last_search_params}`;
+            let splits = last_search_params.split('&')
+            let new_search_params = [];
+            splits.forEach((split, i) => {
+                if (split.includes('requested')) return;
+                new_search_params.push(split);
+            });
+            new_search_params.push(`requested=${settings.load()}`);
+            new_search_params = new_search_params.join('&');
+
+            window.location.href = `/search/query.html?${new_search_params}`;
         } else {
             window.location.href = `/search/query.html`;
         }

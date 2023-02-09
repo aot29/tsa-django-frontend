@@ -6,9 +6,20 @@
     <form id="basket_form">
     <!-- Basket contents collapsible -->
     <div class="row basket_sub">
-        <div class="col-11">
-        <h1><span i18n-key="basket">Basket</span></h1>
+        <div class="col-10">
+            <h1><span i18n-key="basket">Basket</span></h1>
         </div>
+        <!-- Settings button and modal dialog -->
+        <div class="col-1 text-right">
+            <button
+                class="btn btn-link" data-toggle="modal"
+                data-target="#idModal" onclick="return false;"
+                id="settingsButton"
+                title="settings">
+                <i class="fa fa-cog"></i>
+            </button>
+        </div>
+        {% include "results/list_settings.html" %}
         <div class="col-1">
             <!-- close basket button -->
             <button type="submit" class="btn btn-link" id="close_basket_button" onclick="return(false)">
@@ -34,7 +45,7 @@
     <div class="collapse show" id="collapseBasket">
         <!-- RESULTS TABLE -->
         <div class="row" id="results_table_row">
-        {% include "results/results_table.html" %}
+            {% include "results/results_table.html" %}
         </div>
         <p>&nbsp;</p>
         {% include "results/pager.html" %}

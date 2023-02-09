@@ -243,6 +243,10 @@ class PagedBasketQuery(PagedQuery):
             q_set = Main.objects.filter(self.filters).order_by(*self.order)
             paginator = Paginator(q_set, self.results_per_page)
             page_obj = paginator.get_page(self.page_number)
+            page_obj = self._set_country(page_obj)
+            page_obj = self._set_common_name(page_obj)
+            # URL to short mp3 file
+            page_obj = self._set_short_mp3(page_obj)
 
         # indexes for individual results (not pages)
         if page_obj:

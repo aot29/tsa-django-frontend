@@ -637,8 +637,9 @@ input[type="checkbox"]:checked {
 #basket.disabled {
     color: #aaa;
 }
+
 #close_basket_button {
-    font-size: x-large;
+    font-size: large;
 }
 
 #download_basket_button.disabled {
