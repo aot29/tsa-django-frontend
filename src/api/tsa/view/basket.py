@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import logging
 from django.shortcuts import render
-from tsa.query.Query import BasketQuery
+from tsa.query.Query import BasketQuery, PagedBasketQuery
 from tsa.view.TSAView import TSAView
 from tsa.view.decorators import require_authentication, require_permission
 from tsa.media.MediaResolver import FileResolver
@@ -43,45 +43,72 @@ class BasketView(TSAView):
                 context['warning'] = 'empty_set'
                 return render(request, 'search/search.html', context)
 
-            # pass the parameters to a query handler object, run the query
-            query = BasketQuery(request)
-            results = query.run()
+            # download requested
+            if 'audio_format' in params or 'metadata_format' in params:
+                return self._handle_download_request(request, params, context)
 
-            if results:
-                # requested audio files, return a zip file
-                if 'audio_format' in params:
-                    return self._zip_response(results, params)
-
-                # only requested metadata, return the corresponding content type
-                elif 'metadata_format' in params:
-                    if params['metadata_format'] == "csv":
-                        return self._csv_response(results)
-
-                    elif params['metadata_format'] == "csv2":
-                        return self._csv2_response(results)
-
-                    elif params['metadata_format'] == "json":
-                        return self._json_response(results)
-
-                else:
-                    context['results'] = results
-                    # requested columns, used in the "results/list.html" template
-                    if 'requested' in params and params['requested']:
-                        context['requested'] = params['requested'].split(',')
-                    else:
-                        # default fields defined in TSAView.py
-                        context['requested'] = self.default_fields
-                    # return results HTML
-                    return render(request, 'results/basket.html', context)
-
-            # no results: return search form and warning
+            # no download requested, display contents of basket
             else:
-                # context['warning'] = 'empty_basket'
-                return render(request, 'search/search.html', context)
+                return self._handle_display_request(request, params, context)
 
         except Exception as error:
             logging.exception(error)
             context['error'] = 'server_error'
+            return render(request, 'search/search.html', context)
+
+    def _handle_download_request(self, request, params, context):
+        """
+        Uses a NON-PAGED query to get the metadata and/or audio data
+        Returns either a CSV, a JSON, or a zipped file if audio was requested
+        """
+        # pass the parameters to a query handler object, run the query
+        query = BasketQuery(request)
+        results = query.run()
+
+        if results:
+            # requested audio files, return a zip file
+            if 'audio_format' in params:
+                return self._zip_response(results, params)
+
+            # only requested metadata, return the corresponding content type
+            elif 'metadata_format' in params:
+                if params['metadata_format'] == "csv":
+                    return self._csv_response(results)
+
+                elif params['metadata_format'] == "csv2":
+                    return self._csv2_response(results)
+
+                elif params['metadata_format'] == "json":
+                    return self._json_response(results)
+
+        # no results: return search form and warning
+        else:
+            # context['warning'] = 'empty_basket'
+            return render(request, 'search/search.html', context)
+
+    def _handle_display_request(self, request, params, context):
+        """
+        Uses a PAGED query to get the metadata and/or audio data
+        Renders the basket page
+        """
+        # pass the parameters to a query handler object, run the query
+        query = PagedBasketQuery(request)
+        results = query.run()
+
+        if results:
+            context['results'] = results
+            # requested columns, used in the "results/list.html" template
+            if 'requested' in params and params['requested']:
+                context['requested'] = params['requested'].split(',')
+            else:
+                # default fields defined in TSAView.py
+                context['requested'] = self.default_fields
+            # return basket HTML
+            return render(request, 'results/basket.html', context)
+
+        # no results: return search form and warning
+        else:
+            # context['warning'] = 'empty_basket'
             return render(request, 'search/search.html', context)
 
     def _zip_response(self, results, params):

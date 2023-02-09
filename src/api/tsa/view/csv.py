@@ -41,6 +41,7 @@ class CsvView(TSAView):
             params = dict(request.GET.items())
 
             # Create the HttpResponse object with the appropriate CSV header.
+            # Note that the database is in iso-8859-1 (German encoding)
             response = HttpResponse(
                 content_type='text/csv; charset=ISO-8859-1',
                 headers={'Content-Disposition': 'attachment; filename="animal_sound_archive.csv"'},

@@ -364,6 +364,13 @@ class AbstractQuery(ABC):
                     Q(tape_identifier__iexact=match.groups()[0])\
                     & Q(tape_number=match.groups()[1])
 
+    def _register_basket_filter(self):
+        if 'basket' in self.params\
+                and self.params['basket']\
+                and self.params['basket'] != 'null':
+            basket = self.params['basket'].split(',')
+            self.filters &= Q(unique_identifier__in=basket)
+
     def _register_filter(self, param_name):
         """
         Check that param value is correct,

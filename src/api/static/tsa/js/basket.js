@@ -209,9 +209,8 @@ document.addEventListener("DOMContentLoaded", () => {
             // read the recordings unique_identifier stored as "value" attribute of the remove button
             let uid = element.getAttribute('value');
             basket.delete(uid);
-            // hide the corresponding table row
-            let tr = element.parentElement.parentElement;
-            tr.style.display = "none";
+            // reload the basket (required for pagination)
+            open_basket();
         });
     });
 

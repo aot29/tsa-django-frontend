@@ -201,7 +201,7 @@ class PagedQuery(Query):
         return page_obj
 
 
-class BasketQuery(Query):
+class BasketQuery(PagedQuery):
     def __init__(self, request):
         super().__init__(request)
 
@@ -219,11 +219,33 @@ class BasketQuery(Query):
         if self.filters != Q():
             # fetch the results
             page_obj = Main.objects.filter(self.filters)
+
         return page_obj
 
-    def _register_basket_filter(self):
-        if 'basket' in self.params\
-                and self.params['basket']\
-                and self.params['basket'] != 'null':
-            basket = self.params['basket'].split(',')
-            self.filters &= Q(unique_identifier__in=basket)
+
+class PagedBasketQuery(PagedQuery):
+    def __init__(self, request):
+        super().__init__(request)
+
+    def run(self):
+        """
+        request parameter "basket" is a list of unique_identifiers
+        Fetch results from database.
+        """
+        self._register_all_filters()
+        self._register_basket_filter()
+
+        page_obj = None
+        # make sure at least one param was set
+        # so as not to return the whole database
+        if self.filters != Q():
+            # fetch the results
+            q_set = Main.objects.filter(self.filters).order_by(*self.order)
+            paginator = Paginator(q_set, self.results_per_page)
+            page_obj = paginator.get_page(self.page_number)
+
+        # indexes for individual results (not pages)
+        if page_obj:
+            page_obj.start_index = page_obj.start_index()
+            page_obj.end_index = page_obj.end_index()
+        return page_obj
