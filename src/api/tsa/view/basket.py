@@ -13,7 +13,7 @@ from zipfile import ZipFile
 import shutil
 import json
 from tsa.media.Encoder import Mp3Encoder, FlacEncoder, WavLowEncoder
-
+import unidecode
 
 class BasketView(TSAView):
 
@@ -248,6 +248,20 @@ class BasketView(TSAView):
         self._write_csv(results, response)
         return response
 
+    def _encode_list(self, vals):
+        """
+        Handle characters that cannot be encoded into iso directly.
+        BTW the CSV is rendered as iso because otherwise Excel...
+        """
+        resp = []
+        for val in vals:
+            try:
+                str(val).encode('ISO-8859-1')
+                resp.append(val)
+            except UnicodeEncodeError:
+                resp.append(unidecode.unidecode(val))
+        return resp
+
     def _write_csv(self, result_values, file_obj):
         """
         https://docs.python.org/3/library/csv.html
@@ -261,7 +275,8 @@ class BasketView(TSAView):
         # write all rows returned from query into csv table
         writer.writerow(result_values[0].keys())
         for row in result_values:
-            writer.writerow(row.values())
+            vals = self._encode_list(row.values())
+            writer.writerow(vals)
 
     def _json_response(self, results):
         results_list = list(results.values())

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 from django.views import View
-# import logging
+import logging
 from datetime import datetime
 from abc import ABC, abstractmethod
 
@@ -45,15 +45,25 @@ class TSAView(View, ABC):
     def _prepare_context(self, request):
         """ get a set of permission names, used in template for menus etc."""
         context = {}
+
         # user permissions
         context['username'] = request.user.username
         context['permissions'] = request.user.get_all_permissions()
         context['authenticated'] = request.user.is_authenticated
+
         # URL path (used in results_table template), including query
         context['path'] = request.get_full_path()
+
+        # GET or POST parameters
+        params = dict(request.GET.items()) | dict(request.POST.items())
         # requested or default language
         if 'language' in request.GET and request.GET['language']:
             context['language'] = request.GET['language']
         else:
             context['language'] = 'deutsch'
+        # sorting and order
+        if 'order_by' in params:
+            context['order_by'] = params['order_by']
+        if 'sort' in params:
+            context['sort'] = params['sort']
         return context
