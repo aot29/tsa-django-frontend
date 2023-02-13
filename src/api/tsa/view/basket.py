@@ -15,11 +15,17 @@ import json
 from tsa.media.Encoder import Mp3Encoder, FlacEncoder, WavLowEncoder
 import unidecode
 
+
 class BasketView(TSAView):
 
     @require_authentication
     @require_permission('search')
     def get(self, request):
+        return self.post(request)
+
+    @require_authentication
+    @require_permission('search')
+    def post(self, request):
         """
         List the recordings in the basket.
         The contents of the basket is stored in LocalStorage in the browser.
@@ -33,10 +39,10 @@ class BasketView(TSAView):
             http://localhost:8000/search/basket.html?basket=FRA:Accipiter_gentilis_PF00001
 
         """
-        context = self._prepare_context(request)
+        context, params = self._prepare_context(request)
         try:
             # put GET parameters in a dict
-            params = dict(request.GET.items())
+            # params = dict(request.GET.items())
 
             # No searchable get parameters, return empty form
             if self._params_empty(params):
@@ -146,7 +152,7 @@ class BasketView(TSAView):
             if params['metadata_format'] == "csv":
                 with open(os.path.join(folder_path, 'animal_sound_archive.csv'), 'w')\
                         as csv_file:
-                    self._write_csv(results, csv_file)
+                    self._write_csv(results.values(), csv_file)
 
             elif params['metadata_format'] == "json":
                 with open(os.path.join(folder_path, 'animal_sound_archive.json'), 'w')\
@@ -156,33 +162,37 @@ class BasketView(TSAView):
     def _prepare_audio_data(self, params, folder_path, results):
         """put requested audio data in zip folder"""
         if 'audio_format' in params:
-            if params['audio_format'] == "wav_high":
-                for result in results:
-                    from_path, filename, _ = FileResolver.resolve([result])
+            for result in results:
+                try:
+                    # path to original wav file
+                    wav_path, wav_filename, _ = FileResolver.resolve([result])
+                    if not wav_path:
+                        raise ValueError('No WAV file in record')
+
+                    if params['audio_format'] == "wav_high":
+                        # do not convert
+                        from_path = wav_path
+                        filename = wav_filename
+
+                    elif params['audio_format'] == "mp3":
+                        from_path, filename, _ = Mp3Encoder.encode(wav_path)
+
+                    elif params['audio_format'] == "flac":
+                        from_path, filename, _ = FlacEncoder.encode(wav_path)
+
+                    elif params['audio_format'] == "wav_low":
+                        from_path, filename, _ = WavLowEncoder.encode(wav_path)
+
+                    else:
+                        raise Exception('Unknown audio format requested')
+
+                    # copy to temp folder (before zipping in next method)
                     to_path = os.path.join(folder_path, filename)
+                    shutil.copy(from_path, to_path)
 
-            elif params['audio_format'] == "mp3":
-                for result in results:
-                    wav_path, _, _ = FileResolver.resolve([result])
-                    from_path, filename, _ = Mp3Encoder.encode(wav_path)
-                    to_path = os.path.join(folder_path, filename)
-
-            elif params['audio_format'] == "flac":
-                for result in results:
-                    wav_path, _, _ = FileResolver.resolve([result])
-                    from_path, filename, _ = FlacEncoder.encode(wav_path)
-                    to_path = os.path.join(folder_path, filename)
-
-            elif params['audio_format'] == "wav_low":
-                for result in results:
-                    wav_path, _, _ = FileResolver.resolve([result])
-                    from_path, filename, _ = WavLowEncoder.encode(wav_path)
-                    to_path = os.path.join(folder_path, filename)
-
-            else:
-                raise Exception('Unknown audio format requested')
-
-            shutil.copy(from_path, to_path)
+                except ValueError as e:
+                    # audio file not found etc, skip
+                    logging.info("%s %s" % (result.unique_identifier, e))
 
     def _make_zip_folder(self, params):
         """create new folder if it doesn't already exist.
@@ -209,7 +219,7 @@ class BasketView(TSAView):
     def _csv_response(self, results):
         # Create the HttpResponse object with the appropriate CSV header.
         response = HttpResponse(
-            content_type='text/csv; charset=ISO-8859-1',
+            content_type='text/csv; charset=ISO-8859-1',  # required by Excel!!! (EU version)
             headers={'Content-Disposition': 'attachment; filename="animal_sound_archive.csv"'},
         )
         self._write_csv(results.values(), response)
@@ -219,7 +229,7 @@ class BasketView(TSAView):
         # Create the HttpResponse object with the appropriate CSV header.
         # Return only requested columns
         response = HttpResponse(
-            content_type='text/csv; charset=ISO-8859-1',
+            content_type='text/csv; charset=ISO-8859-1', # required by Excel!!! (EU version)
             headers={'Content-Disposition': 'attachment; filename="animal_sound_archive.csv"'},
         )
         if 'requested' in params and params['requested']:

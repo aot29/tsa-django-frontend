@@ -115,12 +115,10 @@ class WavLowEncoder(AbstractEncoder):
         WavLowEncoder._check_inpath(inpath)
         low_filename = '%s_low.wav' % basename(inpath)[0:-4]
         full_low_path = '/tmp/%s' % low_filename
-        logging.info(inpath)
-        logging.info(full_low_path)
         if not exists(full_low_path):
             resp = subprocess.call([
                 'ffmpeg', '-i', inpath, '-f', 'wav',
-                '-acodec', 'pcm_s16le', '-ar', '48000', '-ac', 1,
+                '-acodec', 'pcm_s16le', '-ar', '48000',
                 full_low_path
             ])
             if resp != 0:

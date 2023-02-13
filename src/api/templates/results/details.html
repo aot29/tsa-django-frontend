@@ -11,8 +11,12 @@
 
         <!-- unique id -->
         <div class="row">
-            <div class="col-12" id="unique_identifier">
+            <div class="col-8" id="unique_identifier">
                 <b>{{result.unique_identifier}}</b>
+            </div>
+            <div class="col-4 text-right">
+                <span i18n-key="add_to_basket"></span>
+                <input type="checkbox" value="{{result.unique_identifier}}" name="basket_check"></input>
             </div>
         </div>
 

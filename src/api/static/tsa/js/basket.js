@@ -145,7 +145,7 @@ var all_checked = false;
 document.addEventListener("DOMContentLoaded", () => {
 
     // get all checkboxes on a results table
-    var checkboxes = document.querySelectorAll('.results-wrapper [name="basket_check"]')
+    var checkboxes = document.querySelectorAll('[name="basket_check"]')
     // toggle button
     var toggle_button = document.getElementById('add_all_to_basket');
 
@@ -313,7 +313,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
             // Update the "order_by" field to requested columns (as set in settings)
             // used by download "CSV (only requested columns)" option
-            hidden_field = document.getElementById('hidden_order');
+/*            hidden_field = document.getElementById('hidden_order');
             if (hidden_field) {
                 let url = new URL(window.location);
                 let order = url.searchParams.get('order_by');
@@ -324,6 +324,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 let sort = url.searchParams.get('sort');
                 hidden_field.value = sort;
             }
-        });
+*/        });
     }
 });

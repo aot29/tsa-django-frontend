@@ -47,12 +47,9 @@ class DownloadPdf(AbstractDownloadView):
     @require_authentication
     @require_permission('view_details')
     def get(self, request):
-        context = self._prepare_context(request)
+        context, params = self._prepare_context(request)
 
         try:
-            # put GET parameters in a dict
-            params = dict(request.GET.items())
-
             # if no recording id passed in get params, return empty form
             if 'unique_identifier' not in params:
                 raise Exception('No recording id passed to request')
@@ -88,7 +85,7 @@ class DownloadWav(AbstractDownloadView):
     @require_authentication
     @require_permission('view_details')
     def get(self, request):
-        context = self._prepare_context(request)
+        context, params = self._prepare_context(request)
 
         try:
             full_path, download_filename, download_length = self._read_file(request)
@@ -113,7 +110,7 @@ class DownloadLowWav(AbstractDownloadView):
     @require_authentication
     @require_permission('view_details')
     def get(self, request):
-        context = self._prepare_context(request)
+        context, params = self._prepare_context(request)
 
         try:
             full_path, download_filename, download_length = self._read_file(request)
@@ -141,7 +138,7 @@ class DownloadMp3(AbstractDownloadView):
     @require_authentication
     @require_permission('view_details')
     def get(self, request):
-        context = self._prepare_context(request)
+        context, params = self._prepare_context(request)
 
         try:
             full_path, download_filename, download_length = self._read_file(request)
@@ -169,7 +166,7 @@ class DownloadFlac(AbstractDownloadView):
     @require_authentication
     @require_permission('view_details')
     def get(self, request):
-        context = self._prepare_context(request)
+        context, params = self._prepare_context(request)
 
         try:
             full_path, download_filename, download_length = self._read_file(request)

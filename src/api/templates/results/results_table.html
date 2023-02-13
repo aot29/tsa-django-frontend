@@ -207,14 +207,14 @@
 
 
               <!-- durations and numbers -->
-              {% elif field_name in 'durationinsec,endtimeinsec,end_position,starttimeinsec,recording_number,recording_time,track,altitude' %}
+              {% elif field_name in 'durationinsec,endtimeinsec,end_position,starttimeinsec,recording_number,recording_time,track,altitude,latitude,longitude,unique_identifier' %}
                 <td class="numeral">
                   {{result|get_obj_attr:field_name}}
                 </td>
 
               <!-- these fields are not sortable (not linked to a query) -->
-              {% elif field_name in 'filename,alternate_filename,latitude,longitude,unique_identifier' %}
-                <td class="tag">
+              {% elif field_name in 'filename,alternate_filename' %}
+                <td class="text">
                   {{result|get_obj_attr:field_name}}
                 </td>
 

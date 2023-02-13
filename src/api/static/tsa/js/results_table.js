@@ -260,7 +260,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if ($('#settingsButton')) {
-      $('#settingsButton').attr('title', translations[locale]['settings']);
+      $('#settingsButton').attr('title', translations[locale]['choose_columns']);
     }
 });
 

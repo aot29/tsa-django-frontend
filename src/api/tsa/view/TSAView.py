@@ -66,4 +66,4 @@ class TSAView(View, ABC):
             context['order_by'] = params['order_by']
         if 'sort' in params:
             context['sort'] = params['sort']
-        return context
+        return context, params

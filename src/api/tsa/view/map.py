@@ -14,41 +14,41 @@ class MapView(TSAView):
         """
         Show a map of recording locations.
         Maps are plotted using Leaflet (https://leafletjs.com/) and OpenStreetMap (https://osm.org).
-    
+
         Maps don't use a pager, but return at most max_results (default 200).
         Only results with coordinates are considered.
-        
-        Example: 
+
+        Example:
             http://localhost:8000/search/map.html?species=Garrulus+glandarius&state=Brandenburg
-    
+
         Returns response in HTML format:
         * If results found: Map display of recordings locations.
         * If no parameters are given: returns input form HTML
         * If no results: returns input form HTML and warning.
         """
-        context = self._prepare_context(request)
+        context, params = self._prepare_context(request)
         try:
-            
+
             # put GET parameters in a dict
             params = dict(request.GET.items())
-            
+
             # maximum number of results returned in a map
             if 'map_max' in params and params['map_max']:
                 max_results = int(params['map_max'])
             else:
                 max_results = 200
-    
+
             if self._params_empty(params):
                 # return empty form
                 return render(request, 'search/search.html', context)
             else:
-                # always filter for coords 
+                # always filter for coords
                 #request.GET['has_coords'] = 'true'
                 # pass the parameters to a query handler object, run the query
                 # don't use a pager for the map
                 query = MapQuery(request)
                 results = query.run()
-    
+
                 # serialize the results as HTML
                 if results:
                     results_returned = results.values()[:min(max_results, len(results))]
@@ -75,12 +75,12 @@ class MapView(TSAView):
                         # there are results, but none with geographical coordinates
                         context['warning'] = 'no_coords'
                         return render(request, 'results/map_list.html', context)
-    
+
                 # no results: return search form and warning
                 else:
                     context['warning'] = 'no_coords'
                     return render(request, 'search/search.html', context)
-    
+
         except Exception as error:
             logging.exception(error)
             context['error'] = 'server_error'
