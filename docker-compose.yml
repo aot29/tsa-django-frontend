@@ -23,6 +23,7 @@ services:
       - "./src:/src"
       - "${SHORTS}:/var/apache/tierstimmenarchiv.de/html/recordings"
       - "${WAVDATA}:/wavdata"
+      - "./cache:/cache"
       - "./tests:/tests"
     links:
       - db

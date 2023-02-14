@@ -89,13 +89,14 @@ class DownloadWav(AbstractDownloadView):
 
         try:
             full_path, download_filename, download_length = self._read_file(request)
-
+            # always return lowercase extention
+            attachment_name = smart_str("%s.wav" % download_filename[:-4])
             # Create the HttpResponse object with the appropriate header.
             with open(full_path, 'rb') as fsock:
                 response = HttpResponse(fsock.read())
                 response['Content-Type'] = 'audio/wav'
                 response['Content-Disposition'] = \
-                    'attachment; filename=%s' % smart_str(download_filename)
+                    'attachment; filename=%s' % attachment_name
                 response['Content-Length'] = download_length
             return response
 

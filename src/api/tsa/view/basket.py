@@ -18,6 +18,8 @@ import unidecode
 
 class BasketView(TSAView):
 
+    CACHE = "/cache"
+
     @require_authentication
     @require_permission('search')
     def get(self, request):
@@ -201,7 +203,7 @@ class BasketView(TSAView):
         md5_str = hashlib.md5()
         md5_str.update(str(params).encode())
         folder_name = md5_str.hexdigest()
-        folder_path = os.path.join('/tmp', folder_name)
+        folder_path = os.path.join(BasketView.CACHE, folder_name)
         if not os.path.isdir(folder_path):
             os.makedirs(folder_path)
         return folder_path
