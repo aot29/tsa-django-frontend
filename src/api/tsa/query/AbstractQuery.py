@@ -186,7 +186,7 @@ class AbstractQuery(ABC):
         if level not in query_level_tpl.keys():
             raise Exception('unknown taxon level')
         query_tpl = """
-            select unique(main.species) from system,main
+            select unique(main.species) from tsa_data.system,tsa_data.main
             where main.species=system.artname
             and %s and main.recording_type not in ('c', 'd')""" % query_level_tpl[level]
 
@@ -270,12 +270,12 @@ class AbstractQuery(ABC):
                 # (self.language is set in __init__)
                 if self.language == 'deutsch':
                     # country is stored in column Bundesland in German.
-                    iso_two_chars = Laender.objects.filter(
+                    iso_two_chars = Laender.objects.using('data').filter(
                         bundesland=self.params['country'])\
                         .values_list('iso_two_chars', flat=True)[0]
                 else:
                     # in the Laender table, the country full english name is called 'country'
-                    iso_two_chars = Laender.objects.filter(
+                    iso_two_chars = Laender.objects.using('data').filter(
                         country=self.params['country'])\
                         .values_list('iso_two_chars', flat=True)[0]
 
@@ -338,7 +338,7 @@ class AbstractQuery(ABC):
         value = self.params[param_name].split('(')[0].strip()
         # get the latin name from the common name
         # param_name is "deutscher_name" or "english_name"
-        q_set = System.objects.filter(
+        q_set = System.objects.using('data').filter(
             Q(**{param_name.lower(): value})
         ).values_list('artname', flat=True)
         # register a new filter with the resolved species name
@@ -387,7 +387,7 @@ class AbstractQuery(ABC):
         either 'deutscher_name' or 'english_name'.
         """
         for result in page_obj:
-            q_set = System.objects.filter(artname=result.species)
+            q_set = System.objects.using('data').filter(artname=result.species)
             species_full = list(q_set.values())
 
             if len(species_full) > 0:
@@ -408,7 +408,7 @@ class AbstractQuery(ABC):
         for result in results:
             if result.country == '':
                 continue
-            q_set = Laender.objects.filter(
+            q_set = Laender.objects.using('data').filter(
                                iso_two_chars=result.country
                          ).values_list('bundesland', flat=True)
             country_full = list(q_set.values())

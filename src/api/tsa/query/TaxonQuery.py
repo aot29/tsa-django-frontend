@@ -57,15 +57,16 @@ class TaxonQuery():
         if level not in query_level_tpl.keys():
             raise Exception('unknown taxon level')
 
+        # use raw query here, as keys are missing in original DB
         # constrain results to allowed recording types
         if 'internal_material' not in self.request.user.get_all_permissions():
             query_tpl = """select count(main.unique_identifier)
-                from system, main
+                from tsa_data.system, tsa_data.main
                 where main.species=system.artname
                 and %s and main.recording_type not in ('c', 'd')""" % query_level_tpl[level]
         else:
             query_tpl = """select count(main.unique_identifier)
-                from system,main
+                from tsa_data.system,tsa_data.main
                 where main.species=system.artname and %s""" % query_level_tpl[level]
 
         with connection.cursor() as cursor:
@@ -75,7 +76,7 @@ class TaxonQuery():
 
     def _get_class(self):
         """Return classes in system table"""
-        vals = System.objects\
+        vals = System.objects.using('data')\
             .filter(klasse__isnull=False)\
             .values('klasse').distinct().order_by('klasse')
         for taxon in vals:
@@ -94,7 +95,7 @@ class TaxonQuery():
         * orders in this class
         """
         tree = self._get_class()
-        vals = System.objects\
+        vals = System.objects.using('data')\
             .filter(klasse=class_name, ordo__isnull=False)\
             .values('ordo', 'ordnung_dt_field')\
             .distinct().order_by('ordo')
@@ -115,7 +116,7 @@ class TaxonQuery():
         """Return families in this order in system table"""
         class_name = self.params['class']
         tree = self._get_ordo(class_name)
-        vals = System.objects\
+        vals = System.objects.using('data')\
             .filter(ordo=order_name, familia__isnull=False)\
             .values('familia', 'familie_dt_field', 'familia_en')\
             .distinct().order_by('familia')
@@ -138,7 +139,7 @@ class TaxonQuery():
         class_name = self.params['class']
         order_name = self.params['ordo']
         tree = self._get_familia(order_name)
-        vals = System.objects\
+        vals = System.objects.using('data')\
             .filter(familia=family_name, genus__isnull=False)\
             .values('genus')\
             .distinct().order_by('genus')
@@ -158,7 +159,7 @@ class TaxonQuery():
         order_name = self.params['ordo']
         family_name = self.params['familia']
         tree = self._get_genus(family_name)
-        vals = System.objects\
+        vals = System.objects.using('data')\
             .filter(genus=genus_name, species__isnull=False)\
             .values('species', 'deutscher_name', 'english_name')\
             .distinct().order_by('species')

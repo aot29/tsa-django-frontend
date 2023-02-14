@@ -52,7 +52,7 @@ class Query(AbstractQuery):
             if 'internal_material' not in self.request.user.get_all_permissions():
                 self.filters &= ~Q(recording_type__in=('c', 'd'))
             # fetch the results
-            q_set = Main.objects.filter(self.filters).order_by(*self.order)
+            q_set = Main.objects.using('data').filter(self.filters).order_by(*self.order)
             # URL to short mp3 file
             q_set = self._set_short_mp3(q_set)
         return q_set
@@ -105,7 +105,7 @@ class DetailsQuery(Query):
         # so as not to return the whole database
         if self.filters != Q():
             # fetch the results
-            page_obj = Main.objects.filter(self.filters)
+            page_obj = Main.objects.using('data').filter(self.filters)
             page_obj = self._set_country(page_obj)
             page_obj = self._set_common_name(page_obj)
             # URL to tape label PDF
@@ -144,7 +144,7 @@ class MapQuery(Query):
             if 'internal_material' not in self.request.user.get_all_permissions():
                 self.filters &= ~Q(recording_type__in=('c', 'd'))
             # fetch the results
-            q_set = Main.objects.filter(self.filters).order_by(*self.order)
+            q_set = Main.objects.using('data').filter(self.filters).order_by(*self.order)
         return q_set
 
 
@@ -185,7 +185,7 @@ class PagedQuery(Query):
         # so as not to return the whole database
         if self.filters != Q():
             # fetch the results
-            q_set = Main.objects.filter(self.filters).order_by(*self.order)
+            q_set = Main.objects.using('data').filter(self.filters).order_by(*self.order)
             paginator = Paginator(q_set, self.results_per_page)
             page_obj = paginator.get_page(self.page_number)
             page_obj = self._set_country(page_obj)
@@ -218,7 +218,7 @@ class BasketQuery(PagedQuery):
         # so as not to return the whole database
         if self.filters != Q():
             # fetch the results
-            page_obj = Main.objects.filter(self.filters)
+            page_obj = Main.objects.using('data').filter(self.filters)
 
         return page_obj
 
@@ -240,7 +240,7 @@ class PagedBasketQuery(PagedQuery):
         # so as not to return the whole database
         if self.filters != Q():
             # fetch the results
-            q_set = Main.objects.filter(self.filters).order_by(*self.order)
+            q_set = Main.objects.using('data').filter(self.filters).order_by(*self.order)
             paginator = Paginator(q_set, self.results_per_page)
             page_obj = paginator.get_page(self.page_number)
             page_obj = self._set_country(page_obj)

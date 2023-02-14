@@ -43,12 +43,12 @@ class Species(AbstractAutocomplete):
             if 'internal_material' not in self.params['user'].get_all_permissions():
                 filters &= ~Q(recording_type__in=('c', 'd'))
             resolved_names =\
-                Main.objects.filter(filters).values_list('species', flat=True).distinct()
+                Main.objects.using('data').filter(filters).values_list('species', flat=True).distinct()
             # get the german names of species in the db
             # from the system table, append the common name to the latin name,
             # e.g. "Accipiter gentilis (northern goshawk)"
             results =\
-                System.objects.filter(artname__in=resolved_names).values_list(
+                System.objects.using('data').filter(artname__in=resolved_names).values_list(
                                                                     'deutscher_name', flat=True)
             if 'language' in self.params and self.params['language'] == 'deutsch':
                 results = [
@@ -80,7 +80,7 @@ class AbstractCommonName(AbstractAutocomplete):
         resolved_names = []
         # check that species is in database
         for latin_name in latin_names:
-            r_set = Main.objects\
+            r_set = Main.objects.using('data')\
                     .filter(species__istartswith=latin_name)\
                     .values_list('species', flat=True).distinct()
             if len(r_set) > 0:
@@ -110,16 +110,16 @@ class EnglishName(AbstractCommonName):
         results = []
         if self.check('common_name'):
             # resolve common name to latin name
-            latin_names = System.objects\
+            latin_names = System.objects.using('data')\
                             .filter(english_name__icontains=self.params['common_name'])\
                             .values_list('artname', flat=True)
             # filter out names not in db
             resolved_names = self._filter_names(latin_names)
             # get the english names of species in the db
             # from the system table
-            results = System.objects.\
-                filter(artname__in=resolved_names).\
-                values_list('english_name', flat=True)
+            results = System.objects.using('data')\
+                .filter(artname__in=resolved_names)\
+                .values_list('english_name', flat=True)
             results = [
                 "%s (%s)" % (result['english_name'].capitalize(), result['artname'])
                 for result in results.values()]
@@ -146,14 +146,14 @@ class GermanName(AbstractCommonName):
         results = []
         if self.check('common_name'):
             # resolve common name to latin name
-            latin_names = System.objects\
+            latin_names = System.objects.using('data')\
                 .filter(deutscher_name__icontains=self.params['common_name'])\
                 .values_list('artname', flat=True)
             # filter out names not in db
             resolved_names = self._filter_names(latin_names)
             # get the german names of species in the db
             # from the system table
-            results = System.objects\
+            results = System.objects.using('data')\
                 .filter(artname__in=resolved_names)\
                 .values_list('deutscher_name', flat=True)
             results = [
@@ -172,12 +172,12 @@ class Countries(AbstractAutocomplete):
         results = []
         if self.params['language'] == 'english':
             if self.check('country'):
-                results = Laender.objects\
+                results = Laender.objects.using('data')\
                     .filter(country__icontains=self.params['country'])\
                     .values_list('country', flat=True)
         elif self.params['language'] == 'deutsch':
             if self.check('country'):
-                results = Laender.objects\
+                results = Laender.objects.using('data')\
                     .filter(bundesland__icontains=self.params['country'])\
                     .values_list('bundesland', flat=True)
         return results
@@ -192,7 +192,7 @@ class States(AbstractAutocomplete):
         """Fetch results from database."""
         results = []
         if self.check('state'):
-            results = Main.objects\
+            results = Main.objects.using('data')\
                 .filter(state__icontains=self.params['state'])\
                 .values_list('state', flat=True).distinct()
         return results
@@ -207,7 +207,7 @@ class Areas(AbstractAutocomplete):
         """Fetch results from database."""
         results = []
         if self.check('administrative_area'):
-            results = Main.objects\
+            results = Main.objects.using('data')\
                 .filter(administrative_area__icontains=self.params['administrative_area'])\
                 .values_list('administrative_area', flat=True).distinct()
         return results
@@ -222,7 +222,7 @@ class Scene(AbstractAutocomplete):
         """Fetch results from database."""
         results = []
         if self.check('scene'):
-            results = Main.objects\
+            results = Main.objects.using('data')\
                 .filter(scenic_area__icontains=self.params['scene'])\
                 .values_list('scenic_area', flat=True).distinct()
         return results
@@ -237,7 +237,7 @@ class Localities(AbstractAutocomplete):
         """Fetch results from database."""
         results = []
         if self.check('locality'):
-            results = Main.objects\
+            results = Main.objects.using('data')\
                 .filter(locality__icontains=self.params['locality'])\
                 .values_list('locality', flat=True).distinct()
         return results
@@ -252,7 +252,7 @@ class Recordist(AbstractAutocomplete):
         """Fetch results from database."""
         results = []
         if self.check('recordist'):
-            results = Main.objects\
+            results = Main.objects.using('data')\
                 .filter(author__icontains=self.params['recordist'])\
                 .values_list('author', flat=True).distinct()
         return results
@@ -267,7 +267,7 @@ class Equipment(AbstractAutocomplete):
         """Fetch results from database."""
         results = []
         if self.check('equipment'):
-            results = Main.objects\
+            results = Main.objects.using('data')\
                 .filter(recording_equipment__icontains=self.params['equipment'])\
                 .values_list('recording_equipment', flat=True).distinct()
         return results
@@ -282,7 +282,7 @@ class Collection(AbstractAutocomplete):
         """Fetch results from database."""
         results = []
         if self.check('collection'):
-            results = Main.objects\
+            results = Main.objects.using('data')\
                 .filter(collection__icontains=self.params['collection'])\
                 .values_list('collection', flat=True).distinct()
         return results
@@ -297,7 +297,7 @@ class Uid(AbstractAutocomplete):
         """Fetch results from database."""
         results = []
         if self.check('unique_identifier'):
-            results = Main.objects\
+            results = Main.objects.using('data')\
                 .filter(unique_identifier__icontains=self.params['unique_identifier'])\
                 .values_list('unique_identifier', flat=True).distinct()
         return results
@@ -312,7 +312,7 @@ class Habitat(AbstractAutocomplete):
         """Fetch results from database."""
         results = []
         if self.check('habitat'):
-            results = Main.objects\
+            results = Main.objects.using('data')\
                 .filter(habitat__icontains=self.params['habitat'])\
                 .values_list('habitat', flat=True).distinct()
         return results
@@ -327,7 +327,7 @@ class SoundType(AbstractAutocomplete):
         """Fetch results from database."""
         results = []
         if self.check('sound_type'):
-            results = Main.objects\
+            results = Main.objects.using('data')\
                 .filter(sound_type__icontains=self.params['sound_type'])\
                 .values_list('sound_type', flat=True).distinct()
         return results
@@ -346,12 +346,12 @@ class Tape(AbstractAutocomplete):
         if self.check('tape'):
             if not self.params['tape_number']:
                 # only tape identifier has been requested so far
-                results = Main.objects\
+                results = Main.objects.using('data')\
                     .filter(tape_identifier__istartswith=self.params['tape_identifier'])\
                     .values('tape_identifier', 'tape_number')
             else:
                 # tape identifier and number requested
-                results = Main.objects\
+                results = Main.objects.using('data')\
                     .filter(
                         Q(tape_identifier__iexact=self.params['tape_identifier'])
                         & Q(tape_number__istartswith=self.params['tape_number'])

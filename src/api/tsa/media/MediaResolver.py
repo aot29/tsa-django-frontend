@@ -74,21 +74,29 @@ class FileResolver(AbstractMediaResolver):
             raise Exception('Unknown Collection %s' % collection)
         collection = collections[collection]
         filepath = recording.filepath
-
         if not recording.filename:
             return None, None, None
 
-        download_filename = '%s.wav' % recording.filename.strip()
+        # check with case-sensitive extention
+        download_filename1 = '%s.wav' % recording.filename.strip()
         # this is the path as mounted in the container
-        full_path = '/wavdata/%s/%s/%s' % (
-                        collection, filepath, download_filename
+        full_path1 = '/wavdata/%s/%s/%s' % (
+                        collection, filepath, download_filename1
+                    )
+        download_filename2 = '%s.WAV' % recording.filename.strip()
+        # this is the path as mounted in the container
+        full_path2 = '/wavdata/%s/%s/%s' % (
+                        collection, filepath, download_filename2
                     )
         # check that the file exists on the server
-        if not exists(full_path):
-            return None, None, None
+        if exists(full_path1):
+            download_length = getsize(full_path1)
+            return full_path1, download_filename1, download_length
+        elif exists(full_path2):
+            download_length = getsize(full_path2)
+            return full_path2, download_filename2, download_length
         else:
-            download_length = getsize(full_path)
-            return full_path, download_filename, download_length
+            return None, None, None
 
 
 class PortalShortResolver(AbstractMediaResolver):

@@ -6,3 +6,4 @@ src/api/db.sqlite3
 src_BACKUP/
 dump_*.sql
 setup/dump/*
+cache
