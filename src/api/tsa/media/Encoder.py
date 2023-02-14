@@ -19,7 +19,6 @@ class AbstractEncoder(ABC):
         raise NotImplementedError
 
     def _check_inpath(inpath):
-        logging.info(inpath)
         if not inpath:
             raise ValueError("No input file was given.")
 

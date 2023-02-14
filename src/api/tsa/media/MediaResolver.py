@@ -74,17 +74,17 @@ class FileResolver(AbstractMediaResolver):
             raise Exception('Unknown Collection %s' % collection)
         collection = collections[collection]
         filepath = recording.filepath
+
         if not recording.filename:
             return None, None, None
 
-        # check with case-sensitive extention
-        download_filename1 = '%s.wav' % recording.filename.strip()
         # this is the path as mounted in the container
+        # extensions are case-sensitive on Linux, and both .wav and .WAV may exist on the server
+        download_filename1 = '%s.wav' % recording.filename.strip()
         full_path1 = '/wavdata/%s/%s/%s' % (
                         collection, filepath, download_filename1
                     )
         download_filename2 = '%s.WAV' % recording.filename.strip()
-        # this is the path as mounted in the container
         full_path2 = '/wavdata/%s/%s/%s' % (
                         collection, filepath, download_filename2
                     )

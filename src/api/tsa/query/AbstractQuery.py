@@ -123,10 +123,10 @@ class AbstractQuery(ABC):
                 continue
 
             # attempt long file as mp3
-            full_path, download_filename, download_length = FileResolver.resolve([result])
-            if full_path:
-                result.short_url = '/download.mp3?unique_identifier=%s' % result.unique_identifier
-                continue
+            # full_path, download_filename, download_length = FileResolver.resolve([result])
+            # if full_path:
+            #    result.short_url = '/download.mp3?unique_identifier=%s' % result.unique_identifier
+            #    continue
 
             # no URL found
             result.short_url = None
