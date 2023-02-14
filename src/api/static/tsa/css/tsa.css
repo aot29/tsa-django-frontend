@@ -254,27 +254,26 @@ button.btn-primary:not(:disabled):not(.disabled):active,
     line-height: 1.2em;
     color: rgb(26, 26, 26);
 }
-.mfn-page__footer {
-    margin-top: 5rem;
-    background-color: #1a1a1a;
-    bottom: 0;
-    min-height: 200px;
+
+/* FOOTER */
+.page-footer {
+    margin-top: 3rem;
+    margin-left: 0;
+    margin-right: 0;
+    overflow: hidden;
 }
-.mfn-footer__container {
-    margin: 0;
-}
-.mfn-footer__container ul {
+
+.page-footer ul {
     display: flex;
 }
-.mfn-footer__container ul li {
+.page-footer ul li {
     padding: 1rem;
 }
-.mfn-footer__container ul li a {
+.page-footer ul li a {
     color: #7da30b;
 }
-.mfn-footer__container ul li a:hover {
-    color: #fff;
-    text-decoration: none;
+.page-footer ul li a:hover {
+    color: #7da30b;
 }
 #collapseDate input[type=checkbox] {
     margin-right: 1rem;
@@ -541,6 +540,18 @@ td.play {
     margin-bottom: 0.5rem;
 }
 
+/* audio throbber */
+#throbber {
+    visibility: hidden;
+    position: absolute;
+    width: 100%;
+    text-align: center;
+}
+#throbber img {
+    max-width: 20px;
+    padding-top: 10px;
+}
+
 /* Details grids */
 .property {
     width: 40%;
@@ -574,10 +585,6 @@ td.play {
     display: inline;
 }
 /* error page */
-body.error .page-footer {
-    position: absolute;
-    width: 100%;
-}
 body.error button.close {
     display: none;
 }

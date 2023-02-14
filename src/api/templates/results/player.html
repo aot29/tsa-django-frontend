@@ -1,10 +1,14 @@
 {% if result.filename %}
+{% load static %}
 <div class="row align-items-end audio-wrapper">
     <div class="col-6">
-        <audio 
-            class="maxi" 
-            src="/download.mp3?unique_identifier={{result.unique_identifier}}" 
-            controls preload="metadata"            
+        <div id="throbber">
+            <img src="{% static 'img/throbber.gif' %}" title="loading...">
+        </div>
+        <audio
+            class="maxi" id="audioplayer"
+            src="/download.mp3?unique_identifier={{result.unique_identifier}}"
+            controls preload="metadata"
             />
     </div>
     <div class="col-3">
@@ -41,8 +45,8 @@
                 <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/3.0/de/legalcode">{{result.usage_permission}}</a>
             {% elif result.usage_permission %}
                 {{result.usage_permission}}
-            {% else %} 
-                <span i18n-key="not_specified"  class="details_warning"/></span> 
+            {% else %}
+                <span i18n-key="not_specified"  class="details_warning"/></span>
             {% endif %}
         {% else %}
             {% if 'CC BY-SA' == result.usage_permission %}
@@ -53,10 +57,10 @@
                 <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/3.0/legalcode">{{result.usage_permission}}</a>
             {% elif result.usage_permission %}
                 {{result.usage_permission}}
-            {% else %} 
-                <span i18n-key="not_specified"  class="details_warning"/></span> 
+            {% else %}
+                <span i18n-key="not_specified"  class="details_warning"/></span>
             {% endif %}
         {% endif %}
     </div>
-</div> 
+</div>
 {% endif %}
