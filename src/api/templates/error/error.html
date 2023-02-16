@@ -6,7 +6,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     {% load static %}
-    <!-- Stuff required by all pages -->    
+    <!-- Stuff required by all pages -->
     <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
     <link rel="stylesheet" href="{% static 'css/tsa.css' %}">
     <script src="{% static 'jquery-3.6.1.min.js' %}"></script>
@@ -14,14 +14,33 @@
     <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
     <script src="{% static 'js/i18n.json' %}"></script>
     <script src="{% static 'js/tsa.js' %}"></script>
+
+    <!-- Stuff required for search pages -->
+    <link rel="stylesheet" href="{% static 'css/range.css' %}">
+    <script src="{% static 'bootstrap-autocomplete.min.js' %}"></script>
+    <script src="{% static 'js/results_table.js' %}"></script>
+    <script src="{% static 'js/results_settings.js' %}"></script>
+
+    <!-- search.js must come after results_*.js (event listeners order)-->
+    <script src="{% static 'js/search.js' %}"></script>
+
+    <script src="{% static 'js/autocomplete.js' %}"></script>
+    <script src="{% static 'js/date.js' %}"></script>
+    <script src="{% static 'js/taxa.js' %}"></script>
+    <script src="{% static 'js/audio.js' %}"></script>
+    <script src="{% static 'js/map.js' %}"></script>
+    <script src="{% static 'js/details.js' %}"></script>
+    <script src="{% static 'js/basket.js' %}"></script>
+    <script type= "text/javascript" src= "{% static 'bootstrap-datepicker.min.js' %}"></script>
+    <link rel= "stylesheet" href= "{% static 'bootstrap-datepicker3.css' %}"/>
   </head>
   <body class="error">
-  
+
     {% include "page_header.html" %}
     <div class="page">
     {% include "alerts.html" %}
     </div>
 
-    {% include "page_footer.html" %}    
+    {% include "page_footer.html" %}
     </body>
 </html>

@@ -21,8 +21,8 @@ class CsvView(TSAView):
         http://localhost:8000/search/query.csv?species=Accipiter%20gentilis&locality=Oberholz
     """
 
-    @require_authentication
-    @require_permission('search')
+#    @require_authentication
+#    @require_permission('search')
     def get(self, request):
         """
         Query the recordings database.

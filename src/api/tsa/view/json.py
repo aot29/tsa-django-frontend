@@ -11,8 +11,8 @@ logging.basicConfig(level='INFO')
 
 class QueryJsonView(TSAView):
 
-    @require_authentication
-    @require_permission('search')
+#    @require_authentication
+#    @require_permission('search')
     def get(self, request):
         """
         Query the recordings database.
@@ -63,8 +63,8 @@ class QueryJsonView(TSAView):
 
 class DetailsJsonView(TSAView):
 
-    @require_authentication
-    @require_permission('view_details')
+#    @require_authentication
+#    @require_permission('view_details')
     def get(self, request):
         """
         Show details of a single recording identified by unique_id, passed as GET parameter.
@@ -104,8 +104,8 @@ class FieldListJsonView(TSAView):
 
     Returns JSON list of field names
     """
-    @require_authentication
-    @require_permission('search')
+#    @require_authentication
+#    @require_permission('search')
     def get(self, request):
         try:
             query = Query(request)

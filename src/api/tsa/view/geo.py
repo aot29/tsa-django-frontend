@@ -12,8 +12,8 @@ from tsa.view.decorators import require_authentication, require_permission
 
 class GeoKmlView(TSAView):
 
-    @require_authentication
-    @require_permission('search')
+#    @require_authentication
+#    @require_permission('search')
     def get(self, request):
         """
         Get Keyhole Markup Language (KML) list of recording geodata.
@@ -67,8 +67,8 @@ class GeoKmlView(TSAView):
 
 class GeoJsonView(TSAView):
 
-    @require_authentication
-    @require_permission('search')
+#    @require_authentication
+#    @require_permission('search')
     def get(self, request):
         """
         Get GeoJSON list of recording geodata.

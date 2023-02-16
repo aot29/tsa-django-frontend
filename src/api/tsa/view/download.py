@@ -44,8 +44,8 @@ class AbstractDownloadView(TSAView, ABC):
 class DownloadPdf(AbstractDownloadView):
     """Download tape label as Pdf"""
 
-    @require_authentication
-    @require_permission('view_details')
+#    @require_authentication
+#    @require_permission('view_details')
     def get(self, request):
         context, params = self._prepare_context(request)
 
@@ -82,8 +82,8 @@ class DownloadPdf(AbstractDownloadView):
 
 class DownloadWav(AbstractDownloadView):
 
-    @require_authentication
-    @require_permission('view_details')
+#    @require_authentication
+#    @require_permission('view_details')
     def get(self, request):
         context, params = self._prepare_context(request)
 
@@ -108,8 +108,8 @@ class DownloadWav(AbstractDownloadView):
 
 class DownloadLowWav(AbstractDownloadView):
 
-    @require_authentication
-    @require_permission('view_details')
+#    @require_authentication
+#    @require_permission('view_details')
     def get(self, request):
         context, params = self._prepare_context(request)
 
@@ -136,8 +136,8 @@ class DownloadLowWav(AbstractDownloadView):
 
 class DownloadMp3(AbstractDownloadView):
 
-    @require_authentication
-    @require_permission('view_details')
+#    @require_authentication
+#    @require_permission('view_details')
     def get(self, request):
         context, params = self._prepare_context(request)
 
@@ -164,8 +164,8 @@ class DownloadMp3(AbstractDownloadView):
 
 class DownloadFlac(AbstractDownloadView):
 
-    @require_authentication
-    @require_permission('view_details')
+#    @require_authentication
+#    @require_permission('view_details')
     def get(self, request):
         context, params = self._prepare_context(request)
 

@@ -68,7 +68,6 @@
 
                 <!--USER-->
                 <div class="col-1">
-                    {% if authenticated %}
                         <button class="btn btn-link dropdown-toggle"
                             type="button" id="dropdownUserButton"
                             data-toggle="dropdown"
@@ -77,6 +76,7 @@
                         </button>
                         <div class="dropdown-menu dropdown-menu-right"
                             aria-labelledby="dropdownUserButton">
+                        {% if authenticated %}
                             <div class="user_info">
                                 <div class="username">
                                 {% if username == 'guest' %}
@@ -89,8 +89,11 @@
                             <div class="dropdown-divider"></div>
                             <!-- logout -->
                             <a class="dropdown-item" href="/logout"><span i18n-key="logout">Log out</span></a>
+                        {% else %}
+                            <!-- login -->
+                            <a class="dropdown-item" href="/login"><span i18n-key="login">Log in</span></a>
+                        {% endif %}
                         </div>
-                    {% endif %}
                 </div>
 
                 <!--MENU-->

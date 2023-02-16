@@ -10,8 +10,8 @@ logging.basicConfig(level='INFO')
 
 class QueryView(TSAView):
 
-    @require_authentication
-    @require_permission('search')
+#    @require_authentication
+#    @require_permission('search')
     def get(self, request):
         """
         Query the recordings database using a HTML form.
@@ -74,8 +74,8 @@ class QueryView(TSAView):
 
 class DetailsView(TSAView):
 
-    @require_authentication
-    @require_permission('view_details')
+#    @require_authentication
+#    @require_permission('view_details')
     def get(self, request):
         """
         Show details of a single recording identified by unique_id, passed as GET parameter.

@@ -20,13 +20,13 @@ class BasketView(TSAView):
 
     CACHE = "/cache"
 
-    @require_authentication
-    @require_permission('search')
+#    @require_authentication
+#    @require_permission('search')
     def get(self, request):
         return self.post(request)
 
-    @require_authentication
-    @require_permission('search')
+#    @require_authentication
+#    @require_permission('search')
     def post(self, request):
         """
         List the recordings in the basket.

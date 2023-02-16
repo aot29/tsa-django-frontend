@@ -8,8 +8,8 @@ from tsa.view.decorators import require_authentication, require_permission
 
 class MapView(TSAView):
 
-    @require_authentication
-    @require_permission('search')
+#    @require_authentication
+#    @require_permission('search')
     def get(self, request):
         """
         Show a map of recording locations.

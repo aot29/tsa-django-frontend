@@ -10,8 +10,8 @@ logging.basicConfig(level='INFO')
 
 class TaxonJsonView(TSAView):
 
-    @require_authentication
-    @require_permission('search')
+#    @require_authentication
+#    @require_permission('search')
     def get(self, request):
         """
         Query taxa in the database. Taxa are stored in the System table.
