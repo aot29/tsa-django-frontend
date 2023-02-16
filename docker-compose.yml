@@ -14,7 +14,22 @@ x-common-variables: &tsa_variables
 
 services:
 
-  frontend:
+  tsa-proxy:
+    image: docker-registry.naturkundemuseum.berlin/tsa/tsa-pound:latest
+    container_name: "tsa-proxy"
+    ports:
+      - "8899:80"
+      - "443:443"
+    volumes:
+      - "./setup/pound.cfg:/etc/pound/pound.cfg"
+    restart: "${RESTART:-unless-stopped}"
+    links:
+      - tsa-frontend
+#      - tsa-input
+    environment:
+      - HOST=${HOST}
+
+  tsa-frontend:
     image: "docker-registry.naturkundemuseum.berlin/tsa/tsa-django-frontend"
     container_name: "tsa-django-frontend"
     ports:
@@ -25,24 +40,11 @@ services:
       - "${WAVDATA}:/wavdata"
       - "./cache:/cache"
       - "./tests:/tests"
-    links:
-      - db
-    depends_on:
-      - db
     restart: "${RESTART:-unless-stopped}"
     environment:
       <<: *tsa_variables
     tty: true
     entrypoint: /bin/bash ./src/entrypoint.sh
-
-  db:
-    image: "mariadb:10.8"
-    container_name: "tsa-db-django-frontend"
-    restart: "${RESTART:-unless-stopped}"
-    volumes:
-      - tsa-mysql-data-api:/var/lib/mysql
-    environment:
-      <<: *tsa_variables
 
 volumes:
   tsa-mysql-data-api:
