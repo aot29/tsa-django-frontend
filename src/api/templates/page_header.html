@@ -30,7 +30,6 @@
 
                 <!-- SEARCH BUTTON -->
                 <div class="col-1">
-                {% if 'search' in permissions %}
                     <div class="dropdown search_main_menu">
                         <button class="btn btn-link dropdown-toggle"
                             type="button" id="searchMenuButton"
@@ -48,7 +47,6 @@
                             </a>
                         </div>
                     </div>
-                {% endif %}
                 </div>
 
                 <!-- BASKET -->
@@ -98,8 +96,7 @@
 
                 <!--MENU-->
                 <div class="col-1">
-                    {% if authenticated %}
-                    {%if 'suggest_data' in permissions or 'user_administration' in permissions %}
+                    {% if authenticated and permissions %}
                         <button class="btn btn-link dropdown-toggle"
                             type="button" id="dropdownMenuButton"
                             data-toggle="dropdown"
@@ -109,16 +106,17 @@
                         <div
                             class="dropdown-menu dropdown-menu-right"
                             aria-labelledby="dropdownMenuButton">
+
                             <!-- link to Eingabeinterface -->
                             {% if 'suggest_data' in permissions %}
                                 <a class="dropdown-item" href="/EingabeInterface"><span i18n-key="suggest_data">Suggest data</span></a>
                             {% endif %}
-                            <!-- user admin -->
-                            {% if 'user_administration' in permissions %}
-                                <a class="dropdown-item" href="/accounts"><span i18n-key="user_administration">User administration</span></a>
+
+                            <!-- ADMIN -->
+                            {% if 'edit_tables' in permissions or 'user_administration' in permissions or 'connect_database' in permissions %}
+                                <a class="dropdown-item" href="/webinterface/contents/login.php"><span i18n-key="admin_backend">admin backend</span></a>
                             {% endif %}
                         </div>
-                    {% endif %}
                     {% endif %}
                 </div>
 

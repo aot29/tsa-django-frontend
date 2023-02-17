@@ -229,11 +229,9 @@
 
             <td>
             <!-- DETAILS and SELECT for BASKET (always last columns) -->
-                {% if 'view_details' in permissions %}
                 <a href="showdetails.html?unique_identifier={{result.unique_identifier}}&language={{language}}">
                     details...
                 </a>
-                {% endif %}
             </td>
             <td class="select">
                 {% if 'query.html' in path %}

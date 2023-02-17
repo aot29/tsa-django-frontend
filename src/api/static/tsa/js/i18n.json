@@ -186,6 +186,7 @@ const translations = {
         "audio_format": "Audio format",
         "download_flac": "FLAC",
         "download_mp3": "MP3",
+        "admin_backend": "Administration"
     },
     "deutsch": {
         "tsa": "Tierstimmenarchiv",
@@ -374,5 +375,6 @@ const translations = {
         "audio_format": "Audioformat",
         "download_flac": "FLAC",
         "download_mp3": "MP3",
+        "admin_backend": "Verwaltung"
     }
 }
