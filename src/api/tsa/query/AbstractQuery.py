@@ -19,7 +19,7 @@ class AbstractQuery(ABC):
     def _register_all_filters(self):
         # constrain results to allowed recording types
         if 'internal_material' not in self.request.user.get_all_permissions():
-            self.filters &= ~Q(recording_type__in=('c', 'd'))
+            self.filters &= ~Q(recording_type__in=('c', 'd', 'b', 'p', 's'))
 
         # list all the fields in the Main model
         self.field_list = self._get_field_list()
@@ -92,7 +92,8 @@ class AbstractQuery(ABC):
         List all the fields in the Main model
         Returns list of field names
         """
-        return sorted([str(entry).split('.')[-1] for entry in Main._meta.get_fields()])
+        # return sorted([str(entry).split('.')[-1] for entry in Main._meta.get_fields()])
+        return [str(entry).split('.')[-1] for entry in Main._meta.get_fields()]
 
     def _set_tape_label_pdf(self, page_obj):
         """Set the value of has_tape_label."""
@@ -188,7 +189,7 @@ class AbstractQuery(ABC):
         query_tpl = """
             select unique(main.species) from tsa_data.system,tsa_data.main
             where main.species=system.artname
-            and %s and main.recording_type not in ('c', 'd')""" % query_level_tpl[level]
+            and %s and main.recording_type not in ('c', 'd', 'b', 'p', 's')""" % query_level_tpl[level]
 
         # params passed as named parameters, so safe
         with connection.cursor() as cursor:

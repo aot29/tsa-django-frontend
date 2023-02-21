@@ -90,5 +90,14 @@ services:
     tty: true
     entrypoint: /bin/bash /src/entrypoint.sh
 
+  db:
+    image: "mariadb:10.8"
+    container_name: "tsa-db"
+    restart: "${RESTART:-unless-stopped}"
+    volumes:
+      - tsa-mysql-data-api:/var/lib/mysql
+    environment:
+      <<: *tsa_variables
+
 volumes:
   tsa-mysql-data-api:

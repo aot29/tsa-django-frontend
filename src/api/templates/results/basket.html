@@ -74,12 +74,16 @@
                 <ul>
                     <li>
                         <input type="radio" id="download_csv" name="metadata_format" value="csv"/>
-                        <label for="download_csv" i18n-key="download_csv">CSV</label>
+                        <label for="download_csv" i18n-key="download_csv">CSV (all columns)</label>
+                    </li>
+                    <li>
+                        <input type="radio" id="download_csv" name="metadata_format" value="csv2"/>
+                        <label class="" for="download_csv2" i18n-key="download_csv2">CSV (only displayed columns)</label>
                     </li>
                     {% if 'internal_material' in permissions %}
                     <li>
-                        <input type="radio" id="download_csv" name="metadata_format" value="csv2"/>
-                        <label class="" for="download_csv2" i18n-key="download_csv2">CSV 2 (tape-related data only)</label>
+                        <input type="radio" id="download_csv" name="metadata_format" value="csv3"/>
+                        <label class="" for="download_csv3" i18n-key="download_csv3">CSV 3 (tape-related data only)</label>
                     </li>
                     {% endif %}
                     <li>

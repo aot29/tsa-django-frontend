@@ -9,8 +9,8 @@ class TSAView(View, ABC):
     """Abstract base class for TSA views."""
 
     # which fields to return if none specified in the GET request
-    default_fields = ['species', 'duration', 'recording_date', 'locality',
-                      'sound_type', 'description', 'usage_permission']
+    default_fields = ['species', 'locality', 'duration', 'recording_date',
+                      'description', 'sound_type', 'usage_permission']
 
     @abstractmethod
     def get(self, request):

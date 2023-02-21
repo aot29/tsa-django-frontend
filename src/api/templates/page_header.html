@@ -1,5 +1,17 @@
 <!-- HEADER -->
 {% load static %}
+<script>
+    // instantiate a Basket object
+    let basket = null;
+    if ('{{username}}' && '{{username}}'.toUpperCase() != 'GUEST') {
+        // logged-in user, basket is saved in DB
+        basket = new DBBasket('{{username}}', '{{csrf_token}}');
+    } else {
+        // anonymous or guest user, basket is saved in local storage (browser)
+        basket = new LocalBasket();
+    }
+
+</script>
 <div class="container-fluid mfn-page__header">
     <div class="container">
         <div class="mfn-header__container">

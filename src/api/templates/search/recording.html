@@ -46,17 +46,33 @@
             <label for="search_recording_type_sub" i18n-key="recording_type">Recording type</label>
             <div id="search_recording_type_sub" class="checkbox_sub">
                 <!-- All users can see recording types wild(W) and zoo(Z)-->
-                <input type="checkbox" name="recording_type" value="w"><span i18n-key="search_recording_type_w">Freiland</span> (W)</input><br/>
-                <input type="checkbox" name="recording_type" value="z"><span i18n-key="search_recording_type_z">Zoo/Haustier</span> (Z)</input><br/>
-                <input type="checkbox" name="recording_type" value="p"><span i18n-key="search_recording_type_p">Nachbearbeitet</span> (P)</input><br/>
-                <input type="checkbox" name="recording_type" value="b"><span i18n-key="search_recording_type_b">wav_short</span> (B)</input><br/>
-                <input type="checkbox" name="recording_type" value="s"><span i18n-key="search_recording_type_s">mp3_short</span> (S)</input><br/>
-                <input type="checkbox" name="recording_type" value="m"><span i18n-key="search_recording_type_m">Monitoring</span> (M)</input><br/>
-                <input type="checkbox" name="recording_type" value="t"><span i18n-key="search_recording_type_t">Tape</span> (T)</input><br/>
+                <input type="checkbox" name="recording_type" value="w">
+                    <span i18n-key="search_recording_type_w">Freiland</span> (W)
+                </input><br/>
+                <input type="checkbox" name="recording_type" value="z">
+                    <span i18n-key="search_recording_type_z">Zoo/Haustier</span> (Z)
+                </input><br/>
+                <input type="checkbox" name="recording_type" value="m">
+                    <span i18n-key="search_recording_type_m">Monitoring</span> (M)
+                </input><br/>
+                <input type="checkbox" name="recording_type" value="t">
+                    <span i18n-key="search_recording_type_t">Tape</span> (T)
+                </input><br/>
+
                 <!-- only show these recording types to authorized users -->
                 {% if 'internal_material' in permissions %}
-                <input type="checkbox" name="recording_type" value="c"><span i18n-key="search_recording_type_c">Fremdkopie</span> (C)</input><br/>
-                <input type="checkbox" name="recording_type" value="d"><span i18n-key="search_recording_type_d">gelöscht</span> (D)</input><br/>
+                <input type="checkbox" name="recording_type" value="p">
+                    <span i18n-key="search_recording_type_p">Nachbearbeitet</span> (P)
+                </input><br/>
+                <input type="checkbox" name="recording_type" value="s">
+                    <span i18n-key="search_recording_type_s">mp3_short</span> (S)
+                </input><br/>
+                <input type="checkbox" name="recording_type" value="c">
+                    <span i18n-key="search_recording_type_c">Fremdkopie</span> (C)
+                </input><br/>
+                <input type="checkbox" name="recording_type" value="d">
+                    <span i18n-key="search_recording_type_d">gelöscht</span> (D)
+                </input><br/>
                 {% endif %}
             </div>
         </div>

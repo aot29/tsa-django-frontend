@@ -126,7 +126,6 @@ class UserPerms(models.Model):
     view_details = models.IntegerField()
     suggest_data = models.IntegerField()
     add_data = models.IntegerField()
-    edit_tables = models.IntegerField()
     user_administration = models.IntegerField()
     connect_database = models.IntegerField()
     internal_material = models.IntegerField()
@@ -155,3 +154,12 @@ class Users(models.Model):
     class Meta:
         managed = False
         db_table = 'users'
+
+
+class UserBasket(models.Model):
+    user_id = models.IntegerField()
+    contents = models.JSONField()
+
+    class Meta:
+        managed = False
+        db_table = 'user_basket'

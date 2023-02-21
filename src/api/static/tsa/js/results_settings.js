@@ -12,9 +12,9 @@ function Settings() {
   this.length = 0;
 
   // default columns selected
-  this.checked_defaults = ['species', 'duration', 'recording_date', 'locality', 'sound_type', 'description', 'usage_permission'];
+  this.checked_defaults = ['species', 'locality', 'duration', 'recording_date', 'description', 'sound_type', 'usage_permission'];
 
-  // always on
+  // always selected (cannot be deselected)
   this.always_on = ['species'];
 
   /**
@@ -37,10 +37,12 @@ function Settings() {
   but before outputting each form field.
   */
   this.sort = function() {
+    // do not sort, keep order as in model
     // sorted translations, using DE collation by default (for correctly sorting Umlauts)
-    this.field_tr = Object.keys(this.field_dict).sort(
-                        (a, b) => a.localeCompare(b, "de", { ignorePunctuation: true })
-                    );
+    //this.field_tr = Object.keys(this.field_dict).sort(
+    //                    (a, b) => a.localeCompare(b, "de", { ignorePunctuation: true })
+    //                );
+    this.field_tr = Object.keys(this.field_dict)
     // total number of fields
     this.length = Object.keys(this.field_dict).length;
   }

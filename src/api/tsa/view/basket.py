@@ -14,10 +14,48 @@ import shutil
 import json
 from tsa.media.Encoder import Mp3Encoder, FlacEncoder, WavLowEncoder
 import unidecode
+from api.user_models import Users, UserBasket
+
+
+class BasketJson(TSAView):
+    """Save and read the basket (logged-in users only)"""
+    @require_authentication
+    def get(self, request):
+        """Read the contents of the basket"""
+        logging.info('=================== 21')
+
+    @require_authentication
+    def post(self, request):
+        """Save the contents of the basket"""
+        context, params = self._prepare_context(request)
+        try:
+            # get the TSA user_id from the username
+            # (which is not the same as the Django user_id)
+            tsa_user = Users.objects.using('user').get(user_name=request.user.username)
+
+            # create a basket for this user, if it didn't exist already
+            if not UserBasket.objects.using('user').filter(user_id=tsa_user.user_id).exists():
+                UserBasket(
+                    user_id = tsa_user.user_id,
+                    contents = params['contents']
+                ).save()
+
+            # updat eexisting basket
+            else:
+                user_basket = UserBasket.objects.using('user').get(user_id=tsa_user.user_id)
+                user_basket.contents = params['contents']
+                user_basket.save()
+
+            return JsonResponse({'Response': True})
+
+        except Exception as error:
+            logging.exception(error)
+            return JsonResponse({'Error': 'server_error'})
 
 
 class BasketView(TSAView):
-
+    """Handle basket functions on the webinterface:
+        display the basket page, download data"""
     CACHE = "/cache"
 
 #    @require_authentication
@@ -85,6 +123,9 @@ class BasketView(TSAView):
 
                 elif params['metadata_format'] == "csv2":
                     return self._csv2_response(results, params)
+
+                elif params['metadata_format'] == "csv3":
+                    return self._csv3_response(results, params)
 
                 elif params['metadata_format'] == "json":
                     return self._json_response(results)
@@ -231,7 +272,7 @@ class BasketView(TSAView):
         # Create the HttpResponse object with the appropriate CSV header.
         # Return only requested columns
         response = HttpResponse(
-            content_type='text/csv; charset=ISO-8859-1', # required by Excel!!! (EU version)
+            content_type='text/csv; charset=ISO-8859-1',  # required by Excel!!! (EU version)
             headers={'Content-Disposition': 'attachment; filename="animal_sound_archive.csv"'},
         )
         if 'requested' in params and params['requested']:
@@ -255,6 +296,27 @@ class BasketView(TSAView):
             if sorts[i] == 'desc':
                 signed_order = "-" + signed_order
             order_by.append(signed_order)
+
+        results = results.order_by(*order_by).values(*requested)
+        self._write_csv(results, response)
+        return response
+
+    def _csv3_response(self, results, params):
+        # Create the HttpResponse object with the appropriate CSV header.
+        # Return columns related to tape
+        response = HttpResponse(
+            content_type='text/csv; charset=ISO-8859-1',  # required by Excel!!! (EU version)
+            headers={'Content-Disposition': 'attachment; filename="animal_sound_archive.csv"'},
+        )
+        requested = [
+            'tape_identifier', 'tape_number', 'recording_number', 'track',
+            'recording_date', 'species', 'filename',
+            'start_position', 'end_position', 'duration',
+            'locality', 'latitude', 'longitude',
+            'visual_identification', 'sound_type', 'background_species',
+            'sound_quality', 'notes', 'unique_identifier', 'description'
+        ]
+        order_by = ['tape_identifier', 'tape_number']
 
         results = results.order_by(*order_by).values(*requested)
         self._write_csv(results, response)

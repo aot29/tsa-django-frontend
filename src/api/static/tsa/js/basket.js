@@ -2,6 +2,7 @@
     BASKET CLASS
     Reads and writes uid's of recordings
     to the basket in local storage
+    (Basket is instatiated in page_header.html)
 **************************************************************/
 class Basket {
 
@@ -12,7 +13,7 @@ class Basket {
     is_empty() {
         let storage = this.get();
 
-        if (storage && storage.length > 0 ) {
+        if (storage && storage.length > 0) {
             return false;
         } else {
             return true;
@@ -33,22 +34,45 @@ class Basket {
     }
 
     /**
-    Read the basket from local storage
+    Read the basket from local storage if anonymous or guest user,
+    from database if logged-in user.
     returns array of uid's of recordings
     */
     get() {
-        let storage = localStorage.getItem('basket');
-        if (storage) {
-            return localStorage.getItem('basket').split(',');
+        if (this.username) {
+            console.log('DB basket');
+        } else {
+            let storage = localStorage.getItem('basket');
+            if (storage) {
+                return localStorage.getItem('basket').split(',');
+            }
         }
     }
 
     /**
-    Save the complete basket to local storage
+    Save the complete basket to local storage if anonymous or guest user,
+    from database if logged-in user.
     param values: array of uid's of recordings
     */
     set(values) {
-        localStorage.setItem('basket', values);
+        let basket_contents = JSON.stringify(values);
+        if (this.username) {
+            $.ajax({
+                    url: '/search/basket.json',
+                    data: {
+                        'contents': basket_contents,
+                        'csrfmiddlewaretoken': this.csrf_token,
+                    },
+                    method: 'POST'
+            }).done (function(response){
+                if(response['Error']) {
+                    let error_msg = translations[locale][response['Error']];
+                    alert(error_msg);
+                }
+            });
+        } else {
+            localStorage.setItem('basket', values);
+        }
     }
 
     /**
@@ -95,26 +119,39 @@ class Basket {
     Delete all entries from basket
     */
     clear() {
-        this.set([]);
+        if (this.username) {
+            console.log('DB basket');
+        }
+        // what to do when the basket is not empty when you login? when you logout?
+        if (localStorage.getItem('basket')) {
+            localStorage.removeItem('basket');
+        }
     }
+}
+
+class DBBasket extends Basket {
+
+    constructor(username, csrf_token) {
+    /**
+    Constructs a basket for this user.
+    Note that users are identified by name and not by id,
+    as Django keeps its own user ids in a separate table.
+    If no username is given, or username is 'guest', the user is anonymous.
+    */
+        super();
+        this.username = username;
+        this.csrf_token = csrf_token;
+    }
+
+}
+
+class LocalBasket extends Basket {
 }
 
 /*************************************************************
     Basket button
     in PAGE HEADER of all pages
 **************************************************************/
-
-// instantiate a Basket object
-let basket = new Basket();
-
-// get settings from local storage
-settings = new Settings();
-settings.load();
-
-/* Initialize the basket button in the page header */
-document.addEventListener("DOMContentLoaded", () => {
-    update_basket_button();
-});
 
 function update_basket_button() {
     // main basket button
@@ -136,6 +173,17 @@ function open_basket() {
         window.location.href = `/search/basket.html?basket=${basket.get().join(',')}&requested=${settings.load()}`;
     }
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    // Initialize the basket button in the page header
+    update_basket_button();
+
+    // get settings from local storage
+    settings = new Settings();
+    settings.load();
+});
+
 
 /*************************************************************
     Initialize the basket checkboxes on the

@@ -57,6 +57,21 @@
                 {%endif%}
             </td>
 
+            {% comment %}
+            #################################################################
+            "requested" is a list of column headers,
+            that determines which columns are shown and in what order.
+
+            Which columns:
+            which columns are in "requested" is set in
+            src/api/static/js/results_settings.js
+
+            Order of the columns:
+            the order of the columns is determined by the model, which is in
+            src/api/search_api/models.py, in the class Main
+            #################################################################
+            {% endcomment %}
+
             {% for field_name in requested %}
               {% if 'species' == field_name %}
 
