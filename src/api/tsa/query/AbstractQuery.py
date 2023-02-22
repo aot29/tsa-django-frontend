@@ -119,9 +119,9 @@ class AbstractQuery(ABC):
                 continue
 
             # attempt URL in portal
-            result.short_url = PortalShortResolver.resolve(result)
-            if result.short_url:
-                continue
+            # result.short_url = PortalShortResolver.resolve(result)
+            # if result.short_url:
+            #    continue
 
             # attempt long file as mp3
             # full_path, download_filename, download_length = FileResolver.resolve([result])

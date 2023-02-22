@@ -101,6 +101,10 @@ class FileResolver(AbstractMediaResolver):
 
 class PortalShortResolver(AbstractMediaResolver):
     """
+    EXPERIMENTAL
+    Don't use in production
+    Commented-out in src/api/tsa/query/AbstractQuery._set_short_mp3(q_set)
+
     Use the portal API to get the URL of the short MP3 in the media portal.
 
     see: https://code.naturkundemuseum.berlin/Alvaro.Ortiz/tsa_notebooks/-/blob/main/notebooks/MfN-Media-Portal.ipynb
