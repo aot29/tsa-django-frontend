@@ -142,7 +142,7 @@ class DBBasket extends Basket {
                 alert(error_msg);
             } else {
                 if (response.basket)
-                    resp = response.basket.values;
+                    resp = response.basket;
             }
         });
         return resp;
@@ -150,7 +150,7 @@ class DBBasket extends Basket {
 
     /** overrides inherited method */
     set(values) {
-        let basket_contents = JSON.stringify({'values': values});
+        let basket_contents = JSON.stringify(values);
         $.ajax({
                 url: '/search/basket.json',
                 data: {
@@ -183,7 +183,7 @@ class DBBasket extends Basket {
                 alert(error_msg);
             }
         });
-    }contents
+    }
 }
 
 /**

@@ -133,12 +133,9 @@ class BasketView(TSAView):
     def post(self, request):
         """
         List the recordings in the basket.
-        The contents of the basket is stored in LocalStorage in the browser.
+        For anonymous and guest users, the contents of the basket is stored in LocalStorage in the browser.
+        For logged in users, the basket is stored in the database
         The basket contains a list of unique_identifiers of recordings.
-
-        Note that: basket contents is kept in the browser, because if the contents
-        where stored in the databse, it would not be possible to tell apart
-        the baskets of multiple guest users.
 
         Example:
             http://localhost:8000/search/basket.html?basket=FRA:Accipiter_gentilis_PF00001
