@@ -18,39 +18,103 @@ from api.user_models import Users, UserBasket
 
 
 class BasketJson(TSAView):
-    """Save and read the basket (logged-in users only)"""
+    """
+    Save and read the basket (logged-in users only)
+    """
     @require_authentication
     def get(self, request):
-        """Read the contents of the basket"""
-        logging.info('=================== 21')
+        """
+        Read the contents of the basket
+        Returns 'error' when:
+            * when not authenticated
+            * when multiple baskets found
+        """
+        context, params = self._prepare_context(request)
+        try:
+            tsa_user = self._get_tsa_user(request)
+            if self._user_basket_exists(tsa_user):
+                user_basket = self._get_user_basket(tsa_user)
+                return JsonResponse({'basket': json.loads(user_basket.contents)})
+
+            else:
+                return JsonResponse({'basket': None})
+
+        except Exception as error:
+            logging.exception(error)
+            return JsonResponse({'Error': 'server_error'})
 
     @require_authentication
     def post(self, request):
-        """Save the contents of the basket"""
+        """
+        Save the contents of the basket
+        Returns true when save basket succeeded.
+        Returns 'error' when:
+            * when not authenticated
+            * when multiple baskets found
+        """
         context, params = self._prepare_context(request)
+        logging.info(params)
         try:
-            # get the TSA user_id from the username
-            # (which is not the same as the Django user_id)
-            tsa_user = Users.objects.using('user').get(user_name=request.user.username)
-
-            # create a basket for this user, if it didn't exist already
-            if not UserBasket.objects.using('user').filter(user_id=tsa_user.user_id).exists():
-                UserBasket(
-                    user_id = tsa_user.user_id,
-                    contents = params['contents']
-                ).save()
-
-            # updat eexisting basket
-            else:
-                user_basket = UserBasket.objects.using('user').get(user_id=tsa_user.user_id)
-                user_basket.contents = params['contents']
-                user_basket.save()
+            tsa_user = self._get_tsa_user(request)
+            logging.info(params)
+            if 'clear' in params and params['clear'] == 'true':
+                self._clear_basket(tsa_user)
+            elif 'contents' in params:
+                self._save_basket(tsa_user, params)
 
             return JsonResponse({'Response': True})
 
         except Exception as error:
             logging.exception(error)
-            return JsonResponse({'Error': 'server_error'})
+            return JsonResponse({'Response': False, 'Error': 'server_error'})
+
+    def _clear_basket(self, tsa_user):
+        """Delete basket
+        """
+        if self._user_basket_exists(tsa_user):
+            user_basket = UserBasket.objects.using('user').get(user_id=tsa_user.user_id)
+            user_basket.delete()
+
+    def _save_basket(self, tsa_user, params):
+        """Save contents in basket, create basket if it doen't exist
+        """
+        # create a basket for this user, if it didn't exist already
+        if not self._user_basket_exists(tsa_user):
+            UserBasket(
+                user_id=tsa_user.user_id,
+                contents=params['contents']
+            ).save()
+
+        # update existing basket
+        else:
+            user_basket = UserBasket.objects.using('user').get(user_id=tsa_user.user_id)
+            user_basket.contents = params['contents']
+            user_basket.save()
+
+    def _get_tsa_user(self, request):
+        """get the TSA user_id from the username
+        (which is not the same as the Django user_id)
+        param request: Django request object
+        return: Django object
+        """
+        return Users.objects.using('user').get(user_name=request.user.username)
+
+    def _user_basket_exists(self, tsa_user):
+        """
+        Checks whether the user already has a basket.
+        param tsa_user: Django object, obtained from self._get_tsa_user(request)
+        """
+        return UserBasket.objects.using('user').filter(user_id=tsa_user.user_id).exists()
+
+    def _get_user_basket(self, tsa_user):
+        """
+        Returns the contents of the user basket.
+        Check first if the basket esists.
+        param tsa_user: Django object, obtained from self._get_tsa_user(request)
+        return: Django object
+        raises: exception if basket does not exist
+        """
+        return UserBasket.objects.using('user').get(user_id=tsa_user.user_id)
 
 
 class BasketView(TSAView):

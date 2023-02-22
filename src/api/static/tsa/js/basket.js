@@ -1,9 +1,10 @@
-/**************************************************************
+/**
     BASKET CLASS
     Reads and writes uid's of recordings
-    to the basket in local storage
     (Basket is instatiated in page_header.html)
-**************************************************************/
+
+    @abstract
+*/
 class Basket {
 
     /**
@@ -34,51 +35,9 @@ class Basket {
     }
 
     /**
-    Read the basket from local storage if anonymous or guest user,
-    from database if logged-in user.
-    returns array of uid's of recordings
-    */
-    get() {
-        if (this.username) {
-            console.log('DB basket');
-        } else {
-            let storage = localStorage.getItem('basket');
-            if (storage) {
-                return localStorage.getItem('basket').split(',');
-            }
-        }
-    }
-
-    /**
-    Save the complete basket to local storage if anonymous or guest user,
-    from database if logged-in user.
-    param values: array of uid's of recordings
-    */
-    set(values) {
-        let basket_contents = JSON.stringify(values);
-        if (this.username) {
-            $.ajax({
-                    url: '/search/basket.json',
-                    data: {
-                        'contents': basket_contents,
-                        'csrfmiddlewaretoken': this.csrf_token,
-                    },
-                    method: 'POST'
-            }).done (function(response){
-                if(response['Error']) {
-                    let error_msg = translations[locale][response['Error']];
-                    alert(error_msg);
-                }
-            });
-        } else {
-            localStorage.setItem('basket', values);
-        }
-    }
-
-    /**
     Test whether a recording is already in the basket
     param uid: unique_identifier of a recording
-    returns boolean
+    returns: boolean
     */
     includes(uid) {
         let storage = this.get();
@@ -98,7 +57,7 @@ class Basket {
         if (!storage) {
             storage = [uid];
         } else if (!storage.includes(uid)) {
-            storage.push([uid]);
+            storage.push(uid);
         }
         this.set(storage);
     }
@@ -115,20 +74,40 @@ class Basket {
         this.set(storage);
     }
 
+    // ABSTRACT METHODS
+
+    /**
+    Read the basket from local storage if anonymous or guest user,
+    from database if logged-in user.
+    returns: array of uid's of recordings
+    @abstract
+    */
+    get() {
+        throw new Error('Abstract method');
+    }
+
+    /**
+    Save the complete basket to local storage if anonymous or guest user,
+    from database if logged-in user.
+    param values: array of uid's of recordings
+    @abstract
+    */
+    set(values) {
+        throw new Error('Abstract method');
+    }
+
     /**
     Delete all entries from basket
+    @abstract
     */
     clear() {
-        if (this.username) {
-            console.log('DB basket');
-        }
-        // what to do when the basket is not empty when you login? when you logout?
-        if (localStorage.getItem('basket')) {
-            localStorage.removeItem('basket');
-        }
+        throw new Error('Abstract method');
     }
 }
 
+/**
+    A Basket for logged-in users, that uses the DB for storage
+*/
 class DBBasket extends Basket {
 
     constructor(username, csrf_token) {
@@ -139,13 +118,97 @@ class DBBasket extends Basket {
     If no username is given, or username is 'guest', the user is anonymous.
     */
         super();
+
+        /** User name of logged-in user.
+        Don't use user_id here, as Django manages its own user ids */
         this.username = username;
+
+        /** Token for POST requests*/
         this.csrf_token = csrf_token;
     }
 
+    /** overrides inherited method */
+    get() {
+        let resp = null;
+        $.ajax({
+                url: '/search/basket.json',
+                method: 'GET',
+                async: false
+        }).done (function(response){
+            if(response['Error']) {
+                let error_msg = translations[locale][response['Error']];
+                alert(error_msg);
+            } else {
+                resp = response.basket;
+            }
+        });
+        return resp;
+    }
+
+    /** overrides inherited method */
+    set(values) {
+        let basket_contents = JSON.stringify(values);
+        $.ajax({
+                url: '/search/basket.json',
+                data: {
+                    'contents': basket_contents,
+                    'csrfmiddlewaretoken': this.csrf_token,
+                },
+                method: 'POST',
+                async: false
+        }).done (function(response){
+            if(response['Error']) {
+                let error_msg = translations[locale][response['Error']];
+                alert(error_msg);
+            }
+        });
+    }
+
+    /** overrides inherited method */
+    clear() {
+        $.ajax({
+                url: '/search/basket.json',
+                data: {
+                    'clear': true,
+                    'csrfmiddlewaretoken': this.csrf_token,
+                },
+                method: 'POST',
+                async: false
+        }).done (function(response){
+            if(response['Error']) {
+                let error_msg = translations[locale][response['Error']];
+                alert(error_msg);
+            }
+        });
+    }
 }
 
+/**
+    A Basket for anonymous and guest users, that uses browser local storage.
+*/
 class LocalBasket extends Basket {
+
+    /** overrides inherited method */
+    get() {
+        let storage = localStorage.getItem('basket');
+        if (storage) {
+            return localStorage.getItem('basket').split(',');
+        }
+    }
+
+    /** overrides inherited method */
+    set(values) {
+        let basket_contents = JSON.stringify(values);
+        localStorage.setItem('basket', values);
+    }
+
+    /** overrides inherited method */
+    clear() {
+        // what to do when the basket is not empty when you login? when you logout?
+        if (localStorage.getItem('basket')) {
+            localStorage.removeItem('basket');
+        }
+    }
 }
 
 /*************************************************************
