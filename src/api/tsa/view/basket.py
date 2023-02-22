@@ -76,7 +76,8 @@ class BasketJson(TSAView):
             user_basket.delete()
 
     def _save_basket(self, tsa_user, params):
-        """Save contents in basket, create basket if it doen't exist
+        """
+        Save contents in basket, create basket if it doen't exist
         """
         # create a basket for this user, if it didn't exist already
         if not self._user_basket_exists(tsa_user):

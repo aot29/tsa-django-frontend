@@ -14,7 +14,9 @@ class Basket {
     is_empty() {
         let storage = this.get();
 
-        if (storage && storage.length > 0) {
+        if (!storage) {
+            return true;
+        } else if (this.count() > 0) {
             return false;
         } else {
             return true;
@@ -41,7 +43,7 @@ class Basket {
     */
     includes(uid) {
         let storage = this.get();
-        if (storage) {
+        if (!this.is_empty()) {
             return storage.includes(uid);
         } else {
             return false;
@@ -54,9 +56,9 @@ class Basket {
     */
     write(uid) {
         let storage = this.get();
-        if (!storage) {
+        if (this.is_empty()) {
             storage = [uid];
-        } else if (!storage.includes(uid)) {
+        } else if (!this.includes(uid)) {
             storage.push(uid);
         }
         this.set(storage);
@@ -68,7 +70,7 @@ class Basket {
     */
     delete(uid) {
         let storage = this.get();
-        if (storage && storage.includes(uid)) {
+        if (this.includes(uid)) {
             storage.splice( storage.indexOf(uid), 1 );
         }
         this.set(storage);
@@ -139,7 +141,8 @@ class DBBasket extends Basket {
                 let error_msg = translations[locale][response['Error']];
                 alert(error_msg);
             } else {
-                resp = response.basket;
+                if (response.basket)
+                    resp = response.basket.values;
             }
         });
         return resp;
@@ -147,7 +150,7 @@ class DBBasket extends Basket {
 
     /** overrides inherited method */
     set(values) {
-        let basket_contents = JSON.stringify(values);
+        let basket_contents = JSON.stringify({'values': values});
         $.ajax({
                 url: '/search/basket.json',
                 data: {
@@ -174,13 +177,13 @@ class DBBasket extends Basket {
                 },
                 method: 'POST',
                 async: false
-        }).done (function(response){
+        }).done (function(response) {
             if(response['Error']) {
                 let error_msg = translations[locale][response['Error']];
                 alert(error_msg);
             }
         });
-    }
+    }contents
 }
 
 /**
@@ -204,7 +207,6 @@ class LocalBasket extends Basket {
 
     /** overrides inherited method */
     clear() {
-        // what to do when the basket is not empty when you login? when you logout?
         if (localStorage.getItem('basket')) {
             localStorage.removeItem('basket');
         }
