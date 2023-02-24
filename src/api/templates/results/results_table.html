@@ -64,11 +64,12 @@
 
             Which columns:
             which columns are in "requested" is set in
-            src/api/static/js/results_settings.js
+            src/api/static/js/settings.js
 
             Order of the columns:
             the order of the columns is determined by the model, which is in
             src/api/search_api/models.py, in the class Main
+            (unless you call settings.sort(true) in which case they will be sorted alphabetically)
             #################################################################
             {% endcomment %}
 

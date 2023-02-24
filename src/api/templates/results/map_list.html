@@ -1,5 +1,5 @@
 <!--
-see 
+see
 https://medium.com/@nargessmi87/how-to-embede-open-street-map-in-a-webpage-like-google-maps-8968fdad7fe4
 
 see
@@ -17,9 +17,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // create a map
     var map;
-    
-    // the points are not all at the same location: 
-    // fit the map to the points    
+
+    // the points are not all at the same location:
+    // fit the map to the points
     if ( {{min_latitude}}!={{max_latitude}} && {{min_longitude}} != {{max_longitude}} ) {
         map = new L.map('map');
         var bounds = L.latLngBounds(
@@ -40,9 +40,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // add OSM layer by default
-    var layer = new L.TileLayer('http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png');     
+    var layer = new L.TileLayer('http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png');
     map.addLayer(layer);
-    
+
     // add markers
     {% for result in results %}
         {% if result.latitude and result.longitude %}
@@ -56,15 +56,13 @@ document.addEventListener("DOMContentLoaded", () => {
     {% endfor %}
 });
 
-/* 
-Open the details page when click on map marker 
+/*
+Open the details page when click on map marker
 The unique identifier is the onmouseover text of the marker (the parameter 'title')
 */
 function showDetails(e) {
-    var unique_identifier = e.target._icon.title; 
-    {% if 'view_details' in permissions %}
+    var unique_identifier = e.target._icon.title;
     location.href = `showdetails.html?unique_identifier=${unique_identifier}&language=${locale}`;
-    {% endif %}
 }
 </script>
 
@@ -109,7 +107,7 @@ function showDetails(e) {
             var result_total = {{result_total}};
             if (locale == 'deutsch')
                 document.write( `${results_returned} von ${result_total} Ergebnissen werden angezeigt.` );
-            else 
+            else
                 document.write( `Displaying ${results_returned} of ${result_total} results.` );
         </script>
         </div>
@@ -118,6 +116,6 @@ function showDetails(e) {
             <input type="number" value="200" step="100" min="100" max="1000" id="map_max" onchange="map_max(this)"/>
         </div>
     </div>
-    
+
 </div>
 {% endblock content %}

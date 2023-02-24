@@ -14,7 +14,8 @@ from tsa.view.autocomplete import \
     HabitatsView, SoundTypesView, UidView, TapesView
 from tsa.view.doc import DocView
 from django.views.generic import RedirectView
-from tsa.view.basket import BasketView, BasketJson
+from tsa.view.basket import BasketView
+from tsa.view.preferences import BasketJson, SettingsJson
 
 urlpatterns = [
     path('', QueryView.as_view()),
@@ -36,6 +37,7 @@ urlpatterns = [
     path('download.pdf', DownloadPdf.as_view()),
     path('basket.html', BasketView.as_view()),
     path('basket.json', BasketJson.as_view()),
+    path('settings.json', SettingsJson.as_view()),
 
     # autocomplete
     path('species.json', SpeciesView.as_view()),

@@ -156,10 +156,11 @@ class Users(models.Model):
         db_table = 'users'
 
 
-class UserBasket(models.Model):
+class UserPreferences(models.Model):
     user_id = models.IntegerField()
-    contents = models.JSONField()
+    basket = models.JSONField()
+    result_fields = models.JSONField()
 
     class Meta:
         managed = False
-        db_table = 'user_basket'
+        db_table = 'user_preferences'

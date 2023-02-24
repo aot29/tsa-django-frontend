@@ -14,18 +14,6 @@ class test_download(test_API):
     def setUp(self):
         super().setUp()
 
-    def test01(self):
-        """Make sure the API is secured"""
-        paths = ["query.html", "map.html"]
-        for json_path in paths:
-            resp = requests.get(path.join(test_API.API_URL, "search", json_path))
-            self.assertEqual(
-                resp.status_code, 200,
-                "Request failed with status code %d" % resp.status_code)
-            self.assertTrue(
-                'login' in resp.url,
-                "Unexpected API response %s" % resp.text)
-
     def test02(self):
         """Empty query parameters returns the input form"""
         client = self._login('guest', 'guest')

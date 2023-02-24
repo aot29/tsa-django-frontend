@@ -6,21 +6,25 @@
     @abstract
 */
 class Basket {
+    /**
+    Keep a local copy of basket contents, to speed things up
+
+    Always do basket.update() before calling any basket method.
+    This to speed things up, as includes() is called
+    for every checkbox in the results list
+    */
+    storage = null;
+
+    update() {
+        this.storage = this.get();
+    }
 
     /**
     Checks whether the basket is empty
     returns: boolean
     */
     is_empty() {
-        let storage = this.get();
-
-        if (!storage) {
-            return true;
-        } else if (this.count() > 0) {
-            return false;
-        } else {
-            return true;
-        }
+        return this.count() > 0? false:true;
     }
 
     /**
@@ -28,9 +32,8 @@ class Basket {
     returns: int
     */
     count() {
-        let storage = this.get();
-        if (storage) {
-            return storage.length;
+        if (this.storage) {
+            return this.storage.length;
         } else {
             return 0;
         }
@@ -39,12 +42,12 @@ class Basket {
     /**
     Test whether a recording is already in the basket
     param uid: unique_identifier of a recording
+
     returns: boolean
     */
     includes(uid) {
-        let storage = this.get();
-        if (!this.is_empty()) {
-            return storage.includes(uid);
+        if (this.storage) {
+            return this.storage.includes(uid);
         } else {
             return false;
         }
@@ -55,13 +58,12 @@ class Basket {
     param uid: unique_identifier of a recording
     */
     write(uid) {
-        let storage = this.get();
         if (this.is_empty()) {
-            storage = [uid];
+            this.storage = [uid];
         } else if (!this.includes(uid)) {
-            storage.push(uid);
+            this.storage.push(uid);
         }
-        this.set(storage);
+        this.set(this.storage);
     }
 
     /**
@@ -69,11 +71,10 @@ class Basket {
     param uid: unique_identifier of a recording
     */
     delete(uid) {
-        let storage = this.get();
         if (this.includes(uid)) {
-            storage.splice( storage.indexOf(uid), 1 );
+            this.storage.splice( storage.indexOf(uid), 1 );
         }
-        this.set(storage);
+        this.set(this.storage);
     }
 
     // ABSTRACT METHODS
@@ -117,7 +118,7 @@ class DBBasket extends Basket {
     Constructs a basket for this user.
     Note that users are identified by name and not by id,
     as Django keeps its own user ids in a separate table.
-    If no username is given, or username is 'guest', the user is anonymous.
+    Anonymous and 'guest' users should use the LocalBasket class instead.
     */
         super();
 
@@ -234,19 +235,18 @@ function update_basket_button() {
 /* open basket page */
 function open_basket() {
     // pass basket contents as GET parameter to backend
-    if (basket.get()) {
-        window.location.href = `/search/basket.html?basket=${basket.get().join(',')}&requested=${settings.load()}`;
-    }
+    window.location.href = `/search/basket.html?basket=${basket.get().join(',')}&requested=${settings.get()}`;
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+    // call basket.update() before calling basket methods
+    basket.update();
 
     // Initialize the basket button in the page header
     update_basket_button();
 
-    // get settings from local storage
-    settings = new Settings();
-    settings.load();
+    // get settings
+    settings.get();
 });
 
 
@@ -256,6 +256,8 @@ document.addEventListener("DOMContentLoaded", () => {
 **************************************************************/
 var all_checked = false;
 document.addEventListener("DOMContentLoaded", () => {
+    // call basket.update() before calling basket methods
+    basket.update();
 
     // get all checkboxes on a results table
     var checkboxes = document.querySelectorAll('[name="basket_check"]')
@@ -319,6 +321,9 @@ document.addEventListener("DOMContentLoaded", () => {
     on the BASKET PAGE
 **************************************************************/
 document.addEventListener("DOMContentLoaded", () => {
+    // call basket.update() before calling basket methods
+    basket.update();
+
     // "remove from basket" buttons on the basket page
     var basket_removes = document.querySelectorAll('.basket-wrapper [name="basket_remove"]')
     basket_removes.forEach(function(element) {
@@ -345,7 +350,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (split.includes('requested')) return;
                 new_search_params.push(split);
             });
-            new_search_params.push(`requested=${settings.load()}`);
+            new_search_params.push(`requested=${settings.get()}`);
             new_search_params = new_search_params.join('&');
 
             window.location.href = `/search/query.html?${new_search_params}`;
@@ -422,7 +427,7 @@ document.addEventListener("DOMContentLoaded", () => {
             // used by download "CSV (only requested columns)" option
             hidden_field = document.getElementById('hidden_requested');
             if (hidden_field) {
-                hidden_field.value = settings.load();
+                hidden_field.value = settings.get();
             }
             // Update the "order_by" field to requested columns (as set in settings)
             // used by download "CSV (only requested columns)" option

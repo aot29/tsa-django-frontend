@@ -3,11 +3,6 @@
 Put the names of the form fields together with their translation
 into a dict-like javascript object, then sort by their translation
 */
-
-// load checked boxes from local storage
-settings = new Settings();
-settings.load();
-
 {% for key in field_list %}
     {% if key != 'tape_number' %}
       settings.push("{{key}}");
@@ -67,12 +62,12 @@ settings.sort();
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-light" data-dismiss="modal"><span i18n-key="cancel">Cancel</span></button>
-                <button type="button" class="btn btn-light" data-dismiss="modal" onclick="settings.reset();">
+                <button type="button" class="btn btn-light" data-dismiss="modal" onclick="settings.clear();">
                   <span i18n-key="reset">Reset</span>
                 </button>
                 <button type="button" class="btn btn-primary"
                   id="apply_list_settings"
-                  onclick="settings.save();$('#idModal').modal('hide');">
+                  onclick="settings.write();$('#idModal').modal('hide');">
                   <span i18n-key="apply">Apply</span>
                 </button>
             </div>

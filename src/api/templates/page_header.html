@@ -11,6 +11,17 @@
         basket = new LocalBasket();
     }
 
+    // instantiate a Settings object
+    let settings = null;
+    if ('{{username}}' && '{{username}}'.toUpperCase() != 'GUEST') {
+        // logged-in user, settings saved in DB
+        settings = new DBSettings('{{username}}', '{{csrf_token}}');
+    } else {
+        // anonymous or guest user, settings saved in local storage (browser)
+        settings = new LocalSettings();
+    }
+</script>
+
 </script>
 <div class="container-fluid mfn-page__header">
     <div class="container">

@@ -28,13 +28,17 @@ function setLanguage(lang) {
     window.location.href = url.href;
 }
 
-// Replace default texts with translated texts
-// texts are loaded from i18n.json
-document.addEventListener("DOMContentLoaded", () => {
+function translate_all() {
   document
     // Find all elements that have the key attribute
     .querySelectorAll("[i18n-key]")
     .forEach(translateElement);
+}
+
+// Replace default texts with translated texts
+// texts are loaded from i18n.json
+document.addEventListener("DOMContentLoaded", () => {
+    translate_all();
 });
 // Translate each GUI element
 // (e.g. "Artname (Latein)" -> "Species scientific name (Latin)")

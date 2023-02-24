@@ -25,9 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         // store requested fields in hidden input "requested"
-        settings = new Settings();
-        settings.load(); // load from local storage, set in result_settings.js
-        document.getElementById('requested').value = settings.checked;
+        document.getElementById('requested').value = settings.get();
     });
 });
 

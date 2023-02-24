@@ -1,0 +1,258 @@
+/**
+    SETTINGS CLASS
+    Read and write settings (requested columns, sorting order)
+    (Settings is instatiated in page_header.html)
+
+    @abstract
+*/
+class Settings {
+    field_dict = []
+
+    // do not show these columns
+    skip = ['dbid', 'description_en', 'sourcefile', 'endfrequency', 'startfrequency'];
+
+    // total number of fields
+    length = 0;
+
+    // default columns selected
+    checked_defaults = ['species', 'locality', 'duration', 'recording_date', 'description', 'sound_type', 'usage_permission'];
+
+    // always selected (cannot be deselected)
+    always_on = ['species'];
+
+    /**
+    Called in the Django template for the settings modal dialog
+    when adding a field to this settings object.
+    */
+    push(key) {
+        if (!this.skip.includes(key)) {
+            var value = key;
+            if (translations[locale].hasOwnProperty(key))
+            value = translations[locale][key];
+            this.field_dict[value] = key;
+        }
+    }
+
+    /**
+    Do not sort by default, keep order as in model.
+
+    Sorts the form fields in the the settings modal dialog
+    according to their translated string.
+    Call this after adding all fields in template,
+    but before outputting each form field.
+
+    param apply: boolean sort or not (default: no sort)
+    */
+    sort(apply = false) {
+        if (apply) {
+            // sorted translations, using DE collation by default (for correctly sorting Umlauts)
+            this.field_tr = Object.keys(this.field_dict).sort(
+                (a, b) => a.localeCompare(b, "de", { ignorePunctuation: true })
+            );
+        } else {
+            this.field_tr = Object.keys(this.field_dict)
+        }
+        // total number of fields
+        this.length = Object.keys(this.field_dict).length;
+    }
+
+    /**
+    Called inside each column to draw the corresponding checkboxes.
+    key = translation, value = internal name of property,
+    e.g. key="Ort", value="locality"
+    (as list is sorted by translation, not by property name)
+    */
+    draw(start, end) {
+        for ( var i = start; i < end; i++ ) {
+            var translation = this.field_tr[i];
+            var field_name = this.field_dict[translation];
+            var checked = (this.checked.includes(field_name) || this.always_on.includes(field_name))? "checked":"";
+            var disabled = this.always_on.includes(field_name)? "disabled":"";
+            document.write(`
+                <input type="checkbox" id="${field_name}" name="${field_name}" ${checked} ${disabled}/>
+                <label for="${field_name}">${translation}</label>
+                <br/>
+            `);
+        }
+    }
+
+    /**
+    Get the requested columns from the settings modal dialog and save them .
+    */
+    write() {
+        var boxes = document.querySelectorAll("#idModal input[type=checkbox]");
+        var checked = []
+        for (var i = 0; i < boxes.length; i++)
+            if (boxes[i].checked)
+                checked.push(boxes[i].id)
+        if (checked.length > 0)
+        this.checked = checked;
+        this.set(checked)
+
+        // reload the page with the updated "requested" (columns) param
+        var url = new URL(window.location);
+        url.searchParams.set('requested', this.get() );
+        window.location = url;
+    }
+
+    // ABSTRACT METHODS
+
+    /**
+    Reset requested columns to default
+    @abstract
+    */
+    clear() {
+        throw new Error('Abstract method');
+    }
+
+    /**
+    Load requested columns
+    @abstract
+    */
+    get() {
+        throw new Error('Abstract method');
+    }
+
+    /**
+    Save the complete basket to local storage if anonymous or guest user,
+    from database if logged-in user.
+    param checked: array of requested column names
+    @abstract
+    */
+    set(checked) {
+        throw new Error('Abstract method');
+    }
+}
+
+class DBSettings extends Settings {
+    constructor(username, csrf_token) {
+    /**
+    Constructs a settings object for this user.
+    Note that users are identified by name and not by id,
+    as Django keeps its own user ids in a separate table.
+    Anonymous and 'guest' users should use the LocalSettings class instead.
+    */
+        super();
+
+        /** User name of logged-in user.
+        Don't use user_id here, as Django manages its own user ids */
+        this.username = username;
+
+        /** Token for POST requests*/
+        this.csrf_token = csrf_token;
+
+        this.get();
+        this.sort();
+    }
+
+    /** overrides inherited method */
+    get() {
+        let resp = null;
+        $.ajax({
+                url: '/search/settings.json',
+                method: 'GET',
+                async: false
+        }).done (function(response){
+            if(response['Error']) {
+                let error_msg = translations[locale][response['Error']];
+                alert(error_msg);
+            } else {
+                if (response.result_fields)
+                    resp = response.result_fields;
+            }
+        });
+        this.checked = resp;
+
+        // the backend returns a serialized JSON array,
+        // that has to be cleaned-up before being passed to JS
+        if (this.checked && this.checked != "[]" && this.checked != "species") {
+            this.checked = this.checked.substring(1,this.checked.length-1)  // remove enclosing brackets from JSON before parsing in JS
+            this.checked = this.checked.replaceAll('"', '')  // drop quotes around object names
+            this.checked = this.checked.replaceAll(' ', '')  // drop white speces
+            this.checked = this.checked.split(',');
+            console.log(this.checked)
+        } else {
+            this.checked = this.checked_defaults;
+        }
+        return this.checked;
+    }
+
+    /** overrides inherited method */
+    set(checked) {
+        let settings_contents = JSON.stringify(checked);
+        $.ajax({
+                url: '/search/settings.json',
+                data: {
+                    'contents': settings_contents,
+                    'csrfmiddlewaretoken': this.csrf_token,
+                },
+                method: 'POST',
+                async: false
+        }).done (function(response){
+            if(response['Error']) {
+                let error_msg = translations[locale][response['Error']];
+                alert(error_msg);
+            }
+        });
+    }
+
+    /** overrides inherited method */
+    clear() {
+        $.ajax({
+                url: '/search/settings.json',
+                data: {
+                    'clear': true,
+                    'csrfmiddlewaretoken': this.csrf_token,
+                },
+                method: 'POST',
+                async: false
+        }).done (function(response) {
+            if(response['Error']) {
+                let error_msg = translations[locale][response['Error']];
+                alert(error_msg);
+            } else {
+                this.checked = this.checked_defaults;
+            }
+        });
+        // reload the page with the updated "requested" param
+        var url = new URL(window.location);
+        url.searchParams.set('requested', this.get() );
+        window.location = url;
+    }
+}
+
+/**
+    A Settings store for anonymous and guest users, that uses browser local storage.
+*/
+class LocalSettings extends Settings {
+    constructor() {
+        super();
+        this.get();
+        this.sort();
+    }
+
+    /** overrides inherited method */
+    set(checked) {
+        localStorage.setItem("result_fields", checked);
+    }
+
+    /** overrides inherited method */
+    clear() {
+        localStorage.setItem("result_fields", this.checked_defaults);
+        // reload the page with the updated "requested" param
+        var url = new URL(window.location);
+        url.searchParams.set('requested', this.get() );
+        window.location = url;
+    }
+
+    /** overrides inherited method */
+    get() {
+        this.checked = localStorage.getItem("result_fields");
+        if (this.checked && this.checked != "species") {
+            this.checked = this.checked.split(',');
+        } else {
+            this.checked = this.checked_defaults;
+        }
+        return this.checked;
+    }
+}

@@ -3,7 +3,6 @@ import logging
 from django.shortcuts import render
 from tsa.query.Query import BasketQuery, PagedBasketQuery
 from tsa.view.TSAView import TSAView
-from tsa.view.decorators import require_authentication, require_permission
 from tsa.media.MediaResolver import FileResolver
 import csv
 from django.http import HttpResponse, JsonResponse, FileResponse
@@ -14,126 +13,24 @@ import shutil
 import json
 from tsa.media.Encoder import Mp3Encoder, FlacEncoder, WavLowEncoder
 import unidecode
-from api.user_models import Users, UserBasket
-
-
-class BasketJson(TSAView):
-    """
-    Save and read the basket (logged-in users only)
-    """
-    @require_authentication
-    def get(self, request):
-        """
-        Read the contents of the basket
-        Returns 'error' when:
-            * when not authenticated
-            * when multiple baskets found
-        """
-        context, params = self._prepare_context(request)
-        try:
-            tsa_user = self._get_tsa_user(request)
-            if self._user_basket_exists(tsa_user):
-                user_basket = self._get_user_basket(tsa_user)
-                return JsonResponse({'basket': json.loads(user_basket.contents)})
-
-            else:
-                return JsonResponse({'basket': None})
-
-        except Exception as error:
-            logging.exception(error)
-            return JsonResponse({'Error': 'server_error'})
-
-    @require_authentication
-    def post(self, request):
-        """
-        Save the contents of the basket
-        Returns true when save basket succeeded.
-        Returns 'error' when:
-            * when not authenticated
-            * when multiple baskets found
-        """
-        context, params = self._prepare_context(request)
-        logging.info(params)
-        try:
-            tsa_user = self._get_tsa_user(request)
-            logging.info(params)
-            if 'clear' in params and params['clear'] == 'true':
-                self._clear_basket(tsa_user)
-            elif 'contents' in params:
-                self._save_basket(tsa_user, params)
-
-            return JsonResponse({'Response': True})
-
-        except Exception as error:
-            logging.exception(error)
-            return JsonResponse({'Response': False, 'Error': 'server_error'})
-
-    def _clear_basket(self, tsa_user):
-        """Delete basket
-        """
-        if self._user_basket_exists(tsa_user):
-            user_basket = UserBasket.objects.using('user').get(user_id=tsa_user.user_id)
-            user_basket.delete()
-
-    def _save_basket(self, tsa_user, params):
-        """
-        Save contents in basket, create basket if it doen't exist
-        """
-        # create a basket for this user, if it didn't exist already
-        if not self._user_basket_exists(tsa_user):
-            UserBasket(
-                user_id=tsa_user.user_id,
-                contents=params['contents']
-            ).save()
-
-        # update existing basket
-        else:
-            user_basket = UserBasket.objects.using('user').get(user_id=tsa_user.user_id)
-            user_basket.contents = params['contents']
-            user_basket.save()
-
-    def _get_tsa_user(self, request):
-        """get the TSA user_id from the username
-        (which is not the same as the Django user_id)
-        param request: Django request object
-        return: Django object
-        """
-        return Users.objects.using('user').get(user_name=request.user.username)
-
-    def _user_basket_exists(self, tsa_user):
-        """
-        Checks whether the user already has a basket.
-        param tsa_user: Django object, obtained from self._get_tsa_user(request)
-        """
-        return UserBasket.objects.using('user').filter(user_id=tsa_user.user_id).exists()
-
-    def _get_user_basket(self, tsa_user):
-        """
-        Returns the contents of the user basket.
-        Check first if the basket esists.
-        param tsa_user: Django object, obtained from self._get_tsa_user(request)
-        return: Django object
-        raises: exception if basket does not exist
-        """
-        return UserBasket.objects.using('user').get(user_id=tsa_user.user_id)
 
 
 class BasketView(TSAView):
-    """Handle basket functions on the webinterface:
-        display the basket page, download data"""
+    """
+    Handle basket functions on the webinterface:
+    display the basket page, download data.
+    This view is available to anonymous and authenticated users.
+    """
     CACHE = "/cache"
 
-#    @require_authentication
-#    @require_permission('search')
     def get(self, request):
         return self.post(request)
 
-#    @require_authentication
-#    @require_permission('search')
     def post(self, request):
         """
         List the recordings in the basket.
-        For anonymous and guest users, the contents of the basket is stored in LocalStorage in the browser.
+        For anonymous and guest users, the contents of the basket is stored
+        in LocalStorage in the browser.
         For logged in users, the basket is stored in the database
         The basket contains a list of unique_identifiers of recordings.
 
@@ -259,6 +156,18 @@ class BasketView(TSAView):
                         as csv_file:
                     self._write_csv(results.values(), csv_file)
 
+            elif params['metadata_format'] == "csv2":
+                with open(os.path.join(folder_path, 'animal_sound_archive.csv'), 'w')\
+                        as csv_file:
+                    result_values = self._filter_csv2_response(results, params)
+                    self._write_csv(result_values, csv_file)
+
+            elif params['metadata_format'] == "csv3":
+                with open(os.path.join(folder_path, 'animal_sound_archive.csv'), 'w')\
+                        as csv_file:
+                    result_values = self._filter_csv3_response(results, params)
+                    self._write_csv(result_values, csv_file)
+
             elif params['metadata_format'] == "json":
                 with open(os.path.join(folder_path, 'animal_sound_archive.json'), 'w')\
                         as json_file:
@@ -337,10 +246,18 @@ class BasketView(TSAView):
             content_type='text/csv; charset=ISO-8859-1',  # required by Excel!!! (EU version)
             headers={'Content-Disposition': 'attachment; filename="animal_sound_archive.csv"'},
         )
+        result_values = self._filter_csv2_response(results, params)
+        self._write_csv(result_values, response)
+        return response
+
+    def _filter_csv2_response(self, results, params):
         if 'requested' in params and params['requested']:
             requested = params['requested'].split(',')
         else:
             requested = self.default_fields  # set in TSAView
+
+        # always return unique_identifier
+        requested.append('unique_identifier')
 
         if 'order' in params and params['order']:
             orders = params['order'].split('|')
@@ -359,9 +276,8 @@ class BasketView(TSAView):
                 signed_order = "-" + signed_order
             order_by.append(signed_order)
 
-        results = results.order_by(*order_by).values(*requested)
-        self._write_csv(results, response)
-        return response
+        result_values = results.order_by(*order_by).values(*requested)
+        return result_values
 
     def _csv3_response(self, results, params):
         # Create the HttpResponse object with the appropriate CSV header.
@@ -370,6 +286,11 @@ class BasketView(TSAView):
             content_type='text/csv; charset=ISO-8859-1',  # required by Excel!!! (EU version)
             headers={'Content-Disposition': 'attachment; filename="animal_sound_archive.csv"'},
         )
+        result_values = self._filter_csv3_response(results, params)
+        self._write_csv(result_values, response)
+        return response
+
+    def _filter_csv3_response(self, results, params):
         requested = [
             'tape_identifier', 'tape_number', 'recording_number', 'track',
             'recording_date', 'species', 'filename',
@@ -380,9 +301,8 @@ class BasketView(TSAView):
         ]
         order_by = ['tape_identifier', 'tape_number']
 
-        results = results.order_by(*order_by).values(*requested)
-        self._write_csv(results, response)
-        return response
+        result_values = results.order_by(*order_by).values(*requested)
+        return result_values
 
     def _encode_list(self, vals):
         """
