@@ -32,4 +32,5 @@ urlpatterns = [
     path('search/', include('search_api.urls')),
     path('autocomplete/', include('search_api.urls'))
 ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)\
-  + static('/docs', document_root='/src/api/static/docs/html/')
+  + static('/docs', document_root='/src/api/static/docs/html/')\
+  + static('/recordings', document_root='/recordings')

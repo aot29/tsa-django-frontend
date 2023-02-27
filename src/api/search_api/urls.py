@@ -19,7 +19,9 @@ from tsa.view.preferences import BasketJson, SettingsJson
 
 urlpatterns = [
     path('', QueryView.as_view()),
-    path('query.json', QueryJsonView.as_view()),
+    path('webinterface/', QueryView.as_view()),
+    path('webinterface/query.html', QueryView.as_view()),
+    path('webinterface/showdetails.html', DetailsView.as_view()),
     path('field_list.json', FieldListJsonView.as_view()),
     path('showdetails.json', DetailsJsonView.as_view()),
     path('showdetails.html', DetailsView.as_view()),

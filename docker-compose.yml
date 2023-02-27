@@ -36,7 +36,7 @@ services:
 #      - "8000:8000"
     volumes:
       - "./src:/src"
-      - "${SHORTS}:/var/apache/tierstimmenarchiv.de/html/recordings"
+      - "${SHORTS}:/recordings"
       - "${WAVDATA}:/wavdata"
       - "./cache:/cache"
       - "./tests:/tests"
