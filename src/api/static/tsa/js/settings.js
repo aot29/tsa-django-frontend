@@ -170,7 +170,6 @@ class DBSettings extends Settings {
             this.checked = this.checked.replaceAll('"', '')  // drop quotes around object names
             this.checked = this.checked.replaceAll(' ', '')  // drop white speces
             this.checked = this.checked.split(',');
-            console.log(this.checked)
         } else {
             this.checked = this.checked_defaults;
         }

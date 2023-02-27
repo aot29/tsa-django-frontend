@@ -26,9 +26,8 @@ SECRET_KEY = 'django-insecure-v1-+23em0j^wo@gkqwb_6y86r$+#%ini#17%bu502kxp5j%o#(
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['localhost', 'tierstimmenarchiv.de', 'test01.tierstimmenarchiv.de']
-
-
+ALLOWED_HOSTS = ['localhost', 'tierstimmenarchiv.de', 'test01.tierstimmenarchiv.de', 'www.tierstimmenarchiv.de']
+CSRF_TRUSTED_ORIGINS = ['https://www.tierstimmenarchiv.de', 'http://www.tierstimmenarchiv.de']
 # Application definition
 
 INSTALLED_APPS = [
@@ -164,5 +163,5 @@ AUTHENTICATION_BACKENDS = [
     'tsa.authentication.TSAAuthBackend.TSAGuestBackend', 'tsa.authentication.TSAAuthBackend.TSAAuthBackend'
     ]
 LOGIN_REDIRECT_URL = "/search/query.html"
-LOGOUT_REDIRECT_URL = "/login/"
+LOGOUT_REDIRECT_URL = "/search/query.html"
 SESSION_EXPIRE_AT_BROWSER_CLOSE = True

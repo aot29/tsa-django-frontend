@@ -67,12 +67,12 @@ class Basket {
     }
 
     /**
-    Delete a uid to basket
+    Remove from basket. Called from "x" buttons on basket page.
     param uid: unique_identifier of a recording
     */
     delete(uid) {
         if (this.includes(uid)) {
-            this.storage.splice( storage.indexOf(uid), 1 );
+            this.storage.splice(this.storage.indexOf(uid), 1);
         }
         this.set(this.storage);
     }
