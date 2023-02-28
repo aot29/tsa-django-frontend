@@ -43,7 +43,7 @@ class MapView(TSAView):
                 return render(request, 'search/search.html', context)
             else:
                 # always filter for coords
-                #request.GET['has_coords'] = 'true'
+                # request.GET['has_coords'] = 'true'
                 # pass the parameters to a query handler object, run the query
                 # don't use a pager for the map
                 query = MapQuery(request)
@@ -53,8 +53,10 @@ class MapView(TSAView):
                 if results:
                     results_returned = results.values()[:min(max_results, len(results))]
                     # extract coordinates from results
-                    latitudes = [result['latitude'] for result in results_returned if result['latitude'] is not None]
-                    longitudes = [result['longitude'] for result in results_returned if result['latitude'] is not None]
+                    latitudes = [result['latitude'] for result in results_returned
+                                 if result['latitude'] is not None]
+                    longitudes = [result['longitude'] for result in results_returned
+                                  if result['latitude'] is not None]
                     # map parameters are passed to template in the context dict
                     if len(latitudes) > 0 and len(longitudes) > 0:
                         context['results'] = results_returned
@@ -76,10 +78,16 @@ class MapView(TSAView):
                         context['warning'] = 'no_coords'
                         return render(request, 'results/map_list.html', context)
 
-                # no results: return search form and warning
+                # no results: return empty map and warning
                 else:
                     context['warning'] = 'no_coords'
-                    return render(request, 'search/search.html', context)
+                    context['mean_latitude'] = 0
+                    context['mean_longitude'] = 0
+                    context['max_latitude'] = 90
+                    context['max_longitude'] = 90
+                    context['min_latitude'] = -90
+                    context['min_longitude'] = -90
+                    return render(request, 'results/map_list.html', context)
 
         except Exception as error:
             logging.exception(error)
