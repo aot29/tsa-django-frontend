@@ -4,7 +4,7 @@ from datetime import datetime
 from django.db.models import Q
 from search_api.models import Laender, System, Main
 from tsa.media.MediaResolver import\
-    PortalShortResolver, LocalShortResolver, FileResolver, TapeLabelResolver
+    LocalShortResolver, TapeLabelResolver
 from abc import ABC, abstractmethod
 import re
 
@@ -12,7 +12,9 @@ import re
 class AbstractQuery(ABC):
     """Abstract base class for TSA queries."""
 
-    INTERNAL_MATERIAL_REC_TYPES = ('c', 'd', 'b', 'p', 's')
+    PUBLIC_REC_TYPES = ('w', 'z', 'm')
+    INTERNAL_MATERIAL_REC_TYPES = ('t', 'c', 'd', 'b', 'p', 's')
+    ALL_REC_TYPES = PUBLIC_REC_TYPES + INTERNAL_MATERIAL_REC_TYPES
 
     @abstractmethod
     def run(self):
@@ -88,9 +90,12 @@ class AbstractQuery(ABC):
         self._register_map_filter()
 
     def _set_internal_material_filter(self, user):
+        logging.info(user)
         # constrain results to allowed recording types
         if 'internal_material' not in user.get_all_permissions():
-            return ~Q(recording_type__in=('c', 'd', 'b', 'p', 's', 't'))
+            return ~Q(recording_type__in=self.INTERNAL_MATERIAL_REC_TYPES)
+        else:
+            return Q(recording_type__in=self.ALL_REC_TYPES)
 
     def _get_field_list(self):
         """

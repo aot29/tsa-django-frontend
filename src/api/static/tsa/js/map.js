@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
     var map_max = url.searchParams.get('map_max');
     if (!map_max || map_max=='') map_max = 200;
     $('#map_max').val(map_max);
-    
+
 });
 
 /* Init search on map */
@@ -31,7 +31,7 @@ function drawMap() {
     // only initialize map once
     if (mapIsInitialized) return;
     mapIsInitialized = true;
-    
+
     // options for world map
     var mapOptions = {
         zoom: 1,
@@ -44,8 +44,8 @@ function drawMap() {
 
 function createOSMMap(mapOptions) {
     // Creating a map object
-    var map = new L.map('map', mapOptions);     
-    var tileLayer = new L.TileLayer('http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png');     
+    var map = new L.map('map', mapOptions);
+    var tileLayer = new L.TileLayer('http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png');
     map.addLayer(tileLayer);
     return map;
 }
@@ -66,12 +66,12 @@ function addMapControls(map) {
         $("#map_ne_lon").val(bounds.getNorthEast().lng);
     });
     areaSelect.addTo(map);
-    
+
 //    $("#remove").click(function() {
 //        areaSelect.remove();
 //    });
-    
+
 //    $("#setDimensions").click(function () {
 //        areaSelect.setDimensions({width: $('.width').val(), height: $('.height').val()})
-//    })    
+//    })
 }

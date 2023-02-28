@@ -18,6 +18,22 @@ document.addEventListener("DOMContentLoaded", () => {
     // create a map
     var map;
 
+    /* define icons */
+    var default_icon = L.icon({
+        iconUrl: '/static/images/marker-icon-2x.png',
+        iconSize: [25, 41],
+        iconAnchor: [0, 40],
+        popupAnchor: [-3, -41],
+        shadowUrl: '/static/images/marker-shadow.png',
+    });
+    var zoo_icon = L.icon({
+        iconUrl: '/static/images/marker-icon-zoo.png',
+        iconSize: [25, 41],
+        iconAnchor: [0, 40],
+        popupAnchor: [-3, -41],
+        shadowUrl: '/static/images/marker-shadow.png',
+    });
+
     // the points are not all at the same location:
     // fit the map to the points
     if ( {{min_latitude}}!={{max_latitude}} && {{min_longitude}} != {{max_longitude}} ) {
@@ -46,12 +62,23 @@ document.addEventListener("DOMContentLoaded", () => {
     // add markers
     {% for result in results %}
         {% if result.latitude and result.longitude %}
-            L.marker(
-                [ {{result.latitude}}, {{result.longitude}} ],
-                {
-                    'title': '{{result.unique_identifier}}',
-                }
-            ).addTo(map).on('click', showDetails)
+            {% if result.recording_type == 'z' %}
+                L.marker(
+                    [ {{result.latitude}}, {{result.longitude}} ],
+                    {
+                        'title': '{{result.unique_identifier}}',
+                        'icon': zoo_icon
+                    }
+                ).addTo(map).on('click', showDetails)
+            {% else %}
+                L.marker(
+                    [ {{result.latitude}}, {{result.longitude}} ],
+                    {
+                        'title': '{{result.unique_identifier}}',
+                        'icon': default_icon
+                    }
+                ).addTo(map).on('click', showDetails)
+            {% endif %}
         {% endif %}
     {% endfor %}
 });
@@ -101,7 +128,8 @@ function showDetails(e) {
         <div id="map" style="width: 800px; height: 480px;"></div>
     </div>
     <div class="row">
-        <div class="col-6 text-right">
+        <div class="col-2 text-right"></div>
+        <div class="col-4 text-right">
         <script>
             var results_returned = {{results_returned}};
             var result_total = {{result_total}};
@@ -111,9 +139,15 @@ function showDetails(e) {
                 document.write( `Displaying ${results_returned} of ${result_total} results.` );
         </script>
         </div>
-        <div class="col-6 text-left">
+        <div class="col-2 text-left">
             <label class="form-label" for="map_max"><span i18n-key="display_max">Display at most</span></label>
             <input type="number" value="200" step="100" min="100" max="1000" id="map_max" onchange="map_max(this)"/>
+        </div>
+        <div class="col-4 text-left">
+            <img src="{% static 'images/marker-icon-2x.png' %}" width="12" height="20" id="legend_default"/>
+            <label for="legend_default" i18n-key="search_recording_type_w">search_recording_type_w</label>
+            <img src="{% static 'images/marker-icon-zoo.png' %}" width="12" height="20" id="legend_default"/>
+            <label for="legend_default" i18n-key="search_recording_type_z">search_recording_type_z</label>
         </div>
     </div>
 
