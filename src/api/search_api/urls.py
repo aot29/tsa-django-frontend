@@ -28,6 +28,7 @@ urlpatterns = [
     path('query.html', QueryView.as_view()),
     path('map.html', MapView.as_view()),
     path('query.csv', CsvView.as_view()),
+    path('query.json', QueryJsonView.as_view()),
     path('taxon.json', TaxonJsonView.as_view()),
     path('geo.kml', GeoKmlView.as_view()),
     path('geo.json', GeoJsonView.as_view()),

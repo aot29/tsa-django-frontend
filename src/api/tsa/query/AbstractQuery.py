@@ -12,14 +12,14 @@ import re
 class AbstractQuery(ABC):
     """Abstract base class for TSA queries."""
 
+    INTERNAL_MATERIAL_REC_TYPES = ('c', 'd', 'b', 'p', 's')
+
     @abstractmethod
     def run(self):
         raise NotImplementedError
 
     def _register_all_filters(self):
-        # constrain results to allowed recording types
-        if 'internal_material' not in self.request.user.get_all_permissions():
-            self.filters &= ~Q(recording_type__in=('c', 'd', 'b', 'p', 's'))
+        self.filters &= self._set_internal_material_filter(self.request.user)
 
         # list all the fields in the Main model
         self.field_list = self._get_field_list()
@@ -86,6 +86,11 @@ class AbstractQuery(ABC):
 
         # additional filters for search on map
         self._register_map_filter()
+
+    def _set_internal_material_filter(self, user):
+        # constrain results to allowed recording types
+        if 'internal_material' not in user.get_all_permissions():
+            return ~Q(recording_type__in=('c', 'd', 'b', 'p', 's', 't'))
 
     def _get_field_list(self):
         """
@@ -189,7 +194,8 @@ class AbstractQuery(ABC):
         query_tpl = """
             select unique(main.species) from tsa_data.system,tsa_data.main
             where main.species=system.artname
-            and %s and main.recording_type not in ('c', 'd', 'b', 'p', 's')""" % query_level_tpl[level]
+            and %s and main.recording_type not in %s""" % \
+            (query_level_tpl[level], self.INTERNAL_MATERIAL_REC_TYPES)
 
         # params passed as named parameters, so safe
         with connection.cursor() as cursor:

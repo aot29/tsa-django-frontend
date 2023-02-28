@@ -55,12 +55,12 @@
                 <input type="checkbox" name="recording_type" value="m">
                     <span i18n-key="search_recording_type_m">Monitoring</span> (M)
                 </input><br/>
-                <input type="checkbox" name="recording_type" value="t">
-                    <span i18n-key="search_recording_type_t">Tape</span> (T)
-                </input><br/>
 
                 <!-- only show these recording types to authorized users -->
                 {% if 'internal_material' in permissions %}
+                <input type="checkbox" name="recording_type" value="t">
+                    <span i18n-key="search_recording_type_t">Tape</span> (T)
+                </input><br/>
                 <input type="checkbox" name="recording_type" value="p">
                     <span i18n-key="search_recording_type_p">Nachbearbeitet</span> (P)
                 </input><br/>

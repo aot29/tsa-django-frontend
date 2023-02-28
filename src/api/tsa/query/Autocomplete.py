@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
-import logging
+#import logging
 from search_api.models import Main, System, Laender
-from abc import ABC, abstractmethod
+from abc import abstractmethod
 from django.db.models import Q
+from tsa.query.AbstractQuery import AbstractQuery
 
 
-class AbstractAutocomplete(ABC):
+class AbstractAutocomplete(AbstractQuery):
     min_q_length = 3
 
     def check(self, param_name):
@@ -39,9 +40,7 @@ class Species(AbstractAutocomplete):
         results = []
         if self.check('species'):
             filters = Q(species__icontains=self.params['species'])
-            # constrain results to allowed recording types
-            if 'internal_material' not in self.params['user'].get_all_permissions():
-                filters &= ~Q(recording_type__in=('c', 'd', 'b', 'p', 's'))
+            filters &= self._set_internal_material_filter(self.params['user'])
             resolved_names =\
                 Main.objects.using('data').filter(filters).values_list('species', flat=True).distinct()
             # get the german names of species in the db

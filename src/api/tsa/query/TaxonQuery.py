@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 # import logging
 from search_api.models import System
+from tsa.query.AbstractQuery import AbstractQuery
 
 
-class TaxonQuery():
+class TaxonQuery(AbstractQuery):
     """
     Query the System table.
 
@@ -63,7 +64,8 @@ class TaxonQuery():
             query_tpl = """select count(main.unique_identifier)
                 from tsa_data.system, tsa_data.main
                 where main.species=system.artname
-                and %s and main.recording_type not in ('c', 'd', 'b', 'p', 's')""" % query_level_tpl[level]
+                and %s and main.recording_type not in %s""" % \
+                (query_level_tpl[level], self.INTERNAL_MATERIAL_REC_TYPES)
         else:
             query_tpl = """select count(main.unique_identifier)
                 from tsa_data.system,tsa_data.main

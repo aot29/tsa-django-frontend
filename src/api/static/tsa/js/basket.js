@@ -197,6 +197,8 @@ class LocalBasket extends Basket {
         let storage = localStorage.getItem('basket');
         if (storage) {
             return localStorage.getItem('basket').split(',');
+        } else {
+            return [];
         }
     }
 
@@ -234,6 +236,7 @@ function update_basket_button() {
 
 /* open basket page */
 function open_basket() {
+console.log(basket)
     // pass basket contents as GET parameter to backend
     window.location.href = `/search/basket.html?basket=${basket.get().join(',')}&requested=${settings.get()}`;
 }

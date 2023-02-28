@@ -222,7 +222,7 @@ class LocalShortResolver(AbstractMediaResolver):
         # check if local file exists
         # MP3 folder SHORTS is set in .env
         # and is mounted in docker-compose.yml
-        short_file = '/var/apache/tierstimmenarchiv.de/html/recordings/%s_short.mp3'\
+        short_file = '/recordings/%s_short.mp3'\
             % result.filename
         if not exists(short_file):
             return None

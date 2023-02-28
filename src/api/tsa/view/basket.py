@@ -45,7 +45,7 @@ class BasketView(TSAView):
 
             # No searchable get parameters, return empty form
             if self._params_empty(params):
-                context['warning'] = 'empty_set'
+                # context['warning'] = 'empty_set'
                 return render(request, 'search/search.html', context)
 
             # download requested

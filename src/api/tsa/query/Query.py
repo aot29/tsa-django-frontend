@@ -48,9 +48,7 @@ class Query(AbstractQuery):
         # make sure at least one param was set
         # so as not to return the whole database
         if self.filters != Q():
-            # constrain results to allowed recording types
-            if 'internal_material' not in self.request.user.get_all_permissions():
-                self.filters &= ~Q(recording_type__in=('c', 'd', 'b', 'p', 's'))
+            self.filters &= self._set_internal_material_filter(self.request.user)
             # fetch the results
             q_set = Main.objects.using('data').filter(self.filters).order_by(*self.order)
             # URL to short mp3 file
@@ -140,9 +138,7 @@ class MapQuery(Query):
         # make sure at least one param was set
         # so as not to return the whole database
         if self.filters != Q():
-            # constrain results to allowed recording types
-            if 'internal_material' not in self.request.user.get_all_permissions():
-                self.filters &= ~Q(recording_type__in=('c', 'd', 'b', 'p', 's'))
+            self._set_internal_material_filter(self.request.user)
             # fetch the results
             q_set = Main.objects.using('data').filter(self.filters).order_by(*self.order)
         return q_set
