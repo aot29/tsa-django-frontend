@@ -19,7 +19,7 @@
 <div class="collapse" id="collapseRecording">
     <div class="row">
         <!-- dropdown (and autocompletion) -->
-        <div class="col-5">
+        <div class="col-4">
             <!-- RECORDIST -->
             <label for="search_recordist" i18n-key="recordist">Recordist</label>
             <input type="search" id="search_recordist" name="author" class="form-control" autocomplete="off" />
@@ -41,7 +41,7 @@
             <br/>
         </div>
 
-        <div class="col-3">
+        <div class="col-6">
             <!-- TYPE -->
             <label for="search_recording_type_sub" i18n-key="recording_type">Recording type</label>
             <div id="search_recording_type_sub" class="checkbox_sub">
@@ -75,10 +75,6 @@
                 </input><br/>
                 {% endif %}
             </div>
-        </div>
-
-        <div class="col-2">
-
             <!-- QUALITY -->
             <label for="search_sound_quality_sub" i18n-key="sound_quality">Sound quality</label>
             <div id="search_sound_quality_sub" class="checkbox_sub">
@@ -97,7 +93,7 @@
             </div>
         </div>
 
-        <div class="col-2 text-center">
+        <div class="col-sm text-center">
             <button class="btn btn-outline-secondary" data-toggle="modal" data-target="#idModal" onclick="return false;"><span i18n-key="open_file_by_id">Open file by unique ID</span></button>
         </div>
 
