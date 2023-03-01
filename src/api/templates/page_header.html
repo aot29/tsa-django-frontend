@@ -26,122 +26,105 @@
 <div class="container-fluid mfn-page__header">
     <div class="container">
         <div class="mfn-header__container">
-            <div class="row">
-                <!-- LOGO -->
-                <div class="col-lg-2 col-sm-2 text-left">
-                    <div class="mfn-system-branding-block">
-                        <a href="https://www.museumfuernaturkunde.berlin/">
-                            <img src="{% static 'img/mfn_logo.svg' %}" alt="Startseite">
-                        </a>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-2 text-left">
-                    <div class="mfn-system-branding-block">
-                        <a href="https://www.museumfuernaturkunde.berlin/de/wissenschaft/tierstimmenarchiv">
-                            <img src="{% static 'img/tierstimmenarchiv-logo.jpg' %}" alt="Startseite">
-                        </a>
-                    </div>
-                </div>
-
-                <div class="col-lg-8 col-sm-7">
-                    <h1 i18n-key="tsa">Tierstimmenarchiv</h1>
-                </div>
+            <div class="container-fluid" id="header_container">
+                <!-- LOGOS -->
+                <a href="https://www.museumfuernaturkunde.berlin/">
+                    <img src="{% static 'img/mfn_logo.svg' %}" width="100" alt="Startseite">
+                </a>
+                <a href="https://www.museumfuernaturkunde.berlin/de/wissenschaft/tierstimmenarchiv">
+                    <img src="{% static 'img/tierstimmenarchiv-logo.jpg' %}" alt="Startseite"  width="100">
+                </a>
+                <h1 i18n-key="tsa" style="display: inline">Tierstimmenarchiv</h1>
             </div>
 
-            <div class="row menu_row">
-                <div class="col-7"></div>
+            <div class="container-fluid menu_row">
 
                 <!-- SEARCH BUTTON -->
-                <div class="col-1">
-                    <div class="dropdown search_main_menu">
-                        <button class="btn btn-link dropdown-toggle"
-                            type="button" id="searchMenuButton"
-                            data-toggle="dropdown"
-                            aria-haspopup="true" aria-expanded="false">
-                            <i class="fas fa-search"></i>
-                        </button>
-                        <div class="dropdown-menu dropdown-menu-right"
-                            aria-labelledby="dropdownSearchButton">
-                            <a class="dropdown-item" onclick="new_search()">
-                                <span i18n-key="new_search">New search</span>
-                            </a>
-                            <a class="dropdown-item disabled" id="edit_last_search" onclick="edit_search()">
-                                <span i18n-key="edit_last_search">Edit last search</span>
-                            </a>
-                        </div>
+                <div class="dropdown search_main_menu">
+                    <button class="btn btn-link dropdown-toggle"
+                        type="button" id="searchMenuButton"
+                        data-toggle="dropdown"
+                        aria-haspopup="true" aria-expanded="false">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-right"
+                        aria-labelledby="dropdownSearchButton">
+                        <a class="dropdown-item" onclick="new_search()">
+                            <span i18n-key="new_search">New search</span>
+                        </a>
+                        <a class="dropdown-item disabled" id="edit_last_search" onclick="edit_search()">
+                            <span i18n-key="edit_last_search">Edit last search</span>
+                        </a>
                     </div>
                 </div>
 
                 <!-- BASKET -->
-                <div class="col-1 text-center">
-                    <button class="btn btn-link disabled" id="basket" onclick="open_basket()"><i class="fa fa-shopping-basket"></i></button>
+                <div class="btn btn-link disabled" id="basket" onclick="open_basket()">
+                    <i class="fa fa-shopping-basket"></i>
                 </div>
 
                 <!-- LANGUAGE -->
-                <div class="col-1 text-left">
-                    <div class="language-switcher">
-                        <ul>
-                            <li><a id="language_deutsch" class="active" href="#" onclick="setLanguage('deutsch');">de</a></li>
-                            <li><a id="language_english" href="#" onclick="setLanguage('english');">en</a></li>
-                        </ul>
-                    </div>
+                <div class="language-switcher">
+                    <a id="language_deutsch" class="active" href="#" onclick="setLanguage('deutsch');">de</a>
+                    <a id="language_english" href="#" onclick="setLanguage('english');">en</a>
                 </div>
 
                 <!--USER-->
-                <div class="col-1">
-                        <button class="btn btn-link dropdown-toggle"
-                            type="button" id="dropdownUserButton"
-                            data-toggle="dropdown"
-                            aria-haspopup="true" aria-expanded="false">
-                            <i class="fas fa-user"></i>
-                        </button>
-                        <div class="dropdown-menu dropdown-menu-right"
-                            aria-labelledby="dropdownUserButton">
-                        {% if authenticated %}
-                            <div class="user_info">
-                                <div class="username">
-                                {% if username == 'guest' %}
-                                    <span i18n-key="guest">Guest user</span>
-                                {% else %}
-                                    {{username}}
-                                {% endif %}
-                                </div>
+                <div class="dropdown user_main_menu">
+                    <button class="btn btn-link dropdown-toggle"
+                        type="button" id="dropdownUserButton"
+                        data-toggle="dropdown"
+                        aria-haspopup="true" aria-expanded="false">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-right"
+                        aria-labelledby="dropdownUserButton">
+                    {% if authenticated %}
+                        <div class="user_info">
+                            <div class="username">
+                            {% if username == 'guest' %}
+                                <span i18n-key="guest">Guest user</span>
+                            {% else %}
+                                {{username}}
+                            {% endif %}
                             </div>
-                            <div class="dropdown-divider"></div>
-                            <!-- logout -->
-                            <a class="dropdown-item" href="/logout"><span i18n-key="logout">Log out</span></a>
-                        {% else %}
-                            <!-- login -->
-                            <a class="dropdown-item" href="/login"><span i18n-key="login">Log in</span></a>
-                        {% endif %}
                         </div>
+                        <div class="dropdown-divider"></div>
+                        <!-- logout -->
+                        <a class="dropdown-item" href="/logout"><span i18n-key="logout">Log out</span></a>
+                    {% else %}
+                        <!-- login -->
+                        <a class="dropdown-item" href="/login"><span i18n-key="login">Log in</span></a>
+                    {% endif %}
+                    </div>
                 </div>
 
                 <!--MENU-->
-                <div class="col-1">
-                    {% if authenticated and permissions %}
-                        <button class="btn btn-link dropdown-toggle"
-                            type="button" id="dropdownMenuButton"
-                            data-toggle="dropdown"
-                            aria-haspopup="true" aria-expanded="false">
-                            <i class="fas fa-bars"></i>
-                        </button>
-                        <div
-                            class="dropdown-menu dropdown-menu-right"
-                            aria-labelledby="dropdownMenuButton">
+                {% if authenticated and permissions %}
+                <div class="dropdown admin_main_menu">
 
-                            <!-- link to Eingabeinterface -->
-                            {% if 'suggest_data' in permissions %}
-                                <a class="dropdown-item" href="/EingabeInterface"><span i18n-key="suggest_data">Suggest data</span></a>
-                            {% endif %}
+                    <button class="btn btn-link dropdown-toggle"
+                        type="button" id="dropdownMenuButton"
+                        data-toggle="dropdown"
+                        aria-haspopup="true" aria-expanded="false">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div
+                        class="dropdown-menu dropdown-menu-right"
+                        aria-labelledby="dropdownMenuButton">
 
-                            <!-- ADMIN -->
-                            {% if 'edit_tables' in permissions or 'user_administration' in permissions or 'connect_database' in permissions %}
-                                <a class="dropdown-item" href="/webinterface/contents/login.php"><span i18n-key="admin_backend">admin backend</span></a>
-                            {% endif %}
-                        </div>
-                    {% endif %}
+                        <!-- link to Eingabeinterface -->
+                        {% if 'suggest_data' in permissions %}
+                            <a class="dropdown-item" href="/EingabeInterface"><span i18n-key="suggest_data">Suggest data</span></a>
+                        {% endif %}
+
+                        <!-- ADMIN -->
+                        {% if 'edit_tables' in permissions or 'user_administration' in permissions or 'connect_database' in permissions %}
+                            <a class="dropdown-item" href="/webinterface/contents/login.php"><span i18n-key="admin_backend">admin backend</span></a>
+                        {% endif %}
+                    </div>
                 </div>
+                {% endif %}
 
                 </div>
             </div>

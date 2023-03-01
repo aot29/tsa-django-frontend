@@ -1,0 +1,25 @@
+/* PHONE */
+@media (max-width: 800px) {
+    .mfn-page__header {
+        padding-left: 0;
+    }
+    #header_container{
+        text-align: center;
+    }
+    #header_container img {
+        margin: 0 1rem 0 1rem;
+    }
+}
+
+/* DESKTOP */
+@media (min-width: 800px) {
+    #header_container {
+        text-align: left;
+    }
+    #header_container img {
+        margin: 0 1rem 0 1rem;
+    }
+    #header_container h1 {
+        margin-left: 3rem;
+    }
+}
