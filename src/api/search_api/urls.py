@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 from django.urls import path
 from tsa.view.json import QueryJsonView, DetailsJsonView, FieldListJsonView
+from tsa.view.portal import AllJsonView
 from tsa.view.html import QueryView, DetailsView
 from tsa.view.map import MapView
 from tsa.view.csv import CsvView
@@ -18,6 +19,7 @@ from tsa.view.basket import BasketView
 from tsa.view.preferences import BasketJson, SettingsJson
 
 urlpatterns = [
+    # search (html/json with content-negociation)
     path('', QueryView.as_view()),
     path('webinterface/', QueryView.as_view()),
     path('webinterface/query.html', QueryView.as_view()),
@@ -33,6 +35,8 @@ urlpatterns = [
     path('geo.kml', GeoKmlView.as_view()),
     path('geo.json', GeoJsonView.as_view()),
     path('error403.html', Error403View.as_view()),
+
+    # download
     path('download.wav', DownloadWav.as_view()),
     path('download_low.wav', DownloadLowWav.as_view()),
     path('download.mp3', DownloadMp3.as_view()),
@@ -41,6 +45,7 @@ urlpatterns = [
     path('basket.html', BasketView.as_view()),
     path('basket.json', BasketJson.as_view()),
     path('settings.json', SettingsJson.as_view()),
+    path('all.json', AllJsonView.as_view()),
 
     # autocomplete
     path('species.json', SpeciesView.as_view()),

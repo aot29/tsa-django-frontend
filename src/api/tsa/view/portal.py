@@ -1,0 +1,53 @@
+# -*- coding: utf-8 -*-
+"""
+Views to communicate with MfN medienportal.
+"""
+from tsa.view.TSAView import TSAView
+from tsa.query.Query import PagedQuery
+from django.http import JsonResponse
+from django.forms.models import model_to_dict
+
+import logging
+logging.basicConfig(level='INFO')
+
+
+class AllJsonView(TSAView):
+    """
+    List all unique_identifiers accessible to this user.
+    Return paged results.
+
+    Example:
+        http://localhost:8000/search/all.json
+
+    param order_by: name of a field in the Main table (default: 'species')
+    param sort: asc|desc (default 'asc')
+    param page: page to display, starting at 1 (default 1)
+    param results_per_page: how many results per page (default 10)
+
+    returns: JSON {page: <int>, total_pages: <int>, results[*unique_identifier: <string>]}
+    """
+
+    def get(self, request):
+        context, params = self._prepare_context(request)
+        try:
+            # pass the parameters to a query handler object, run the query
+            query = PagedQuery(request)
+            page_obj = query.run()
+            results_list = []
+            for i, result in enumerate(page_obj.object_list):
+                results_list.append(model_to_dict(result))
+
+            response = {
+                'page': page_obj.number,
+                'total_pages': page_obj.paginator.num_pages,
+                'results': results_list
+            }
+            # serialize the results as JSON
+            if len(results_list) > 0:
+                return JsonResponse(response, safe=False)
+            else:
+                return JsonResponse({'Warning': 'empty set'})
+
+        except Exception as error:
+            logging.exception(error)
+            return JsonResponse({'error': str(error)})
