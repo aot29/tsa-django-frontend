@@ -1,5 +1,6 @@
 /* PHONE */
 @media (max-width: 800px) {
+    /* PAGE HEADER */
     .mfn-page__header {
         padding-left: 0;
     }
@@ -9,10 +10,15 @@
     #header_container img {
         margin: 0 1rem 0 1rem;
     }
+    /* SEARCH SPECIES */
+    #buttonSpecies, #buttonSystematics {
+        width: 100%;
+    }
 }
 
 /* DESKTOP */
 @media (min-width: 800px) {
+    /* PAGE HEADER */
     #header_container {
         text-align: left;
     }
@@ -21,5 +27,22 @@
     }
     #header_container h1 {
         margin-left: 3rem;
+    }
+
+    /* SEARCH SPECIES */
+    #buttonSpecies {
+        max-width: 33%;
+    }
+    #search-main {
+        max-width: 33%;
+    }
+    .inline {
+        display: inline;
+    }
+    #buttonSpecies, #buttonSystematics {
+        vertical-align: unset;
+    }
+    #buttonSystematics, #backgroundSelector {
+        margin-left: 2rem;
     }
 }

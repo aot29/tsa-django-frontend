@@ -139,10 +139,12 @@ button.btn-primary:not(:disabled):not(.disabled):active,
 .btn-light {
     border-color: #e2e6ea;
 }
+/*
 #buttonSpecies {
     width: 100%;
     padding: 0.3rem 2rem 0.3rem 2rem;
 }
+*/
 #dropdownSpecies {
     width: 100%;
 }
@@ -657,4 +659,7 @@ input[type="checkbox"]:checked {
     background-color: #aaa;
     border-color: #aaa;
     cursor: default;
+}
+#search-main {
+    margin-top: 1rem;
 }
