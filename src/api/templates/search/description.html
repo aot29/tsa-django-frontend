@@ -1,39 +1,39 @@
 <!--DESCRIPTION-->
 <div class="form-group">
 <div class="row search_sub">
-    <div class="col-10">
+    <div class="col-9">
         <div>
-            <button class="btn btn-collapse" data-toggle="collapse" 
-                data-target="#collapseDescription" aria-expanded="false" 
+            <button class="btn btn-collapse" data-toggle="collapse"
+                data-target="#collapseDescription" aria-expanded="false"
                 aria-controls="collapseDescription"
-                onClick="return(false)" 
+                onClick="return(false)"
                 accesskey="e">
               <span i18n-key="search_description">Description</span>
               <span class="collapse-arrow">&#x25BE;</span>
             </button>
         </div>
     </div>
-    <div class="col-2 text-right">
+    <div class="col-3 text-right">
         <span class="shortcut-collapse">(shift+alt+e)</span>
     </div>
 </div>
 <div class="collapse" id="collapseDescription">
     <div class="row">
         <!-- input -->
-        <div class="col-10">
+        <div class="col-9">
             <input type="text" id="search-description" class="form-control"/>
             <input type="hidden" id="search-description-hidden" name="description"/>
             <input type="hidden" id="search-notes-hidden" name="notes"/>
             <!-- where to search -->
             <div class="field_selector">
-                <label for="description_checkbox" i18n-key="description_checkbox">Search in descriptions</label>
                 <input id="description_checkbox" checked type="checkbox" value="search_in_description" />
-                &nbsp;
-                <label for="notes_checkbox" i18n-key="notes_checkbox">Search in notes</label>
+                <label for="description_checkbox" i18n-key="description_checkbox">Search in descriptions</label>
+                <br/>
                 <input id="notes_checkbox" type="checkbox" value="search_in_notes" />
+                <label for="notes_checkbox" i18n-key="notes_checkbox">Search in notes</label>
             </div>
         </div>
-        <div class="col-2">
+        <div class="col-3">
         </div>
     </div>
 </div>

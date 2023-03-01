@@ -2,7 +2,7 @@
 
 <!--DATE-->
 <div class="row search_sub">
-    <div class="col-10">
+    <div class="col-9">
         <div>
             <button class="btn btn-collapse" data-toggle="collapse"
                 data-target="#collapseDate" aria-expanded="false"
@@ -14,7 +14,7 @@
             </button>
         </div>
     </div>
-    <div class="col-2 text-right">
+    <div class="col-3 text-right">
         <span class="shortcut-collapse">(shift+alt+d)</span>
     </div>
 </div>
@@ -42,32 +42,28 @@
         <div class="col-8">
             <!-- MONTH -->
             <div class="row">
-                <div class="col-3">
+                <div class="col-4">
                     <p>
-                    <input type="checkbox" value="01" name="month"><span i18n-key="january">January</span></input><br/>
-                    <input type="checkbox" value="02" name="month"><span i18n-key="february">February</span></input><br/>
-                    <input type="checkbox" value="03" name="month"><span i18n-key="march">March</span></input><br/>
+                    <input type="checkbox" value="01" name="month"><span i18n-key="january" class="month_label">January</span></input><br/>
+                    <input type="checkbox" value="02" name="month"><span i18n-key="february" class="month_label">February</span></input><br/>
+                    <input type="checkbox" value="03" name="month"><span i18n-key="march" class="month_label">March</span></input><br/>
+                    <input type="checkbox" value="04" name="month"><span i18n-key="april" class="month_label">April</span></input><br/>
                     </p>
                 </div>
-                <div class="col-3">
+                <div class="col-4">
                     <p>
-                    <input type="checkbox" value="04" name="month"><span i18n-key="april">April</span></input><br/>
-                    <input type="checkbox" value="05" name="month"><span i18n-key="may">May</span></input><br/>
-                    <input type="checkbox" value="06" name="month"><span i18n-key="june">June</span></input><br/>
+                    <input type="checkbox" value="05" name="month"><span i18n-key="may" class="month_label">May</span></input><br/>
+                    <input type="checkbox" value="06" name="month"><span i18n-key="june" class="month_label">June</span></input><br/>
+                    <input type="checkbox" value="07" name="month"><span i18n-key="july" class="month_label">July</span></input><br/>
+                    <input type="checkbox" value="08" name="month"><span i18n-key="august" class="month_label">August</span></input><br/>
                     </p>
                 </div>
-                <div class="col-3">
+                <div class="col-4">
                     <p>
-                    <input type="checkbox" value="07" name="month"><span i18n-key="july">July</span></input><br/>
-                    <input type="checkbox" value="08" name="month"><span i18n-key="august">August</span></input><br/>
-                    <input type="checkbox" value="09" name="month"><span i18n-key="september">September</span></input><br/>
-                    </p>
-                </div>
-                <div class="col-3">
-                    <p>
-                    <input type="checkbox" value="10" name="month"><span i18n-key="october">October</span></input><br/>
-                    <input type="checkbox" value="11" name="month"><span i18n-key="november">November</span></input><br/>
-                    <input type="checkbox" value="12" name="month"><span i18n-key="december">December</span></input><br/>
+                    <input type="checkbox" value="09" name="month"><span i18n-key="september" class="month_label">September</span></input><br/>
+                    <input type="checkbox" value="10" name="month"><span i18n-key="october" class="month_label">October</span></input><br/>
+                    <input type="checkbox" value="11" name="month"><span i18n-key="november" class="month_label">November</span></input><br/>
+                    <input type="checkbox" value="12" name="month"><span i18n-key="december" class="month_label">December</span></input><br/>
                     </p>
                 </div>
             </div>
@@ -75,9 +71,11 @@
     </div>
     <div class="row">
         <div class="col-12">
-            <span i18n-key="start_date">Start date</span> <input type="text" class="form-control" id="startDate" name="start_date">
-            &nbsp;
-            <span i18n-key="end_date">Start date</span> <input type="text" class="form-control" id="endDate" name="end_date">
+            <p>
+            <span i18n-key="start_date" class="date_label">Start date</span> <input type="text" class="form-control" id="startDate" name="start_date">
+            </p><p>
+            <span i18n-key="end_date" class="date_label">Start date</span> <input type="text" class="form-control" id="endDate" name="end_date">
+            </p>
         </div>
     </div>
 </div>

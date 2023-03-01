@@ -63,26 +63,6 @@
     </div>
     <!-- SYTEMATICS Tree (see static/tsa/js/taxa.js) -->
     <div class="row" id="browse_taxa">
-        <div class="col-4 text-left">
-            <div class="btn-group btn-group-toggle" data-toggle="buttons">
-                <!-- Toggle show / hide only taxa with recordings -->
-                <!--
-                <label class="btn btn-sm btn-light active" onClick="initTaxa(show_all=false); return(false);">
-                  <input type="radio" name="show" id="show_only_records" autocomplete="off" checked="true"/>
-                      <span i18n-key="show_only_records">Show taxa with recordings</span>
-                </label>
-                <label class="btn btn-sm btn-light" onClick="initTaxa(show_all=true); return(false);">
-                  <input type="radio" name="show" id="show_all" autocomplete="off" />
-                      <span i18n-key="show_all_taxa">Show all taxa</span>
-                </label>
-                -->
-            </div>
-
-            <div class="btn-link" id="collapse_tree"
-                onClick="initTaxa(); return(false);" >
-                <span i18n-key="collapse_tree">Collapse tree</span>
-            </div>
-        </div>
 
         <!-- Taxonomy tree -->
         <div class="col-6 text-left" style="border-right: 1px solid #ddd;">
@@ -91,7 +71,7 @@
         </div>
 
         <!-- Back to search by species button -->
-        <div class="col-2  text-right">
+        <div class="col-sm-6 text-right">
             <button class="btn btn-outline-secondary"
                 onClick="initSpecies(); return(false);" >
                 <span i18n-key="search_species_name">Search by species name</span>
