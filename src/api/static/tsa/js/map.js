@@ -5,7 +5,7 @@ function map_max(el) {
     window.location.href = url.href;
 }
 
-/* set map max input value */
+/* set map max number of results input value */
 document.addEventListener("DOMContentLoaded", () => {
     var url = new URL(window.location);
     var map_max = url.searchParams.get('map_max');

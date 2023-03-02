@@ -67,7 +67,7 @@
     <!-- SEARCH MAP-->
     <div class="row" id="searchMap">
         <div class="row">
-            <div class="col-10">
+            <div class="col-9">
                 <!-- MAP -->
                 <div class="row justify-content-center map">
                     <div id="map" style="width: 600px; height: 400px;"></div>
@@ -78,14 +78,12 @@
                     <input type="hidden" id="map_ne_lon" name="map_ne_lon"/>
                 </div>
             </div>
-            <div class="col-2">
+            <div class="col-3">
                 <!-- Back to search by location button -->
-                <div class="col-2 text-right">
-                    <button class="btn btn-outline-secondary"
-                        onClick="initLocation(); return(false);" >
-                        <span i18n-key="search_by_location">Search by location</span>
-                    </button>
-                </div>
+                <button class="btn btn-outline-secondary"
+                    onClick="initLocation(); return(false);" >
+                    <span i18n-key="search_by_location">Search by location</span>
+                </button>
             </div>
         </div>
     </div>

@@ -103,13 +103,13 @@ function showDetails(e) {
     <!-- TABS and DOWNLOAD BUTTONS -->
     <div class="container list_header">
         <div class="row">
-            <div class="col-9 tabs">
+            <div class="col-6 tabs">
                 <ul>
                     <li><a id="tableLink"><span i18n-key="table">Table</span></a></li>
                     <li class="selected"><span i18n-key="map">Map</span></a></li>
                 </ul>
             </div>
-            <div class="col-3">
+            <div class="col-6 text-right">
                 <!-- Download -->
                 <div class = "btn-group">
                     <button type = "button" class = "btn btn-outline-secondary dropdown-toggle" data-toggle = "dropdown">
@@ -128,7 +128,6 @@ function showDetails(e) {
         <div id="map" style="width: 800px; height: 480px;"></div>
     </div>
     <div class="row">
-        <div class="col-2 text-right"></div>
         <div class="col-4 text-right">
         <script>
             var results_returned = {{results_returned}};
@@ -139,7 +138,7 @@ function showDetails(e) {
                 document.write( `Displaying ${results_returned} of ${result_total} results.` );
         </script>
         </div>
-        <div class="col-2 text-left">
+        <div class="col-4 text-left">
             <label class="form-label" for="map_max"><span i18n-key="display_max">Display at most</span></label>
             <input type="number" value="200" step="100" min="100" max="1000" id="map_max" onchange="map_max(this)"/>
         </div>

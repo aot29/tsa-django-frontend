@@ -39,11 +39,11 @@
             <span class="details_header" i18n-key="license">Terms of use</span>
             {% if language == 'deutsch' %}
                 {% if 'CC BY-SA' == result.usage_permission %}
-                    <a target="_blank" href="https://creativecommons.org/licenses/by-sa/3.0/de/legalcode">{{result.usage_permission}}</a>
+                    <a target="_blank" href="https://creativecommons.org/licenses/by-sa/3.0/de/legalcode">CC BY-SA</a>
                 {% elif 'CC BY' == result.usage_permission %}
-                    <a target="_blank" href="https://creativecommons.org/licenses/by/3.0/de/legalcode">{{result.usage_permission}}</a>
+                    <a target="_blank" href="https://creativecommons.org/licenses/by/3.0/de/legalcode">CC BY</a>
                 {% elif 'CC BY-NC-SA' in result.usage_permission %}
-                    <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/3.0/de/legalcode">{{result.usage_permission}}</a>
+                    <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/3.0/de/legalcode">CC BY-NC-SA</a>
                 {% elif result.usage_permission %}
                     {{result.usage_permission}}
                 {% else %}
@@ -51,11 +51,11 @@
                 {% endif %}
             {% else %}
                 {% if 'CC BY-SA' == result.usage_permission %}
-                    <a target="_blank" href="https://creativecommons.org/licenses/by-sa/3.0/legalcode">{{result.usage_permission}}</a>
+                    <a target="_blank" href="https://creativecommons.org/licenses/by-sa/3.0/legalcode">CC BY-SA</a>
                 {% elif 'CC BY' == result.usage_permission %}
-                    <a target="_blank" href="https://creativecommons.org/licenses/by/3.0/legalcode">{{result.usage_permission}}</a>
+                    <a target="_blank" href="https://creativecommons.org/licenses/by/3.0/legalcode">CC BY</a>
                 {% elif 'CC BY-NC-SA' in result.usage_permission %}
-                    <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/3.0/legalcode">{{result.usage_permission}}</a>
+                    <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/3.0/legalcode">CC BY-NC-SA</a>
                 {% elif result.usage_permission %}
                     {{result.usage_permission}}
                 {% else %}

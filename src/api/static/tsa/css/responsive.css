@@ -1,5 +1,5 @@
 /* PHONE */
-@media (max-width: 800px) {
+@media (max-width: 500px) {
     /* PAGE HEADER */
     .mfn-page__header {
         padding-left: 0;
@@ -51,10 +51,20 @@
     #map {
         height: 300px;
     }
+    #map {
+        width: 300px!important;
+        height: 300px!important;
+    }
+    /* DETAILS */
+    #species_full .species {
+        display: block;
+        margin-bottom: 2rem;
+        line-height: 1rem;
+    }
 }
 
 /* DESKTOP */
-@media (min-width: 800px) {
+@media (min-width: 500px) {
     /* PAGE HEADER */
     #header_container {
         text-align: left;
@@ -107,6 +117,4 @@
     #map {
         width: 400px;
     }
-
-
 }
