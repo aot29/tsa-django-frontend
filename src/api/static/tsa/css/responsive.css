@@ -26,6 +26,31 @@
     .month_label {
         display: block;
     }
+    /* SEARCH RESULTS and BASKET */
+    th.col_requested, td.col_requested {
+        display: none;
+    }
+    /* Settings button ausgeblendet */
+    #settingsButton {
+        visibility: hidden;
+    }
+    #basket_formats ul {
+        padding-left: 0;
+    }
+    /* AUDIO */
+    .audio-player {
+        width: 100%;
+    }
+    .audio-player audio {
+        width: 100%;
+    }
+    #download_audio_menu {
+        display: inline-block;
+    }
+    /* MAP */
+    #map {
+        height: 300px;
+    }
 }
 
 /* DESKTOP */
@@ -66,5 +91,22 @@
         display: inline-block;
         width: 8%;
     }
+    /* AUDIO */
+    .audio-player {
+        width: 50%;
+    }
+    .audio-player audio {
+        width: 100%;
+    }
+    #download_audio_menu {
+        display: inline;
+        margin-bottom: 0.5rem;
+        margin-left: 2rem;
+    }
+    /* MAP */
+    #map {
+        width: 400px;
+    }
+
 
 }

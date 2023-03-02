@@ -5,7 +5,7 @@
 <div class="container basket-wrapper">
     <!-- Basket contents collapsible -->
     <div class="row basket_sub">
-        <div class="col-10">
+        <div class="col-9">
             <h1><span i18n-key="basket">Basket</span></h1>
         </div>
         <!-- Settings button and modal dialog -->
@@ -67,9 +67,8 @@
     </div>
     <div class="collapse show" id="collapseBasketFormat">
         <div class="row" id="basket_formats">
-            <div class="col-2"></div>
             <!-- METADATA FORMATS -->
-            <div class="col-4">
+            <div class="col-6">
                 <div class="basket_header" i18n-key="metadata_format">Metadata format</div>
                 <ul>
                     <li>
@@ -92,7 +91,7 @@
                     </li>
                 </ul>
             </div>
-            <div class="col-4">
+            <div class="col-6">
                 <div class="basket_header" i18n-key="audio_format">Audio format</div>
                 <ul>
                     <li>
@@ -113,7 +112,6 @@
                     </li>
                 </ul>
             </div>
-            <div class="col-2"></div>
         </div>
     </div>
 
@@ -121,7 +119,7 @@
     <div class="row" id="basket_buttons_row">
         <div class="col-4">
             <!-- clear basket button -->
-            <button type="button" class="btn btn-light" id="clear_basket_button">
+            <button type="button" class="btn btn-outline-secondary" id="clear_basket_button">
                 <i class="fa fa-trash-o"></i>&nbsp;
                 <span i18n-key="remove_all_from_basket">Remove all from basket</span>
             </button>

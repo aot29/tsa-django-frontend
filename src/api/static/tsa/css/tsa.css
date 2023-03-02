@@ -541,11 +541,12 @@ td.play {
     padding: 1rem;
     margin: 0 0.1rem 1rem 0.1rem;
 }
-
-#download_audio_menu {
-    margin-bottom: 0.5rem;
+.audio-player {
+    float: left;
 }
-
+.license-wrapper {
+    float: right;
+}
 /* audio throbber */
 #throbber {
     visibility: hidden;

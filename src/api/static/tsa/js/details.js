@@ -213,7 +213,10 @@ document.addEventListener("DOMContentLoaded", () => {
         // previous result button
         var prev_el = document.getElementById('prev');
         if (page_navigator.has_prev(current_id)) {
-            var prev_label = translations[locale]['previous'];
+            var prev_label = "";
+            if (window.innerWidth > 800) {
+                prev_label = translations[locale]['previous'];
+            }
             prev_el.innerHTML = `<button class="btn btn-link" onclick="load_prev_page('${current_id}')">&lt; ${prev_label}</button>`;
         }
 
@@ -231,7 +234,10 @@ document.addEventListener("DOMContentLoaded", () => {
         // next result button
         var next_el = document.getElementById('next');
         if (page_navigator.has_next(current_id)) {
-            var next_label = translations[locale]['next'];
+            var next_label = "";
+            if (window.innerWidth > 800) {
+                next_label = translations[locale]['next'];
+            }
             next_el.innerHTML = `<button class="btn btn-link" onclick="load_next_page('${current_id}')">${next_label} &gt;</button>`;
         }
     }

@@ -13,11 +13,14 @@
             </th>
             {% for field_name in requested %}
               {% if field_name != 'species' and field_name != 'tape_number' %}
-                <th scope="col" class="sortable" id="th_{{field_name}}" style="text-align:center">
+                <th scope="col" class="sortable col_requested" id="th_{{field_name}}" style="text-align:center">
                   <span i18n-key="{{field_name}}">{{field_name}}</span>
                 </th>
               {% endif %}
             {% endfor %}
+            <th scope="col" id="th_downloadable">
+                <span i18n-key="downloadable">Downloadable</span>
+            </th>
             <th scope="col" id="th_unique_identifier">
                 <span i18n-key="details">Details</span>
             </th>
@@ -82,7 +85,7 @@
 
               <!-- BACKGROUND SPECIES -->
               {% elif 'background_species' == field_name %}
-                <td class="species">
+                <td class="species col_requested">
                   <script>
                     var species_list = "{{result.background_species}}".split(',');
                     var output = [];
@@ -99,13 +102,13 @@
 
               <!-- DURATION -->
               {% elif 'duration' == field_name %}
-                <td>
+                <td class="col_requested">
                     {{result.duration|time:"H:i:s"}}
                 </td>
 
               <!-- DATE -->
               {% elif 'recording_date' == field_name %}
-                <td class="date">
+                <td class="date col_requested">
                     {% if result.recording_date %}
                         {{result.recording_date|date:'d'}}
                         <span i18n-key="{{result.recording_date|date:'F'|lower}}">{{result.recording_date|date:'F'}}</span>
@@ -113,7 +116,7 @@
                     {% endif %}
                 </td>
               {% elif 'submission' == field_name %}
-                <td class="date">
+                <td class="date col_requested">
                     {% if result.submission %}
                         {{result.submission|date:'d'}}
                         <span i18n-key="{{result.submission|date:'F'|lower}}">{{result.submission|date:'F'}}</span>
@@ -121,7 +124,7 @@
                     {% endif %}
                 </td>
               {% elif 'modification' == field_name %}
-                <td class="date">
+                <td class="date col_requested">
                     {% if result.modification %}
                         {{result.modification|date:'d'}}
                         <span i18n-key="{{result.modification|date:'F'|lower}}">{{result.modification|date:'F'}}</span>
@@ -129,7 +132,7 @@
                     {% endif %}
                 </td>
               {% elif 'start_position' == field_name %}
-                <td class="date">
+                <td class="date col_requested">
                     {% if result.start_position %}
                         {{result.start_position}}
                     {% endif %}
@@ -137,7 +140,7 @@
 
               <!-- PLACE -->
               {% elif 'locality' == field_name %}
-                <td class="text">
+                <td class="text col_requested">
                     <script>
                         var place = [];
                         <!-- output locality or administrative area (not both)-->
@@ -162,13 +165,13 @@
 
               <!-- COUNTRY -->
               {% elif 'country' == field_name %}
-                <td class="text">
+                <td class="text col_requested">
                   <a href="/search/query.html?country={{result.country_full}}&requested={{requested|join:','}}">{{result.country_full}}</a>
                 </td>
 
               <!-- DESCRIPTION -->
               {% elif 'description' == field_name %}
-              <td class="text">
+              <td class="text col_requested">
                   {% if result.description|length > 60 %}
                       <span title="{{result.description}}">{{result.description|truncatechars:60}}</span>
                   {% elif result.description|length > 60 %}
@@ -178,7 +181,7 @@
 
               <!-- RECORDING TYPE -->
               {% elif 'recording_type' == field_name %}
-                <td class="tag">
+                <td class="tag col_requested">
                   <a href="/search/query.html?{{field_name}}={{result.recording_type}}&requested={{requested|join:','}}">
                     <span i18n-key="search_recording_type_{{result.recording_type}}">{{result.recording_type}}</span> ({{result.recording_type}})
                   </a>
@@ -186,7 +189,7 @@
 
               <!-- SOUND_TYPE -->
               {% elif 'sound_type' == field_name and result.sound_type is not None %}
-                <td class="text">
+                <td class="text col_requested">
                   <script>
                   var list = [];
                   {% for entry in result.sound_type|split_string:"," %}
@@ -198,24 +201,24 @@
 
               <!-- SPECIMEN -->
               {% elif 'specimen' == field_name %}
-                <td class="tag">
+                <td class="tag col_requested">
                   {% if result.specimen == '1' %}<i class="fa fa-check"></i>{% endif %}
                 </td>
 
               {% elif 'visual_identification' == field_name %}
-                <td class="tag">
+                <td class="tag col_requested">
                   {% if result.visual_identification == 1 %}<i class="fa fa-check"></i>{% endif %}
                 </td>
 
               <!-- NOTES -->
               {% elif field_name in 'notes' %}
-                <td class="text">
+                <td class="text col_requested">
                   {{result.notes}}
                 </td>
 
               <!-- TAPE -->
               {% elif field_name in 'tape_identifier' %}
-                <td class="tag">
+                <td class="tag col_requested">
                   {% if result.tape_identifier and result.tape_number %}
                       <a href="/search/query.html?tape={{result.tape_identifier}}{{result.tape_number}}&language={{language}}&requested={{requested|join:','}}">
                           {{result.tape_identifier}}{{result.tape_number}}
@@ -228,25 +231,31 @@
 
               <!-- durations and numbers -->
               {% elif field_name in 'durationinsec,endtimeinsec,end_position,starttimeinsec,recording_number,recording_time,track,altitude,latitude,longitude,unique_identifier' %}
-                <td class="numeral">
+                <td class="numeral col_requested">
                   {{result|get_obj_attr:field_name}}
                 </td>
 
               <!-- these fields are not sortable (not linked to a query) -->
               {% elif field_name in 'filename,alternate_filename' %}
-                <td class="text">
+                <td class="text col_requested">
                   {{result|get_obj_attr:field_name}}
                 </td>
 
               <!-- other field, sortable (linked to a query) -->
               {% else %}
-                <td class="tag">
+                <td class="tag col_requested">
                   <a href="/search/query.html?{{field_name}}={{result|get_obj_attr:field_name}}&requested={{requested|join:','}}">{{result|get_obj_attr:field_name}}</a>
                 </td>
               {% endif %}
 
             {% endfor %}
 
+            <!-- DOWNLOADABLE FILE -->
+            <td class="tag">
+                {% if result.filename %}
+                    <i class="fa fa-check"></i>
+                {% endif %}
+            </td>
             <td>
             <!-- DETAILS and SELECT for BASKET (always last columns) -->
                 <a href="showdetails.html?unique_identifier={{result.unique_identifier}}&language={{language}}">

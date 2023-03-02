@@ -187,7 +187,8 @@ const translations = {
         "audio_format": "Audio format",
         "download_flac": "FLAC",
         "download_mp3": "MP3",
-        "admin_backend": "Administration"
+        "admin_backend": "Administration",
+        "downloadable": "Digital"
     },
     "deutsch": {
         "tsa": "Tierstimmenarchiv",
@@ -299,7 +300,7 @@ const translations = {
         "not_specified": "Keine Angabe",
         "download": "Herunterladen",
         "download_csv": "CSV (alle Spalten)",
-        "download_csv2": "CSV (nur angezeigte Spalten)",
+        "download_csv2": "CSV (angezeigte Spalten)",
         "download_csv3": "CSV (Daten zur Band)",
         "download_json": "JSON",
         "download_geo":"Geodaten herunterladen",
@@ -377,6 +378,7 @@ const translations = {
         "audio_format": "Audioformat",
         "download_flac": "FLAC",
         "download_mp3": "MP3",
-        "admin_backend": "Verwaltung"
+        "admin_backend": "Verwaltung",
+        "downloadable": "Digital"
     }
 }

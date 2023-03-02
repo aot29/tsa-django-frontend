@@ -1,20 +1,21 @@
 {% if result.filename %}
 {% load static %}
 <div class="row align-items-end audio-wrapper">
-    <div class="col-6">
-        <div id="throbber">
-            <img src="{% static 'img/throbber.gif' %}" title="loading...">
+    <div class="container-fluid">
+
+        <!-- PLAYER -->
+        <div class="audio-player">
+            <div id="throbber">
+                <img src="{% static 'img/throbber.gif' %}" title="loading...">
+            </div>
+            <audio
+                src="/download.mp3?unique_identifier={{result.unique_identifier}}"
+                controls preload="metadata"></audio>
         </div>
-        <audio
-            class="maxi" id="audioplayer"
-            src="/download.mp3?unique_identifier={{result.unique_identifier}}"
-            controls preload="metadata"
-            />
-    </div>
-    <div class="col-3">
         <!-- download button -->
-        <div class="btn-group" id="download_audio_menu">
-            <button type = "button" class="btn btn-sm btn-outline-light dropdown-toggle" data-toggle = "dropdown">
+        <div class="dropdown" id="download_audio_menu">
+            <button type="button" class="btn btn-sm btn-outline-light dropdown-toggle"
+                data-toggle="dropdown">
                 <span i18n-key="download_audio">Download audio file</span>
             </button>
             <ul class="dropdown-menu" role="menu">
@@ -32,35 +33,36 @@
                 </li>
             </ul>
         </div>
-    </div>
-    <div class="col-3" id="player_links">
+
         <!-- LICENSE -->
-        <span class="details_header" i18n-key="license">Terms of use</span>
-        {% if language == 'deutsch' %}
-            {% if 'CC BY-SA' == result.usage_permission %}
-                <a target="_blank" href="https://creativecommons.org/licenses/by-sa/3.0/de/legalcode">{{result.usage_permission}}</a>
-            {% elif 'CC BY' == result.usage_permission %}
-                <a target="_blank" href="https://creativecommons.org/licenses/by/3.0/de/legalcode">{{result.usage_permission}}</a>
-            {% elif 'CC BY-NC-SA' in result.usage_permission %}
-                <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/3.0/de/legalcode">{{result.usage_permission}}</a>
-            {% elif result.usage_permission %}
-                {{result.usage_permission}}
+        <div class="license-wrapper">
+            <span class="details_header" i18n-key="license">Terms of use</span>
+            {% if language == 'deutsch' %}
+                {% if 'CC BY-SA' == result.usage_permission %}
+                    <a target="_blank" href="https://creativecommons.org/licenses/by-sa/3.0/de/legalcode">{{result.usage_permission}}</a>
+                {% elif 'CC BY' == result.usage_permission %}
+                    <a target="_blank" href="https://creativecommons.org/licenses/by/3.0/de/legalcode">{{result.usage_permission}}</a>
+                {% elif 'CC BY-NC-SA' in result.usage_permission %}
+                    <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/3.0/de/legalcode">{{result.usage_permission}}</a>
+                {% elif result.usage_permission %}
+                    {{result.usage_permission}}
+                {% else %}
+                    <span i18n-key="not_specified"  class="details_warning"/></span>
+                {% endif %}
             {% else %}
-                <span i18n-key="not_specified"  class="details_warning"/></span>
+                {% if 'CC BY-SA' == result.usage_permission %}
+                    <a target="_blank" href="https://creativecommons.org/licenses/by-sa/3.0/legalcode">{{result.usage_permission}}</a>
+                {% elif 'CC BY' == result.usage_permission %}
+                    <a target="_blank" href="https://creativecommons.org/licenses/by/3.0/legalcode">{{result.usage_permission}}</a>
+                {% elif 'CC BY-NC-SA' in result.usage_permission %}
+                    <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/3.0/legalcode">{{result.usage_permission}}</a>
+                {% elif result.usage_permission %}
+                    {{result.usage_permission}}
+                {% else %}
+                    <span i18n-key="not_specified"  class="details_warning"/></span>
+                {% endif %}
             {% endif %}
-        {% else %}
-            {% if 'CC BY-SA' == result.usage_permission %}
-                <a target="_blank" href="https://creativecommons.org/licenses/by-sa/3.0/legalcode">{{result.usage_permission}}</a>
-            {% elif 'CC BY' == result.usage_permission %}
-                <a target="_blank" href="https://creativecommons.org/licenses/by/3.0/legalcode">{{result.usage_permission}}</a>
-            {% elif 'CC BY-NC-SA' in result.usage_permission %}
-                <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/3.0/legalcode">{{result.usage_permission}}</a>
-            {% elif result.usage_permission %}
-                {{result.usage_permission}}
-            {% else %}
-                <span i18n-key="not_specified"  class="details_warning"/></span>
-            {% endif %}
-        {% endif %}
+        </div>
     </div>
 </div>
 {% endif %}
