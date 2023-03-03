@@ -131,10 +131,10 @@
                         {{result.modification|date:'Y'}}
                     {% endif %}
                 </td>
-              {% elif 'start_position' == field_name %}
-                <td class="date col_requested">
+              {% elif field_name in 'start_position,end_position' %}
+                <td class="text col_requested">
                     {% if result.start_position %}
-                        {{result.start_position}}
+                        {{result.start_position|time:"H:i:s"}}
                     {% endif %}
                 </td>
 
@@ -230,7 +230,7 @@
 
 
               <!-- durations and numbers -->
-              {% elif field_name in 'durationinsec,endtimeinsec,end_position,starttimeinsec,recording_number,recording_time,track,altitude,latitude,longitude,unique_identifier' %}
+              {% elif field_name in 'durationinsec,endtimeinsec,starttimeinsec,recording_number,recording_time,track,altitude,latitude,longitude,unique_identifier' %}
                 <td class="numeral col_requested">
                   {{result|get_obj_attr:field_name}}
                 </td>
