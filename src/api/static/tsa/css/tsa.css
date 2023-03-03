@@ -90,9 +90,6 @@ a, a:hover {
 #dropdownMenuButton:hover, #dropdownUserButton:hover {
     color: #7da30b;
 }
-#dropdownUserButton {
-/*    margin-left: 1rem; */
-}
 .user_info {
     margin: 0.5rem;
     font-size: small;
@@ -115,7 +112,6 @@ a, a:hover {
     text-decoration: none;
 }
 .btn {
-/*    padding: 1rem 2rem 0.5rem 2rem; */
     margin: 0.4rem 0rem 0rem 0rem;
 }
 .btn-primary {
@@ -135,12 +131,6 @@ button.btn-primary:not(:disabled):not(.disabled):active,
 .btn-light {
     border-color: #e2e6ea;
 }
-/*
-#buttonSpecies {
-    width: 100%;
-    padding: 0.3rem 2rem 0.3rem 2rem;
-}
-*/
 #dropdownSpecies {
     width: 100%;
 }
@@ -150,14 +140,6 @@ button.btn-primary:not(:disabled):not(.disabled):active,
     font-weight: 700;
     vertical-align: middle;
 }
-/*
-.language-switcher ul li a {
-    text-decoration: none;
-    color: #1a1a1a;
-    text-transform: uppercase;
-    cursor: pointer;
-}
-*/
 .language-switcher a {
     text-decoration: none;
     color: #7da30b;
@@ -191,14 +173,6 @@ button.btn-primary:not(:disabled):not(.disabled):active,
 .search_main_menu, .user_main_menu, .admin_main_menu, .language-switcher {
     display: inline;
 }
-/*
-.search_main_menu {
-    display: flex;
-    position: absolute;
-    bottom: 0;
-    margin-top: 0;
-}
-*/
 .btn-link {
     color: #7da30b;
 }
@@ -347,13 +321,6 @@ label[disabled="true"] {
     text-align: center;
     padding: 0.25rem 0 0 0;
 }
-/*
-.results-wrapper td.select input[type='checkbox'],
-.basket-wrapper div[name='basket_remove'] {
-    width: 0.75rem;
-    height: 0.75rem;
-}
-*/
 .results-wrapper td, .basket-wrapper td {
     padding-right: 1rem;
     text-align: right;

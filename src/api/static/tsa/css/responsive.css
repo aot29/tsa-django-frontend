@@ -63,9 +63,6 @@
     }
     /* MAP */
     #map {
-        height: 300px;
-    }
-    #map {
         width: 300px!important;
         height: 300px!important;
     }
@@ -134,6 +131,7 @@
     }
     /* MAP */
     #map {
-        width: 400px;
+        height: 300px!important;
+        width: 300px!important;
     }
 }
