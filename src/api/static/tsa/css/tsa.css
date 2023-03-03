@@ -17,12 +17,8 @@ h1 {
 a, a:hover {
     color: #7da30b;
 }
-a:hover {
-/*    color: #91bd0d; */
-}
 #searchMenuButton {
     margin-bottom: 0.3rem;
-    margin-left: 2rem;
     padding-bottom: 0.2rem;
     border: 1px solid white;
 }
@@ -152,8 +148,21 @@ button.btn-primary:not(:disabled):not(.disabled):active,
 /* PAGE HEADER */
 .language-switcher {
     font-weight: 700;
+    vertical-align: middle;
 }
+/*
+.language-switcher ul li a {
+    text-decoration: none;
+    color: #1a1a1a;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+*/
 .language-switcher a {
+    text-decoration: none;
+    color: #7da30b;
+    text-transform: uppercase;
+    cursor: pointer;
     list-style: none;
     padding: 0.25rem 0.5rem 0 0.5rem;
     border-right: 3px solid #ccc;
@@ -161,25 +170,14 @@ button.btn-primary:not(:disabled):not(.disabled):active,
 .language-switcher a:last-child {
     border-right: none;
 }
-.language-switcher ul li a {
-    text-decoration: none;
-    color: #1a1a1a;
-    text-transform: uppercase;
-    cursor: pointer;
-}
-.language-switcher a {
-    text-decoration: none;
-    color: #1a1a1a;
-    text-transform: uppercase;
-    cursor: pointer;
-}
 .language-switcher a.active,
 .language-switcher a.active:hover{
-    color: #7da30b;
+    color: #1a1a1a;
 }
 .language-switcher a:hover{
     color: #666;
 }
+
 .main_menu {
     display: flex;
     position: absolute;
@@ -281,9 +279,6 @@ button.btn-primary:not(:disabled):not(.disabled):active,
 .page-footer ul li a:hover {
     color: #7da30b;
 }
-#collapseDate input[type=checkbox] {
-    margin-right: 1rem;
-}
 .checkbox_sub, .radio_sub {
     margin-left: 2rem;
     margin-bottom: 1rem;
@@ -366,7 +361,6 @@ label[disabled="true"] {
 
 .results-wrapper td.species, .basket-wrapper td.species {
     font-style: italic;
-    white-space: nowrap;
     text-align: left;
     padding-right: 0;
 }
@@ -590,6 +584,7 @@ td.play {
 #startDate, #endDate {
     width: auto;
     display: inline;
+    margin-right: 1rem;
 }
 /* error page */
 body.error button.close {

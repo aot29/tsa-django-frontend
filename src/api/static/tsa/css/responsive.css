@@ -1,6 +1,9 @@
 /* PHONE */
 @media (max-width: 500px) {
     /* PAGE HEADER */
+    h1 {
+        font-size: large;
+    }
     .mfn-page__header {
         padding-left: 0;
     }
@@ -10,25 +13,36 @@
     #header_container img {
         margin: 0 1rem 0 1rem;
     }
-    /* SEARCH SPECIES */
+    /* SEARCH */
     #buttonSpecies, #buttonSystematics {
         width: 100%;
     }
     .btn-outline-secondary {
         font-size: inherit;
     }
-    /* SEARCH DATE */
-    /* start/end date labels */
     .date_label {
         display: inline-block;
         width: 50%;
     }
-    .month_label {
-        display: block;
+    #open_map_button {
+        display: none;
+    }
+    #has_coords_sub, #search_sex_sub, #search_age_sub,
+    #search_recording_type_sub, #search_sound_quality_sub, #search_license_sub {
+        margin-left: 0;
+    }
+    #search_months {
+        margin-top: 1rem;
+    }
+    #collapseDate input[type=checkbox] {
+        margin-right: 0.2rem;
     }
     /* SEARCH RESULTS and BASKET */
     th.col_requested, td.col_requested {
         display: none;
+    }
+    .results-wrapper td.species, .basket-wrapper td.species {
+        white-space: normal;
     }
     /* Settings button ausgeblendet */
     #settingsButton {
@@ -76,7 +90,7 @@
         margin-left: 3rem;
     }
 
-    /* SEARCH SPECIES */
+    /* SEARCH */
     #buttonSpecies {
         max-width: 33%;
     }
@@ -95,11 +109,16 @@
     #tree {
         margin-left: 33%;
     }
-    /* SEARCH DATE */
-    /* start/end date labels */
-    .date_label {
-        display: inline-block;
-        width: 8%;
+    #search_year {
+        width: 50%;
+        float: left;
+    }
+    #collapseDate input[type=checkbox] {
+        margin-right: 1rem;
+    }
+    /* SEARCH RESULTS and BASKET */
+    .results-wrapper td.species, .basket-wrapper td.species {
+        white-space: no-wrap;
     }
     /* AUDIO */
     .audio-player {
