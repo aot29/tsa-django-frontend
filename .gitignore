@@ -9,3 +9,5 @@ setup/dump/*
 cache
 src/api/static
 log
+download
+download/*
