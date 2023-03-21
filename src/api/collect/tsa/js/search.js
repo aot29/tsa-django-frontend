@@ -216,5 +216,8 @@ function edit_search() {
 
 function new_search() {
     localStorage.removeItem('last_search_params');
+    localStorage.removeItem('page_num');
+    localStorage.removeItem('page_result_ids');
+    localStorage.removeItem('total_pages');
     document.location.href = '/search/query.html';
 }

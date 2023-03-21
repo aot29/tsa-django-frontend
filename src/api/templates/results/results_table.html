@@ -263,9 +263,15 @@
             </td>
             <td>
             <!-- DETAILS and SELECT for BASKET (always last columns) -->
-                <a href="showdetails.html?unique_identifier={{result.unique_identifier}}&language={{language}}">
-                    details...
-                </a>
+                {% if 'query.html' in path %}
+                    <a href="showdetails.html?unique_identifier={{result.unique_identifier}}&language={{language}}&from_search=true">
+                        details...
+                    </a>
+                {% elif 'basket.html' in path %}
+                    <a href="showdetails.html?unique_identifier={{result.unique_identifier}}&language={{language}}">
+                        details...
+                    </a>
+                {% endif %}
             </td>
             <td class="select">
                 {% if 'query.html' in path %}

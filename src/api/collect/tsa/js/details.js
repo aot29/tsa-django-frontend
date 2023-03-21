@@ -6,7 +6,10 @@ function Page_Navigator() {
     // stored in results_table.js
     this.last_search_params = localStorage.getItem('last_search_params')
     // these vales are stored by the search results page in results_table.js
-    this.page_result_ids = localStorage.getItem("page_result_ids").split(',');
+    if ("page_result_ids" in localStorage)
+        this.page_result_ids = localStorage.getItem("page_result_ids").split(',');
+    else
+        this.page_result_ids = []
     // these vales are stored by the search results page in pager.html
     this.total_pages = Number(localStorage.getItem("total_pages"));
     this.page_num = Number(localStorage.getItem("page_num"));
@@ -206,8 +209,12 @@ function load_next_page(current_id) {
 
 document.addEventListener("DOMContentLoaded", () => {
     if (document.getElementById('details')) {
-        var page_navigator = new Page_Navigator();
         var url = new URL(window.location);
+
+        // if not coming from a search results page, do not show prev/back buttons
+        if (!url.searchParams.get('from_search')) return;
+
+        var page_navigator = new Page_Navigator();
         var current_id = url.searchParams.get('unique_identifier');
 
         // previous result button

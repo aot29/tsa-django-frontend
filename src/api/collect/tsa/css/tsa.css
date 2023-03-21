@@ -609,9 +609,11 @@ input[type="checkbox"]:checked {
 #basket {
     font-weight: 700;
     margin-bottom: 0.3rem;
+    cursor: pointer;
 }
 #basket.disabled {
     color: #aaa;
+    cursor: none;
 }
 
 #close_basket_button {

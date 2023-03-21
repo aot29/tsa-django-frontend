@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/4.1/ref/settings/
 
 from pathlib import Path
 import os
+import logging
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -145,13 +146,13 @@ STATIC_ROOT = '/src/api/static'
 STATIC_URL = 'static/'
 
 STATICFILES_DIRS = [
-    os.path.join(STATIC_ROOT, 'docs/'),
-    os.path.join(STATIC_ROOT, 'bootstrap/'),
-    os.path.join(STATIC_ROOT, 'bootstrap_plugins/'),
-    os.path.join(STATIC_ROOT, 'tsa/'),
-    os.path.join(STATIC_ROOT, 'jQuery/'),
-    os.path.join(STATIC_ROOT, 'fontawesome/'),
-    os.path.join(STATIC_ROOT, 'leaflet/'),
+    os.path.join(BASE_DIR, 'collect/docs/'),
+    os.path.join(BASE_DIR, 'collect/bootstrap/'),
+    os.path.join(BASE_DIR, 'collect/bootstrap_plugins/'),
+    os.path.join(BASE_DIR, 'collect/tsa/'),
+    os.path.join(BASE_DIR, 'collect/jQuery/'),
+    os.path.join(BASE_DIR, 'collect/fontawesome/'),
+    os.path.join(BASE_DIR, 'collect/leaflet/'),
 ]
 
 # Default primary key field type

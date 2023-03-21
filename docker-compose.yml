@@ -33,13 +33,15 @@ services:
     image: "docker-registry.naturkundemuseum.berlin/tsa/tsa-django-frontend"
     container_name: "tsa-django-frontend"
 #    ports:
-#      - "8000:8000"
+#      - "8080:8080"
     volumes:
       - "./src:/src"
       - "${SHORTS}:/recordings"
       - "${WAVDATA}:/wavdata"
       - "./cache:/cache"
       - "./tests:/tests"
+      - "./log:/log"
+      - "./setup/sites-available:/etc/apache2/sites-available"
     restart: "${RESTART:-unless-stopped}"
     environment:
       <<: *tsa_variables

@@ -2,7 +2,7 @@ FROM python:3.10
 
 # install some utils
 RUN apt-get update && \
-apt install -y --force-yes less nano lame ffmpeg
+apt install -y --force-yes less nano lame ffmpeg apache2 libapache2-mod-wsgi-py3
 
 # install Python packages
 COPY requirements.txt ./
