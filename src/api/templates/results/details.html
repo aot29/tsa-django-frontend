@@ -189,23 +189,27 @@
                         {% endif %}
                     </div>
                     <div class="property">
-                        <span class="details_subheader" i18n-key="start_position">Start</span>
-                        <br/>
-                        <span class="details_subheader" i18n-key="end_position">End</span>
-                        <br/>
+                        {% if 'internal_material' in permissions %}
+                            <span class="details_subheader" i18n-key="start_position">Start</span>
+                            <br/>
+                            <span class="details_subheader" i18n-key="end_position">End</span>
+                            <br/>
+                        {% endif %}
                         <span class="details_subheader" i18n-key="duration">Duration</span>
                     </div>
                     <div class="value">
-                        {% if result.start_position %}
-                            {{result.start_position|time:"H:i:s"}}
-                        {% else %} <span i18n-key="not_specified"  class="details_warning"/></span>
+                        {% if 'internal_material' in permissions %}
+                            {% if result.start_position %}
+                                {{result.start_position|time:"H:i:s"}}
+                            {% else %} <span i18n-key="not_specified"  class="details_warning"/></span>
+                            {% endif %}
+                            <br/>
+                            {% if result.end_position %}
+                                {{result.end_position|time:"H:i:s"}}
+                            {% else %} <span i18n-key="not_specified"  class="details_warning"/></span>
+                            {% endif %}
+                            <br/>
                         {% endif %}
-                        <br/>
-                        {% if result.end_position %}
-                            {{result.end_position|time:"H:i:s"}}
-                        {% else %} <span i18n-key="not_specified"  class="details_warning"/></span>
-                        {% endif %}
-                        <br/>
                         {% if result.duration %}
                             {{result.duration|time:"H:i:s"}}
                         {% else %} <span i18n-key="not_specified"  class="details_warning"/></span>

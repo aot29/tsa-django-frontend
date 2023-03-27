@@ -180,8 +180,8 @@
               <td class="text col_requested">
                   {% if result.description|length > 60 %}
                       <span title="{{result.description}}">{{result.description|truncatechars:60}}</span>
-                  {% elif result.description|length > 60 %}
-                      {{result.description|truncatechars:60}}
+                  {% else %}
+                      {{result.description}}
                   {% endif %}
               </td>
 

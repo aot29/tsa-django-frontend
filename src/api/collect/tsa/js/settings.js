@@ -9,7 +9,7 @@ class Settings {
     field_dict = []
 
     // do not show these columns
-    skip = ['dbid', 'description_en', 'sourcefile', 'endfrequency', 'startfrequency'];
+    skip = ['dbid', 'description_en', 'sourcefile', 'endfrequency', 'startfrequency', 'start_position', 'end_position', 'starttimeinsec', 'endtimeinsec'];
 
     // total number of fields
     length = 0;
