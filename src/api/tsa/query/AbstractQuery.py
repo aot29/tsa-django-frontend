@@ -12,8 +12,8 @@ import re
 class AbstractQuery(ABC):
     """Abstract base class for TSA queries."""
 
-    PUBLIC_REC_TYPES = ('w', 'z', 'm')
-    INTERNAL_MATERIAL_REC_TYPES = ('t', 'c', 'd', 'b', 'p', 's')
+    PUBLIC_REC_TYPES = ('w', 'z', 'm', 's')
+    INTERNAL_MATERIAL_REC_TYPES = ('t', 'c', 'd', 'b', 'p')
     ALL_REC_TYPES = PUBLIC_REC_TYPES + INTERNAL_MATERIAL_REC_TYPES
 
     @abstractmethod
