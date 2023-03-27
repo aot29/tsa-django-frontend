@@ -219,5 +219,5 @@ function new_search() {
     localStorage.removeItem('page_num');
     localStorage.removeItem('page_result_ids');
     localStorage.removeItem('total_pages');
-    document.location.href = '/search/query.html';
+    document.location.href = `/search/query.html?language=${readLocale()}`;
 }
