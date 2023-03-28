@@ -46,7 +46,7 @@ class FileResolver(AbstractMediaResolver):
     Get the file path to the full-size media files on the server,
     for download through a view.
     Check view permissions in the view first.
-    see search_api/tsa/download/views_audio.py
+    see search_api/tsa/view/download.py
     """
     def resolve(result):
         """
