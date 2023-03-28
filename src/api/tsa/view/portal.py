@@ -6,6 +6,7 @@ from tsa.view.TSAView import TSAView
 from tsa.query.Query import PagedQuery
 from django.http import JsonResponse
 from django.forms.models import model_to_dict
+from tsa.media.MediaResolver import LocalShortResolver
 
 import logging
 logging.basicConfig(level='INFO')
@@ -35,7 +36,9 @@ class AllJsonView(TSAView):
             page_obj = query.run()
             results_list = []
             for i, result in enumerate(page_obj.object_list):
-                results_list.append(model_to_dict(result))
+                temp_result = model_to_dict(result)
+                temp_result['short'] = LocalShortResolver.resolve(result)
+                results_list.append(temp_result)
 
             response = {
                 'page': page_obj.number,
