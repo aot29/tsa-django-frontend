@@ -156,7 +156,7 @@ class WavLowEncoder(AbstractEncoder):
         if not exists(full_low_path):
             resp = subprocess.call([
                 'ffmpeg', '-i', inpath, '-f', 'wav',
-                '-acodec', 'pcm_s16le', '-ar', '48000',
+                '-acodec', 'pcm_s16le', '-ar', '44100',
                 full_low_path
             ])
             if resp != 0:
