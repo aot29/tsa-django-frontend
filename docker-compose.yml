@@ -39,6 +39,7 @@ services:
       - "${SHORTS}:/recordings"
       - "${WAVDATA}:/wavdata"
       - "./cache:/cache"
+      - "./static:/static"
       - "./tests:/tests"
       - "./log:/log"
       - "./setup/sites-available:/etc/apache2/sites-available"

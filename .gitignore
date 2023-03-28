@@ -7,7 +7,7 @@ src_BACKUP/
 dump_*.sql
 setup/dump/*
 cache
-src/api/static
+static
 log
 download
 download/*
