@@ -2,7 +2,7 @@ from django.shortcuts import render
 from tsa.query.Query import PagedQuery, DetailsQuery
 from tsa.view.TSAView import TSAView
 from tsa.view.decorators import require_authentication, require_permission
-
+from tsa.media.MediaResolver import FileResolver
 
 import logging
 logging.basicConfig(level='INFO')
@@ -100,6 +100,9 @@ class DetailsView(TSAView):
             if results:
                 # return results HTML
                 context['result'] = results[0]
+                # Many recordings have wrong filename entries (deleted, misspelled, etc.),
+                # so check that they actually exist
+                context['file_check'] = FileResolver.resolve(results)[0] is not None
                 return render(request, 'results/details.html', context)
 
             # no results: return search form and warning
