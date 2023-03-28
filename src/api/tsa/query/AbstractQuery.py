@@ -89,13 +89,25 @@ class AbstractQuery(ABC):
         # additional filters for search on map
         self._register_map_filter()
 
+        # additional filter for do not show records without downloadable file
+        self._register_show_entries_without_files_filter()
+
     def _set_internal_material_filter(self, user):
-        logging.info(user)
-        # constrain results to allowed recording types
+        """
+        Constrain results to allowed recording types
+        according to user permissions
+        """
         if 'internal_material' not in user.get_all_permissions():
             return ~Q(recording_type__in=self.INTERNAL_MATERIAL_REC_TYPES)
         else:
             return Q(recording_type__in=self.ALL_REC_TYPES)
+
+    def _register_show_entries_without_files_filter(self):
+        """
+        By default, do not return entries without files.
+        """
+        if "show_not_downloadable" not in self.params or self.params["show_not_downloadable"] == false:
+            self.filters &= Q(filename__isnull=False)
 
     def _get_field_list(self):
         """
@@ -241,7 +253,7 @@ class AbstractQuery(ABC):
 
     def _register_month_filter(self):
         """
-        Month (of the year, recurring) ae compared to model field recording_date.
+        Month (of the year, recurring) compared to model field recording_date.
         The month parameter can have multiple values.
         """
         if 'month' in self.params:

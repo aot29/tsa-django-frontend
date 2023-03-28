@@ -594,7 +594,9 @@ body.error button.close {
 .table-hover tbody tr:hover {
     background-color: #7da30b08;
 }
-
+#show_not_downloadable_chx {
+    margin: -0.75rem 0 0 0.5rem;
+}
 /* change checkbox background color fronm default blue to green */
 input[type="checkbox"]:checked {
     filter: hue-rotate(-130deg);
