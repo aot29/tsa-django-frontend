@@ -76,6 +76,18 @@ class Settings {
         }
     }
 
+    reload() {
+        // reload column settings
+        for ( var i = 0; i < this.length; i++ ) {
+            var translation = this.field_tr[i];
+            var field_name = this.field_dict[translation];
+            var checked = (this.checked.includes(field_name) || this.always_on.includes(field_name))? "checked":"";
+            document.getElementById(field_name).checked = checked;
+        }
+        // reload not_downloadable checkbox
+        document.getElementById('show_not_downloadable_chx').checked = this.get_show_not_downloadable();
+    }
+
     /**
     Get the requested columns from the settings modal dialog and save them .
     */
@@ -88,6 +100,11 @@ class Settings {
         if (checked.length > 0)
         this.checked = checked;
         this.set(checked)
+
+        // set the value of the checkbox
+        var show_not_downloadable = document.getElementById('show_not_downloadable_chx').checked;
+        this.set_show_not_downloadable(show_not_downloadable);
+
 
         // reload the page with the updated "requested" (columns) param
         var url = new URL(window.location);
@@ -120,6 +137,24 @@ class Settings {
     @abstract
     */
     set(checked) {
+        throw new Error('Abstract method');
+    }
+
+    /**
+    Save the value of the "Display entries without downloadable file" checkbox
+    param var: boolean value of the checked attribute, called from the write() method
+    @abstract
+    */
+    set_show_not_downloadable(val) {
+        throw new Error('Abstract method');
+    }
+
+    /**
+    Read the value of the "Display entries without downloadable file" parameter
+    Called in the list_settings.html template.
+    @returns: boolean
+    */
+    get_show_not_downloadable() {
         throw new Error('Abstract method');
     }
 }
@@ -215,8 +250,47 @@ class DBSettings extends Settings {
         });
         // reload the page with the updated "requested" param
         var url = new URL(window.location);
-        url.searchParams.set('requested', this.get() );
+        url.searchParams.set('requested', this.get());
         window.location = url;
+    }
+
+    /** overrides inherited method */
+    set_show_not_downloadable(val) {
+        let settings_contents = JSON.stringify(val);
+        $.ajax({
+                url: '/search/settings.json',
+                data: {
+                    'show_not_downloadable': settings_contents,
+                    'csrfmiddlewaretoken': this.csrf_token,
+                },
+                method: 'POST',
+                async: false
+        }).done (function(response){
+            if(response['Error']) {
+                let error_msg = translations[locale][response['Error']];
+                alert(error_msg);
+            }
+        });
+    }
+
+    /** overrides inherited method */
+    get_show_not_downloadable() {
+        let resp = null;
+        $.ajax({
+                url: '/search/settings.json?get=show_not_downloadable',
+                method: 'GET',
+                async: false
+        }).done (function(response){
+            console.log(response);
+            if(response['Error']) {
+                let error_msg = translations[locale][response['Error']];
+                alert(error_msg);
+            } else {
+                if (response.show_not_downloadable)
+                    resp = response.show_not_downloadable;
+            }
+        });
+        return resp;
     }
 }
 
@@ -236,11 +310,24 @@ class LocalSettings extends Settings {
     }
 
     /** overrides inherited method */
+    set_show_not_downloadable(val) {
+        localStorage.setItem("show_not_downloadable", val);
+    }
+
+    /** overrides inherited method */
+    get_show_not_downloadable() {
+        var setValue = localStorage.getItem("show_not_downloadable");
+        var isTrueSet = (setValue.toLowerCase() === 'true');
+        return isTrueSet;
+    }
+
+    /** overrides inherited method */
     clear() {
         localStorage.setItem("result_fields", this.checked_defaults);
+        localStorage.setItem("show_not_downloadable", false);
         // reload the page with the updated "requested" param
         var url = new URL(window.location);
-        url.searchParams.set('requested', this.get() );
+        url.searchParams.set('requested', this.get());
         window.location = url;
     }
 

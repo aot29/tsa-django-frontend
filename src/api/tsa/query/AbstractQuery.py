@@ -106,7 +106,8 @@ class AbstractQuery(ABC):
         """
         By default, do not return entries without files.
         """
-        if "show_not_downloadable" not in self.params or self.params["show_not_downloadable"] == false:
+        if "show_not_downloadable" not in self.params \
+                or self.params["show_not_downloadable"] is False:
             self.filters &= Q(filename__isnull=False)
 
     def _get_field_list(self):

@@ -170,7 +170,7 @@ const translations = {
         "subspecies": "Subspecies",
         "unique_identifier": "Identifier",
         "user_id": "Submitted by",
-        "choose_columns": "Please chose which columns to display",
+        "choose_columns": "Please choose which columns to display",
         "back_to_list": "Back to results list",
         "next": "Next",
         "previous": "Previous",

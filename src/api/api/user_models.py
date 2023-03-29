@@ -160,6 +160,7 @@ class UserPreferences(models.Model):
     user_id = models.IntegerField()
     basket = models.JSONField()
     result_fields = models.JSONField()
+    show_not_downloadable = models.BooleanField()
 
     class Meta:
         managed = False

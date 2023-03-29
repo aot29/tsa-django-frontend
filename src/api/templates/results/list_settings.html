@@ -4,11 +4,17 @@ Put the names of the form fields together with their translation
 into a dict-like javascript object, then sort by their translation
 */
 {% for key in field_list %}
-    {% if key != 'tape_number' %}
+    {% if key not in 'tape_number,show_not_downloadable_chx' %}
       settings.push("{{key}}");
     {% endif %}
 {% endfor %}
 settings.sort();
+
+/** Show only downloadable checkbox*/
+document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById('show_not_downloadable_chx').checked = settings.get_show_not_downloadable();
+});
+
 </script>
 
 <!-- Open list settings modal popup -->
@@ -34,7 +40,7 @@ settings.sort();
 
                 <!-- SETTINGS -->
                 <div class="row">
-                    <h6 i18n-key="choose_columns">Please chose which columns to display.</h6>
+                    <h6 i18n-key="choose_columns">Please choose which columns to display.</h6>
                 </div>
                 <div class="row">
                     <div class="column">
@@ -68,7 +74,9 @@ settings.sort();
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-light" data-dismiss="modal"><span i18n-key="cancel">Cancel</span></button>
+                <button type="button" class="btn btn-light" data-dismiss="modal" onclick="settings.reload()">
+                    <span i18n-key="cancel">Cancel</span>
+                </button>
                 <button type="button" class="btn btn-light" data-dismiss="modal" onclick="settings.clear();">
                   <span i18n-key="reset">Reset</span>
                 </button>
