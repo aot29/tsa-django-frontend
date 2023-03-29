@@ -17,31 +17,6 @@ class Preferences(TSAView):
     def post(self, request):
         raise NotImplementedError
 
-    def _get_tsa_user(self, request):
-        """get the TSA user_id from the username
-        (which is not the same as the Django user_id)
-        param request: Django request object
-        return: Django object
-        """
-        return Users.objects.using('user').get(user_name=request.user.username)
-
-    def _user_preferences_exists(self, tsa_user):
-        """
-        Checks whether the user already has a basket.
-        param tsa_user: Django object, obtained from self._get_tsa_user(request)
-        """
-        return UserPreferences.objects.using('user').filter(user_id=tsa_user.user_id).exists()
-
-    def _get_user_preferences(self, tsa_user):
-        """
-        Returns the contents of the user basket.
-        Check first if the basket esists.
-        param tsa_user: Django object, obtained from self._get_tsa_user(request)
-        return: Django object
-        raises: exception if basket does not exist
-        """
-        return UserPreferences.objects.using('user').get(user_id=tsa_user.user_id)
-
 
 class SettingsJson(Preferences):
     """
@@ -62,9 +37,7 @@ class SettingsJson(Preferences):
                 user_preferences = self._get_user_preferences(tsa_user)
                 # the stored value for "show_not_downloadable" was requested
                 if 'get' in params and params['get'] == 'show_not_downloadable':
-                    logging.error("========= 65")
                     show_not_downloadable = user_preferences.show_not_downloadable
-                    logging.error(user_preferences.show_not_downloadable)
                     if (not show_not_downloadable):
                         show_not_downloadable = False
                     return JsonResponse(
@@ -132,7 +105,6 @@ class SettingsJson(Preferences):
         user_preferences = UserPreferences.objects.using('user').get(user_id=tsa_user.user_id)
         user_preferences.show_not_downloadable = params['show_not_downloadable'] == "true"
         user_preferences.save()
-
 
     def _save_settings(self, tsa_user, params):
         """

@@ -281,7 +281,6 @@ class DBSettings extends Settings {
                 method: 'GET',
                 async: false
         }).done (function(response){
-            console.log(response);
             if(response['Error']) {
                 let error_msg = translations[locale][response['Error']];
                 alert(error_msg);

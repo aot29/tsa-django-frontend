@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 from django.views import View
-import logging
+#import logging
 from datetime import datetime
 from abc import ABC, abstractmethod
+from api.user_models import UserPreferences, Users
 
 
 class TSAView(View, ABC):
@@ -66,4 +67,30 @@ class TSAView(View, ABC):
             context['order_by'] = params['order_by']
         if 'sort' in params:
             context['sort'] = params['sort']
+
         return context, params
+
+    def _get_tsa_user(self, request):
+        """get the TSA user_id from the username
+        (which is not the same as the Django user_id)
+        param request: Django request object
+        return: Django object
+        """
+        return Users.objects.using('user').get(user_name=request.user.username)
+
+    def _user_preferences_exists(self, tsa_user):
+        """
+        Checks whether the user already has a basket.
+        param tsa_user: Django object, obtained from self._get_tsa_user(request)
+        """
+        return UserPreferences.objects.using('user').filter(user_id=tsa_user.user_id).exists()
+
+    def _get_user_preferences(self, tsa_user):
+        """
+        Returns the contents of the user basket.
+        Check first if the basket esists.
+        param tsa_user: Django object, obtained from self._get_tsa_user(request)
+        return: Django object
+        raises: exception if basket does not exist
+        """
+        return UserPreferences.objects.using('user').get(user_id=tsa_user.user_id)

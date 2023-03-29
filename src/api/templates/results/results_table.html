@@ -18,6 +18,7 @@
                 </th>
               {% endif %}
             {% endfor %}
+
             <th scope="col" class="sortable" id="th_filename">
                 <span i18n-key="downloadable">Available</span>
             </th>
@@ -256,11 +257,12 @@
             {% endfor %}
 
             <!-- DOWNLOADABLE FILE -->
-            <td class="tag">
+            <td class="tag is_downloadable">
                 {% if result.filename %}
                     <i class="fa fa-check"></i>
                 {% endif %}
             </td>
+
             <td>
             <!-- DETAILS and SELECT for BASKET (always last columns) -->
                 {% if 'query.html' in path %}

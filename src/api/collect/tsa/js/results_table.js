@@ -68,6 +68,19 @@ document.addEventListener("DOMContentLoaded", () => {
             localStorage.setItem("page_result_ids", page_result_ids);
         }
 
+        // Only show the "available" column if "Display entries without downloadable file"
+        // is checked in settings.
+        // Do this clienmt-side, as settings is stored in LocalStorage for guest users
+        // (in DB for logged-in users).
+        if (!settings.get_show_not_downloadable()) {
+            // hide the column header
+            document.getElementById('th_filename').hidden = true;
+            // hide the table cells
+            var tds = document.getElementsByClassName('is_downloadable')
+            Array.prototype.forEach.call(tds, function(el) {
+                el.hidden = true;
+            });
+        }
     }
 });
 
