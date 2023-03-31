@@ -106,6 +106,14 @@ DATABASES = {
         'PASSWORD': os.getenv('MYSQL_PASSWORD'),
         'HOST': os.getenv('MYSQL_SERVER'),
         'PORT': '3306',
+    },
+    'stats': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'tsa_statistics',
+        'USER': os.getenv('MYSQL_USER'),
+        'PASSWORD': os.getenv('MYSQL_PASSWORD'),
+        'HOST': os.getenv('MYSQL_SERVER'),
+        'PORT': '3306',
     }
 }
 

@@ -109,6 +109,7 @@ class Settings {
         // reload the page with the updated "requested" (columns) param
         var url = new URL(window.location);
         url.searchParams.set('requested', this.get() );
+        url.searchParams.set('show_not_downloadable', show_not_downloadable );
         window.location = url;
     }
 
@@ -275,7 +276,7 @@ class DBSettings extends Settings {
 
     /** overrides inherited method */
     get_show_not_downloadable() {
-        let resp = null;
+        let resp = false;
         $.ajax({
                 url: '/search/settings.json?get=show_not_downloadable',
                 method: 'GET',

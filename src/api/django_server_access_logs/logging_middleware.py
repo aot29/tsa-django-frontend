@@ -1,7 +1,7 @@
 from .models import AccessLogsModel
 from django.conf import settings
 from django.utils import timezone
-
+import logging
 
 class AccessLogsMiddleware(object):
 
@@ -39,9 +39,9 @@ class AccessLogsMiddleware(object):
         access_logs_data["timestamp"] = timezone.now()
 
         try:
-            AccessLogsModel(**access_logs_data).save()
+            AccessLogsModel(**access_logs_data).save(using='stats')
         except Exception as e:
-            pass
+            logging.error(e)
 
         response = self.get_response(request)
         return response

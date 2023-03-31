@@ -2,7 +2,7 @@
 // so they are not shown as tags in the results page
 var skipKeys = [
     'language', 'page', 'show', 'order_by', 'sort', 'results_per_page',
-    'map_max', 'prev_of', 'next_of', 'edit_search', 'requested'
+    'map_max', 'prev_of', 'next_of', 'edit_search', 'requested', 'show_not_downloadable'
 ]
 
 
@@ -26,6 +26,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // store requested fields in hidden input "requested"
         document.getElementById('requested').value = settings.get();
+
+        // store show not downloadable in hidden input "show_not_downloadable"
+        document.getElementById('show_not_downloadable').value = settings.get_show_not_downloadable();
     });
 });
 

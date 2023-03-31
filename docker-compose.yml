@@ -41,7 +41,6 @@ services:
       - "./cache:/cache"
       - "./static:/static"
       - "./tests:/tests"
-      - "./log:/log"
       - "./setup/sites-available:/etc/apache2/sites-available"
       - "./download:/download"
     restart: "${RESTART:-unless-stopped}"

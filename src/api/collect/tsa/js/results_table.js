@@ -321,6 +321,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         </button>
                     `;
 
+                /* Skip these tags */
                 } else if (["map_sw_lon", "map_ne_lat", "map_ne_lon"].includes(key)) {
                     return;
 
