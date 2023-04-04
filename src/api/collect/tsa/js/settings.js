@@ -317,6 +317,7 @@ class LocalSettings extends Settings {
     /** overrides inherited method */
     get_show_not_downloadable() {
         var setValue = localStorage.getItem("show_not_downloadable");
+        if (setValue === null) setValue = 'false';
         var isTrueSet = (setValue.toLowerCase() === 'true');
         return isTrueSet;
     }

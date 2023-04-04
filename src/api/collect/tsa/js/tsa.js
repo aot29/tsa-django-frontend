@@ -5,7 +5,12 @@ locale = readLocale();
 function readLocale() {
     var url = new URL(window.location);
     var locale = url.searchParams.get('language');
-    if (!locale) locale = "deutsch";
+    if (!locale) {
+        if (url.hostname.includes('animalsoundarchive.org'))
+            locale = 'english';
+        else
+            locale = "deutsch";
+    }
     return locale;
 }
 

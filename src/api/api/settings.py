@@ -25,10 +25,21 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-v1-+23em0j^wo@gkqwb_6y86r$+#%ini#17%bu502kxp5j%o#('
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = ['localhost', 'tierstimmenarchiv.de', 'test01.tierstimmenarchiv.de', 'www.tierstimmenarchiv.de']
-CSRF_TRUSTED_ORIGINS = ['https://www.tierstimmenarchiv.de', 'http://www.tierstimmenarchiv.de']
+ALLOWED_HOSTS = [
+    'localhost',
+    'tierstimmenarchiv.de',
+    'test01.tierstimmenarchiv.de',
+    'www.tierstimmenarchiv.de',
+    'animalsoundarchive.org',
+    'www.animalsoundarchive.org'
+]
+CSRF_TRUSTED_ORIGINS = [
+    'https://www.tierstimmenarchiv.de',
+    'http://www.tierstimmenarchiv.de',
+    'https://www.animalsoundarchive.org'
+]
 # Application definition
 
 INSTALLED_APPS = [
