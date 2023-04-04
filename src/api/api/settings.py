@@ -37,8 +37,9 @@ ALLOWED_HOSTS = [
 ]
 CSRF_TRUSTED_ORIGINS = [
     'https://www.tierstimmenarchiv.de',
-    'http://www.tierstimmenarchiv.de',
-    'https://www.animalsoundarchive.org'
+    'https://tierstimmenarchiv.de',
+    'https://www.animalsoundarchive.org',
+    'https://animalsoundarchive.org'
 ]
 # Application definition
 
