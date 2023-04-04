@@ -32,7 +32,7 @@ class TSAView(View, ABC):
             if key in ['show', 'language', 'search_background', 'order_by',
                        'sort', 'results_per_page', 'map_max',
                        'prev_of', 'next_of', 'edit_search', 'requested',
-                       'show_not_downloadable']:
+                       'show_not_downloadable', 'page']:
                 continue
             elif key == 'from_year' and params['from_year'] == '1900':
                 continue

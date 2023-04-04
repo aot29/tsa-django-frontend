@@ -60,7 +60,7 @@ class Query(AbstractQuery):
         if 'order_by' in self.params:
             self.order = self.params['order_by'].split('|')
         else:
-            self.order = ['species']
+            self.order = self.STANDARD_ORDER
 
         # the requested sorting direction
         if 'sort' in self.params:

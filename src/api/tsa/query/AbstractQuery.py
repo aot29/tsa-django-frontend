@@ -15,6 +15,7 @@ class AbstractQuery(ABC):
     PUBLIC_REC_TYPES = ('w', 'z', 'm', 's')
     INTERNAL_MATERIAL_REC_TYPES = ('t', 'c', 'd', 'b', 'p')
     ALL_REC_TYPES = PUBLIC_REC_TYPES + INTERNAL_MATERIAL_REC_TYPES
+    STANDARD_ORDER = ['tape_identifier', 'tape_number', 'recording_number', 'recording_date', 'recording_time', 'track'] #['species']
 
     @abstractmethod
     def run(self):

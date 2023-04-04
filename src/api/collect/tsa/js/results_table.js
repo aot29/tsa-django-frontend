@@ -6,7 +6,7 @@ function getOrderParam() {
     var url = new URL(window.location);
     var orders = url.searchParams.get('order_by');
     if (!orders)
-        order = ['species'];
+        order = ['tape_identifier', 'tape_number', 'recording_number', 'recording_date', 'recording_time', 'track'];
     else
         order = orders.split('|');
     return order;
@@ -17,7 +17,7 @@ function getSortParam() {
     var url = new URL(window.location);
     var sorts = url.searchParams.get('sort');
     if (!sorts)
-        sort = ['asc'];
+        sort = ['asc', 'asc', 'asc', 'asc', 'asc', 'asc'];
     else
         sort = sorts.split('|');
     return sort;
