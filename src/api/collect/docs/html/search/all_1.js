@@ -1,8 +1,6 @@
 var searchData=
 [
-  ['check',['check',['../classAutocomplete_1_1AbstractAutocomplete.html#a02bcc2cafb7c951600e244d0162aa97f',1,'Autocomplete::AbstractAutocomplete']]],
-  ['collection',['Collection',['../classAutocomplete_1_1Collection.html',1,'Autocomplete']]],
-  ['collectionview',['CollectionView',['../classautocomplete_1_1CollectionView.html',1,'autocomplete']]],
-  ['countries',['Countries',['../classAutocomplete_1_1Countries.html',1,'Autocomplete']]],
-  ['countriesview',['CountriesView',['../classautocomplete_1_1CountriesView.html',1,'autocomplete']]]
+  ['basketjson',['BasketJson',['../classtsa_1_1view_1_1preferences_1_1BasketJson.html',1,'tsa::view::preferences']]],
+  ['basketquery',['BasketQuery',['../classQuery_1_1BasketQuery.html',1,'Query']]],
+  ['basketview',['BasketView',['../classtsa_1_1view_1_1basket_1_1BasketView.html',1,'tsa::view::basket']]]
 ];
