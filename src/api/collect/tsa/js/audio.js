@@ -68,8 +68,8 @@ function downloadWAV(unique_identifier) {
 /* Initialize the audio player on the details page */
 document.addEventListener("DOMContentLoaded", () => {
     // audio player element
-    var audio_el = document.getElementById('audioplayer')
-    var throbber_el = document.getElementById('throbber')
+    var audio_el = document.getElementById('audioplayer');
+    var throbber_el = document.getElementById('throbber');
     if (audio_el && throbber_el) {
         audio_el.addEventListener('stalled', function() {
             // disable audio player while server is encoding mp3 file
