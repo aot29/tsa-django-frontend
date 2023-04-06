@@ -6,7 +6,11 @@ function getOrderParam() {
     var url = new URL(window.location);
     var orders = url.searchParams.get('order_by');
     if (!orders)
-        order = ['tape_identifier', 'tape_number', 'recording_number', 'recording_date', 'recording_time', 'track'];
+        // TODO: get this from the backend.
+        // The default order is set in tsa/query/AbstractQuery.py STANDARD_ORDER
+        // However, this javascript var can't handle "-" sign:
+        // set default sort in getSortParam() here below instead.
+        order = ['recording_date', 'collection'];
     else
         order = orders.split('|');
     return order;
@@ -17,7 +21,7 @@ function getSortParam() {
     var url = new URL(window.location);
     var sorts = url.searchParams.get('sort');
     if (!sorts)
-        sort = ['asc', 'asc', 'asc', 'asc', 'asc', 'asc'];
+        sort = ['desc', 'desc'];
     else
         sort = sorts.split('|');
     return sort;
@@ -47,6 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // add an arrow to the selected column headers
         for ( var i = 0; i < orders.length; i++ ) {
             var order = orders[i];
+console.log(order);
             var sort = sorts[i];
             if (sort == 'desc')
                 arrow_fas = 'fa-long-arrow-down';

@@ -68,7 +68,7 @@ class Query(AbstractQuery):
             for i, sort in enumerate(sorts):
                 if sort == 'desc':
                     self.order[i] = '-' + self.order[i]
-
+        logging.info(self.order)
         # locality is a combination of country, state and locality
         if 'locality' in self.order:
             self.order.append('state')

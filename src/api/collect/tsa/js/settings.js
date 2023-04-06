@@ -15,7 +15,7 @@ class Settings {
     length = 0;
 
     // default columns selected
-    checked_defaults = ['species', 'locality', 'duration', 'recording_date', 'description', 'sound_type', 'usage_permission'];
+    checked_defaults = ['species', 'locality', 'duration', 'recording_date', 'description', 'sound_type', 'collection', 'usage_permission'];
 
     // always selected (cannot be deselected)
     always_on = ['species'];
@@ -156,6 +156,16 @@ class Settings {
     @returns: boolean
     */
     get_show_not_downloadable() {
+        throw new Error('Abstract method');
+    }
+
+    /**
+    Save the names of the columns by which to order the resiults in the UI.
+    Sorting direction is expressed as a sign,
+    e.g. ["-result_date", "collection"] stands for
+    order by result_date descending and collection ascending.
+    */
+    set_order(val) {
         throw new Error('Abstract method');
     }
 }
@@ -341,5 +351,8 @@ class LocalSettings extends Settings {
             this.checked = this.checked_defaults;
         }
         return this.checked;
+    }
+
+    set_order(val) {
     }
 }

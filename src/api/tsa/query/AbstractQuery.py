@@ -15,7 +15,9 @@ class AbstractQuery(ABC):
     PUBLIC_REC_TYPES = ('w', 'z', 'm', 's')
     INTERNAL_MATERIAL_REC_TYPES = ('t', 'c', 'd', 'b', 'p')
     ALL_REC_TYPES = PUBLIC_REC_TYPES + INTERNAL_MATERIAL_REC_TYPES
-    STANDARD_ORDER = ['tape_identifier', 'tape_number', 'recording_number', 'recording_date', 'recording_time', 'track'] #['species']
+    # You'll need to set this in collect/tsa/js/search.js
+    # for it to show in the UI.
+    STANDARD_ORDER = ['-recording_date', '-collection']
 
     @abstractmethod
     def run(self):
