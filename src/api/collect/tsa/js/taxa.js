@@ -86,8 +86,15 @@ function closeTaxon(taxon_level, taxon) {
 function drawTree(data) {
     var html = '';
     html += drawTaxon(data, 0);
+
     // draw the tree on the page
     $('#tree').html(html);
+
+    // mark selected entry
+    taxon = new URL(window.location).searchParams.get('taxon');
+    if (taxon) {
+        $(`input[value='${taxon}']`).attr('checked', true)
+    }
 }
 
 /*

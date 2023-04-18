@@ -121,7 +121,6 @@ function fill_search_form(url) {
                 taxon_url = new URL(localStorage.getItem('taxon_query'));
                 level_idx = 0;
                 taxon_name = taxon_url.searchParams.get('class')
-                console.log(taxon_name)
                 $.ajax(
                     taxon_url.href, { 'success': drawTree}
                 );
@@ -130,13 +129,16 @@ function fill_search_form(url) {
             } else {
                 var el = $(`[name='${key}']`);
             }
-            fill_form_field(el, value);
 
-            // get the enclosing collapsible row of this form input
-            var collapsible = get_collapsible(el);
-            if (collapsible) {
-                // un-collapse this part of the form
-                collapsible.attr('class', 'show');
+            if (el) {
+                fill_form_field(el, value);
+
+                // get the enclosing collapsible row of this form input
+                var collapsible = get_collapsible(el);
+                if (collapsible) {
+                    // un-collapse this part of the form
+                    collapsible.attr('class', 'show');
+                }
             }
         }
         // handle special case
