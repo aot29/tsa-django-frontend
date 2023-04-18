@@ -2,7 +2,7 @@
 document.addEventListener("DOMContentLoaded", () => {
     // SPECIES
     // set value of selected field from pulldown (e.g. "species name (latin)")
-    $('#selectedField').val('species')
+    // $('#selectedField').val('species')
     // set autocomplete callback
     setAutocompleteSpecies();
 

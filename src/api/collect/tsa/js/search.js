@@ -82,7 +82,7 @@ function toggleOpenTab() {
 /* fill form fields when no results found */
 document.addEventListener("DOMContentLoaded", () => {
     if ( $('#search_form') ) {
-        empty_search = false;
+        has_search_params = false;
         var url = new URL(window.location);
         url.searchParams.forEach((value, key) => {
             // loop through GET parameters but skip some (like page number etc.)
@@ -90,12 +90,12 @@ document.addEventListener("DOMContentLoaded", () => {
             if (value && !skipKeys.includes(key) ) {
                 // there is a search form
                 // and at least one search param has a value
-                // implying empty search results
-                empty_search = true;
+                has_search_params = true;
                 return false; // exit forEach
             }
         });
-        if (empty_search) fill_search_form(url);
+        // at least one search param was found, fill the form
+        if (has_search_params) fill_search_form(url);
     }
 });
 
@@ -107,7 +107,21 @@ function fill_search_form(url) {
     url.searchParams.forEach((value, key) => {
         if ( value && check_param(key, value) ) {
             // get corresponding search form input and set its value
-            var el = $(`[name='${key}']`);
+
+            // handle species DE / EN
+            if (key == 'Deutscher_Name' || key == 'English_Name') {
+                $('#selectedField').val('common_name');
+                $('#buttonSpecies').text(translations[locale][key]);
+                $(`[name='species']`).attr('name', key);
+                el = $(`[name='${key}']`);
+                //el = $(`[name='species']`);
+                // select the common name dropdown item
+                //$('[i18n-key="search_common_name"]')[0].click();
+
+            // handle all other form fields
+            } else {
+                var el = $(`[name='${key}']`);
+            }
             fill_form_field(el, value);
 
             // get the enclosing collapsible row of this form input
@@ -131,6 +145,7 @@ function check_param(key, value) {
 /** Fill-in the value from the corresponding GET parameter */
 function fill_form_field(el, value) {
     if (el && el.length > 0 && el.get(0).nodeName == 'INPUT') {
+
         var el_type = el.get(0).type
 
         // special treatment for date slider
@@ -217,6 +232,7 @@ function edit_search() {
     document.location.href = `/search/query.html?${last_search_params}&edit_search=true`;
 }
 
+/** Delete last search from local storage, reload */
 function new_search() {
     localStorage.removeItem('last_search_params');
     localStorage.removeItem('page_num');

@@ -132,7 +132,7 @@ const translations = {
         "genus": "Genus",
         "download_audio": "Download audio file",
         "Deutscher_Name": "Deutscher Name",
-        "English_Name": "English Name",
+        "English_Name": "Common name (English)",
         "start_date": "Start date",
         "end_date": "End date",
         "new_tab": "Open in new tab",
