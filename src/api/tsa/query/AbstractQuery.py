@@ -372,7 +372,16 @@ class AbstractQuery(ABC):
         ).values_list('artname', flat=True)
         # register a new filter with the resolved species name
         if len(q_set) > 0:
-            self.filters &= Q(species=q_set[0])
+            latin_name = q_set[0]
+
+            if 'search_background' in self.params:
+                # include background species in the search
+                self.filters &= Q(species__icontains=latin_name)\
+                    | Q(background_species__icontains=latin_name)
+            else:
+                # search only species in the foreground
+                self.filters &= Q(species__icontains=latin_name)
+
 
     def _register_unique_identifier_filter(self):
         if 'unique_identifier' in self.params\
