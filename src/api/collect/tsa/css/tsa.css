@@ -134,6 +134,9 @@ button.btn-primary:not(:disabled):not(.disabled):active,
 #dropdownSpecies {
     width: 100%;
 }
+#browse_taxa, #search_species_name_button {
+    display: none;
+}
 
 /* PAGE HEADER */
 .language-switcher {

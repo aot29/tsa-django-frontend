@@ -114,9 +114,17 @@ function fill_search_form(url) {
                 $('#buttonSpecies').text(translations[locale][key]);
                 $(`[name='species']`).attr('name', key);
                 el = $(`[name='${key}']`);
-                //el = $(`[name='species']`);
-                // select the common name dropdown item
-                //$('[i18n-key="search_common_name"]')[0].click();
+
+            // handle browse by systematics
+            } else if (key == 'taxon') {
+                showTree();
+                taxon_url = new URL(localStorage.getItem('taxon_query'));
+                level_idx = 0;
+                taxon_name = taxon_url.searchParams.get('class')
+                console.log(taxon_name)
+                $.ajax(
+                    taxon_url.href, { 'success': drawTree}
+                );
 
             // handle all other form fields
             } else {

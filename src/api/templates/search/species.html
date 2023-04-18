@@ -31,7 +31,7 @@
                     <!-- selection sets hidden field below -->
                     <a i18n-key="search_scientific_name" class="dropdown-item" href="#"
                         onclick="$('#selectedField').val('species')">
-                        Species scientific name (Latin)
+                        Species name (Latin)
                     </a>
                     <a i18n-key="search_common_name" class="dropdown-item" href="#"
                         onclick="$('#selectedField').val('common_name')">
@@ -65,14 +65,14 @@
     <div class="row" id="browse_taxa">
 
         <!-- Taxonomy tree -->
-        <div class="col-6 text-left" style="border-right: 1px solid #ddd;">
+        <div class="col">
             <label i18n-key="browse_taxonomy">Browse taxonomy</label>
             <div id="tree"></div>
         </div>
 
         <!-- Back to search by species button -->
-        <div class="col-sm-6 text-right">
-            <button class="btn btn-outline-secondary"
+        <div class="col">
+            <button class="btn btn-outline-secondary" id="search_species_name_button"
                 onClick="initSpecies(); return(false);" >
                 <span i18n-key="search_species_name">Search by species name</span>
             </button>
