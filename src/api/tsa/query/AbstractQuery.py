@@ -111,7 +111,7 @@ class AbstractQuery(ABC):
         """
         logging.error(self.params)
         if "show_not_downloadable" not in self.params \
-                or self.params["show_not_downloadable"]=='false':
+                or self.params["show_not_downloadable"] == 'false':
             self.filters &= Q(filename__isnull=False)
 
     def _get_field_list(self):
@@ -381,7 +381,6 @@ class AbstractQuery(ABC):
             else:
                 # search only species in the foreground
                 self.filters &= Q(species__icontains=latin_name)
-
 
     def _register_unique_identifier_filter(self):
         if 'unique_identifier' in self.params\
