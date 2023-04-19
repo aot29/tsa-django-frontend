@@ -95,6 +95,7 @@ class AbstractQuery(ABC):
         # additional filter for do not show records without downloadable file
         self._register_show_entries_without_files_filter()
 
+
     def _set_internal_material_filter(self, user):
         """
         Constrain results to allowed recording types
@@ -109,7 +110,6 @@ class AbstractQuery(ABC):
         """
         By default, do not return entries without files.
         """
-        logging.error(self.params)
         if "show_not_downloadable" not in self.params \
                 or self.params["show_not_downloadable"] == 'false':
             self.filters &= Q(filename__isnull=False)
@@ -248,13 +248,13 @@ class AbstractQuery(ABC):
 
     def _register_dates_filter(self):
         date_format = "%d %B %Y"
+        self.filters &= Q(recording_date__isnull=False)
         if 'start_date' in self.params and self.params['start_date'] != '':
             start_date = datetime.strptime(self.params['start_date'], date_format)
             self.filters &= Q(recording_date__gte=start_date)
         if 'end_date' in self.params and self.params['end_date'] != '':
             end_date = datetime.strptime(self.params['end_date'], date_format)
             self.filters &= Q(recording_date__lte=end_date)
-            self.filters &= Q(recording_date__isnull=False)
 
     def _register_month_filter(self):
         """
@@ -268,14 +268,16 @@ class AbstractQuery(ABC):
 
     def _register_year_filter(self):
         """From year and to year are compared to model field recording_date"""
+        YEAR_MIN = 1900
         if 'from_year' in self.params and 'to_year' in self.params:
 
-            # param from_year is empty
-            if self.params['from_year'] != '1900' and self.params['from_year'] != '':
+            from_date = datetime(YEAR_MIN, 1, 1)
+            # param from_year is not empty
+            if self.params['from_year'] != str(YEAR_MIN) and self.params['from_year'] != '':
                 from_date = datetime(int(self.params['from_year']), 1, 1)
-                self.filters &= Q(recording_date__gte=from_date)
+            self.filters &= Q(recording_date__gte=from_date)
 
-            # param to_year is empty
+            # param to_year is not empty
             if self.params['to_year'] != str(datetime.now().year) and self.params['to_year'] != '':
                 to_date = datetime(int(self.params['to_year']), 12, 31)
                 self.filters &= Q(recording_date__lte=to_date)
