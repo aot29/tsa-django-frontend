@@ -125,7 +125,7 @@ class FlacEncoder(AbstractEncoder):
 
 
 class WavLowEncoder(AbstractEncoder):
-    """Converts wav to mp3."""
+    """Converts wav to CD quality."""
 
     def encode(inpath):
         """
