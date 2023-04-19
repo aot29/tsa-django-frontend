@@ -81,7 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // (in DB for logged-in users).
         if (!settings.get_show_not_downloadable()) {
             // hide the column header
-            document.getElementById('th_filename').hidden = true;
+            document.getElementsByClassName('hide_show_not_downloadable')[0].hidden = true;
             // hide the table cells
             var tds = document.getElementsByClassName('is_downloadable')
             Array.prototype.forEach.call(tds, function(el) {
