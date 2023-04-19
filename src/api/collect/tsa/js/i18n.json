@@ -199,7 +199,7 @@ const translations = {
         "search_common_name": "Deutscher Name",
         "search_description": "Beschreibung enthält",
         "description_checkbox": "Suchen in Beschreibung",
-        "notes_checkbox": "Suchen in Anmerkungen",
+        "notes_checkbox": "Suchen in Notizen",
         "notes": "Notizen",
         "search_species_name": "Suche nach Artennamen",
         "search_background": "Einschließlich Arten im Hintergrund",
