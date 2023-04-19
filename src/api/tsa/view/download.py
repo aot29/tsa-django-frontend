@@ -120,12 +120,12 @@ class DownloadLowWav(AbstractDownloadView):
             full_low_path, low_filename, low_download_length = WavLowEncoder.encode(full_path)
 
             # Create the HttpResponse object with the appropriate header.
-            with open(full_path, 'rb') as fsock:
+            with open(full_low_path, 'rb') as fsock:
                 response = HttpResponse(fsock.read())
                 response['Content-Type'] = 'audio/wav'
                 response['Content-Disposition'] = \
-                    'attachment; filename=%s' % smart_str(download_filename)
-                response['Content-Length'] = download_length
+                    'attachment; filename=%s' % smart_str(low_filename)
+                response['Content-Length'] = low_download_length
             return response
 
         except Exception as error:
