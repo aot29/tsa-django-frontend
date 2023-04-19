@@ -1,16 +1,19 @@
 /* TABLE SORT BY COLUMN
 */
 
+// TODO: get this from the backend.
+// The default order is set in tsa/query/AbstractQuery.py STANDARD_ORDER
+// However, this javascript var can't handle "-" sign:
+// set default sort in getSortParam() here below instead.
+const DEFAULT_ORDER = ['recording_date', 'collection'];
+const DEFAULT_SORT = ['desc', 'desc'];
+
 /** get the 'order_by' GET param from the page URL */
 function getOrderParam() {
     var url = new URL(window.location);
     var orders = url.searchParams.get('order_by');
     if (!orders)
-        // TODO: get this from the backend.
-        // The default order is set in tsa/query/AbstractQuery.py STANDARD_ORDER
-        // However, this javascript var can't handle "-" sign:
-        // set default sort in getSortParam() here below instead.
-        order = ['recording_date', 'collection'];
+        order = DEFAULT_ORDER;
     else
         order = orders.split('|');
     return order;
@@ -21,7 +24,7 @@ function getSortParam() {
     var url = new URL(window.location);
     var sorts = url.searchParams.get('sort');
     if (!sorts)
-        sort = ['desc', 'desc'];
+        sort = DEFAULT_SORT;
     else
         sort = sorts.split('|');
     return sort;
@@ -51,7 +54,6 @@ document.addEventListener("DOMContentLoaded", () => {
         // add an arrow to the selected column headers
         for ( var i = 0; i < orders.length; i++ ) {
             var order = orders[i];
-console.log(order);
             var sort = sorts[i];
             if (sort == 'desc')
                 arrow_fas = 'fa-long-arrow-down';
@@ -205,6 +207,21 @@ function OrderObj() {
         url.searchParams.set('sort', sorts.join('|') );
         return url;
     }
+
+    /** sorting direction is expressed as a sign, i.e. '-' for desc */
+    this.toSignedStringArray = function() {
+        var order = [];
+        var sort = [];
+        for ( var i = 0; i < this.value.length; i++ ) {
+            order.push( this.value[i].order );
+            sort.push( this.value[i].sort );
+        }
+        for (var i = 0; i < order.length; i++) {
+            if (sort[i].toLowerCase() == 'desc')
+                order[i] = '-' + order[i];
+        }
+        return order;
+    }
 }
 
 /**
@@ -233,6 +250,8 @@ function orderBy(event, th_order) {
         orderObj.setValue(th_order, 'asc');
     }
 
+    // store order and sort in settings
+    settings.set_order(orderObj.toSignedStringArray());
     window.location = orderObj.toUrl();
 }
 

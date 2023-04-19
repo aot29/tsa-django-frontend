@@ -72,7 +72,7 @@
                         {{result.recording_date|date:'d'}}
                         <span i18n-key="{{result.recording_date|date:'F'|lower}}">{{result.recording_date|date:'F'}}</span>
                         {{result.recording_date|date:'Y'}}
-                    {% else %} <span i18n-key="not_specified"  class="details_warning"/></span>
+                    {% else %} <span i18n-key="invalid_date" class="details_warning"/></span>
                     {% endif %}
                 </p><p>
                     <!-- TIME -->

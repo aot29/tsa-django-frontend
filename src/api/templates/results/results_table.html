@@ -115,6 +115,8 @@
                         {{result.recording_date|date:'d'}}
                         <span i18n-key="{{result.recording_date|date:'F'|lower}}">{{result.recording_date|date:'F'}}</span>
                         {{result.recording_date|date:'Y'}}
+                    {% else %}
+                        <i><span i18n-key="invalid_date">Invalid date</span></i>
                     {% endif %}
                 </td>
               {% elif 'submission' == field_name %}

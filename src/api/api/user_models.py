@@ -161,6 +161,7 @@ class UserPreferences(models.Model):
     basket = models.JSONField()
     result_fields = models.JSONField()
     show_not_downloadable = models.BooleanField()
+    #order = models.JSONField()
 
     class Meta:
         managed = False

@@ -6,3 +6,4 @@ requests
 coverage
 green
 beautifulsoup4
+django_partial_date
