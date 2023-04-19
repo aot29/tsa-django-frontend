@@ -326,6 +326,10 @@ document.addEventListener("DOMContentLoaded", () => {
                     attVal = value.split('_')[1];
                 }
 
+                if (key == 'visual_identification') {
+                    attVal = `${translations[locale]['yes']}`;
+                }
+
                 // translate tags
                 tagLabel.setAttribute('i18n-key', attName);
                 translateElement(tagLabel);

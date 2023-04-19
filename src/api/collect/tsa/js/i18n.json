@@ -190,7 +190,8 @@ const translations = {
         "admin_backend": "Administration",
         "downloadable": "Available",
         "show_not_downloadable": "Display entries without downloadable file",
-        "invalid_date": "invalid date"
+        "invalid_date": "invalid date",
+        "yes": "Yes"
     },
     "deutsch": {
         "tsa": "Tierstimmenarchiv",
@@ -383,6 +384,7 @@ const translations = {
         "admin_backend": "Verwaltung",
         "downloadable": "Verfügbar",
         "show_not_downloadable": "Einträge ohne herunterladbare Datei anzeigen",
-        "invalid_date": "Ungültiges Datum"
+        "invalid_date": "Ungültiges Datum",
+        "yes": "Ja"
     }
 }
