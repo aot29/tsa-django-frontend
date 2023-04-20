@@ -65,6 +65,10 @@ a, a:hover {
     padding: 0rem 0rem 1rem 0rem;
     background-color: white;
 }
+.details_page_download_form button.btn-collapse {
+    color: white;
+}
+
 .basket-wrapper {
     margin-top: 1em;
     padding: 0rem 1rem 1rem 1rem;
@@ -187,8 +191,13 @@ button.btn-primary:not(:disabled):not(.disabled):active,
 }
 .search_sub, .basket_sub {
     border-top: 2px solid #f0f0f0;
-    padding-top: 0rem;
+    padding-top: 0.5rem;
     margin-top: 0.5rem;
+}
+.audio-wrapper .basket_sub {
+    border-top: none;
+    padding-top: 0;
+    margin-top: 0;
 }
 .search_buttons {
     text-align: right;
@@ -304,6 +313,12 @@ label[disabled="true"] {
     width: 100%;
     font-size: 0.75rem;
 }
+.basket-wrapper #collapseBasketFormat {
+    margin-top: 1rem;
+    border-top: 1px solid lightgray;
+    padding-top: 1rem;
+}
+
 .table-hover tbody tr.table_header_tr:hover {
     background-color: white;
 }
@@ -625,7 +640,7 @@ input[type="checkbox"]:checked {
     font-size: large;
 }
 
-#download_basket_button.disabled {
+#download_button.disabled {
     background-color: #aaa;
     border-color: #aaa;
     cursor: default;

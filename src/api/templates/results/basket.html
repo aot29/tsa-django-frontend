@@ -47,90 +47,12 @@
         <div class="row" id="results_table_row">
             {% include "results/results_table.html" %}
         </div>
-        <p>&nbsp;</p>
         {% include "results/pager.html" %}
     </div>
 
-    <!-- Download format collapsible -->
-    <div class="row basket_sub">
-        <div class="col-12">
-            <div>
-                <button class="btn btn-collapse" data-toggle="collapse"
-                    data-target="#collapseBasketFormat" aria-expanded="true"
-                    aria-controls="collapseBasketFormat"
-                    onClick="return(false)">
-                  <span i18n-key="basket_format">Download format</span>
-                  <span class="collapse-arrow">&#x25BE;</span>
-                </button>
-            </div>
-        </div>
-    </div>
-    <div class="collapse show" id="collapseBasketFormat">
-        <div class="row" id="basket_formats">
-            <!-- METADATA FORMATS -->
-            <div class="col-6">
-                <div class="basket_header" i18n-key="metadata_format">Metadata format</div>
-                <ul>
-                    <li>
-                        <input type="radio" id="download_csv" name="metadata_format" value="csv"/>
-                        <label for="download_csv" i18n-key="download_csv">CSV (all columns)</label>
-                    </li>
-                    <li>
-                        <input type="radio" id="download_csv" name="metadata_format" value="csv2"/>
-                        <label class="" for="download_csv2" i18n-key="download_csv2">CSV (only displayed columns)</label>
-                    </li>
-                    {% if 'internal_material' in permissions %}
-                    <li>
-                        <input type="radio" id="download_csv" name="metadata_format" value="csv3"/>
-                        <label class="" for="download_csv3" i18n-key="download_csv3">CSV 3 (tape-related data only)</label>
-                    </li>
-                    {% endif %}
-                    <li>
-                        <input type="radio" id="download_json" name="metadata_format" value="json"/>
-                        <label for="download_json" i18n-key="download_json">JSON</label>
-                    </li>
-                </ul>
-            </div>
-            <div class="col-6">
-                <div class="basket_header" i18n-key="audio_format">Audio format</div>
-                <ul>
-                    <li>
-                        <input type="radio" id="download_flac" name="audio_format" value="flac"/>
-                        <label for="download_flac" i18n-key="download_flac">FLAC</label>
-                    </li>
-                    <li>
-                        <input type="radio" id="download_mp3" name="audio_format" value="mp3"/>
-                        <label for="download_mp3" i18n-key="download_mp3">MP3</label>
-                    </li>
-                    <li>
-                        <input type="radio" id="download_wav" name="audio_format" value="wav_high"/>
-                        <label for="download_wav" i18n-key="wav_high">WAV high</label>
-                    </li>
-                    <li>
-                        <input type="radio" id="download_wav" name="audio_format" value="wav_low"/>
-                        <label for="download_wav" i18n-key="wav_low">WAV low</label>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </div>
-
-    <!-- DOWNLOAD BUTTONS -->
-    <div class="row" id="basket_buttons_row">
-        <div class="col-4">
-            <!-- clear basket button -->
-            <button type="button" class="btn btn-outline-secondary" id="clear_basket_button">
-                <i class="fa fa-trash-o"></i>&nbsp;
-                <span i18n-key="remove_all_from_basket">Remove all from basket</span>
-            </button>
-        </div>
-        <div class="col-8 search_buttons">
-            <!-- download basket button -->
-            <button type="submit" class="btn btn-primary disabled" id="download_basket_button" disabled>
-                <i class="fas fa-download"></i>
-                <span i18n-key="download">Download</span>
-            </button>
-        </div>
+    <!-- Download format options -->
+    <div class="basket_sub">
+    {% include "results/download.html" %}
     </div>
 
     <!-- HIDDEN FIELD, holds all the recording UIDs, set in basket.js / submit_basket() -->

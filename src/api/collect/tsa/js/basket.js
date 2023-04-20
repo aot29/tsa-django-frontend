@@ -381,6 +381,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /** Enable / disable download button */
+    /*
     let download_button = document.getElementById('download_basket_button');
     function toggle_download_button() {
         if (download_button) {
@@ -415,7 +416,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
     }
-
+    */
     /* onsubmit action called before form is submitted */
     let basket_form = document.getElementById('basket_form');
     if (basket_form) {
@@ -444,6 +445,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 let sort = url.searchParams.get('sort');
                 hidden_field.value = sort;
             }
-*/        });
+*/
+        });
     }
 });

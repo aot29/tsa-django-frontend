@@ -58,13 +58,6 @@ function handlePlayerError(e) {
         btnEl.addClass('hidden');
 }
 
-/* DOWNLOAD a file */
-function downloadWAV(unique_identifier) {
-    var url = new URL(window.location);
-    url.pathname = "/download?unique_identifier=";
-    document.location.href = url.href;
-}
-
 /* Initialize the audio player on the details page */
 document.addEventListener("DOMContentLoaded", () => {
     // audio player element

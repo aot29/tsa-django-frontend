@@ -1,6 +1,7 @@
 {% if result.filename %}
 {% load static %}
-<div class="row align-items-end audio-wrapper">
+<div class="audio-wrapper">
+<div class="row align-items-end">
     <div class="container-fluid">
 
         <!-- PLAYER -->
@@ -14,6 +15,7 @@
                 controls preload="metadata"></audio>
         </div>
         <!-- download button -->
+        <!--
         <div class="dropdown" id="download_audio_menu">
             <button type="button" class="btn btn-sm btn-outline-light dropdown-toggle"
                 data-toggle="dropdown">
@@ -34,7 +36,7 @@
                 </li>
             </ul>
         </div>
-
+        -->
         <!-- LICENSE -->
         <div class="license-wrapper">
             <span class="details_header" i18n-key="license">Terms of use</span>
@@ -65,5 +67,29 @@
             {% endif %}
         </div>
     </div>
+</div>
+<!-- Download format collapsible -->
+<form id="download_form" class="details_page_download_form" action="/search/basket.html">
+    <div class="row basket_sub">
+        <div class="col-12">
+            <div>
+                <button class="btn btn-collapse" data-toggle="collapse"
+                    data-target="#collapseBasketFormat" aria-expanded="true"
+                    aria-controls="collapseBasketFormat"
+                    onClick="return(false)">
+                  <i class="fa fa-cloud-download"></i>&nbsp;
+                  <span i18n-key="download_audio">Download audio file</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="collapse" id="collapseBasketFormat">
+    {% include "results/download.html" %}
+    </div>
+    <!-- Required for CSRF protection -->
+    {% csrf_token %}
+    <!-- HIDDEN FIELD, holds all the recording UIDs, set in basket.js / submit_basket() -->
+    <input type="hidden" name="basket" id="hidden_basket" value="{{result.unique_identifier}}"/>
+</form>
 </div>
 {% endif %}
