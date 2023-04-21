@@ -269,18 +269,19 @@ class AbstractQuery(ABC):
     def _register_year_filter(self):
         """From year and to year are compared to model field recording_date"""
         YEAR_MIN = 1900
-        if 'from_year' in self.params and 'to_year' in self.params:
-
+        if ('from_year' in self.params and self.params['from_year'] != '' and self.params['from_year'] != str(YEAR_MIN)):
             from_date = datetime(YEAR_MIN, 1, 1)
             # param from_year is not empty
             if self.params['from_year'] != str(YEAR_MIN) and self.params['from_year'] != '':
                 from_date = datetime(int(self.params['from_year']), 1, 1)
             self.filters &= Q(recording_date__gte=from_date)
 
+        if ('to_year' in self.params and self.params['to_year'] != ''):
             # param to_year is not empty
             if self.params['to_year'] != str(datetime.now().year) and self.params['to_year'] != '':
                 to_date = datetime(int(self.params['to_year']), 12, 31)
                 self.filters &= Q(recording_date__lte=to_date)
+            self.filters &= Q(recording_date__gte=datetime(YEAR_MIN, 1, 1))
 
     def _register_has_coords_filter(self):
         """
@@ -348,7 +349,7 @@ class AbstractQuery(ABC):
             # remove the latin name between (),
             # e.g. Accipiter gentilis (Habicht) -> Accipiter gentilis
             value = self.params['species'].split('(')[0].strip()
-            if 'search_background' in self.params:
+            if 'search_background' in self.params and self.params['search_background'] != '':
                 # include background species in the search
                 self.filters &= Q(species__icontains=value)\
                     | Q(background_species__icontains=value)
