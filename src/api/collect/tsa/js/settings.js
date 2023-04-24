@@ -89,7 +89,10 @@ class Settings {
     }
 
     /**
-    Get the requested columns from the settings modal dialog and save them .
+    Called from the settings dialog:
+        get the requested columns from the settings modal dialog and save them.
+    Called when clicking on column headers:
+        get the sorting of the columns and save them.
     */
     write() {
         var boxes = document.querySelectorAll("#idModal input[type=checkbox]");
@@ -105,11 +108,26 @@ class Settings {
         var show_not_downloadable = document.getElementById('show_not_downloadable_chx').checked;
         this.set_show_not_downloadable(show_not_downloadable);
 
-
+        // set the value of order and sort
+        /*
+        var order = getOrderParam(); // defined in results_table.js
+        var sort = getSortParam();  // defined in results_table.js
+        // sorting direction is expressed as a sign, i.e. '-' for desc
+        for (var i = 0; i < order.length; i++) {
+            if (sort[i].toLowerCase() == 'desc')
+                order[i] = '-' + order[i];
+        }
+        this.set_order(order);
+        */
         // reload the page with the updated "requested" (columns) param
         var url = new URL(window.location);
         url.searchParams.set('requested', this.get() );
         url.searchParams.set('show_not_downloadable', show_not_downloadable );
+        /*
+        this.get_order();
+        url.searchParams.set('order_by', this.order);
+        url.searchParams.set('sort', this.sort);
+        */
         window.location = url;
     }
 
@@ -160,12 +178,22 @@ class Settings {
     }
 
     /**
-    Save the names of the columns by which to order the resiults in the UI.
+    Save the names of the columns by which to order the results in the UI.
     Sorting direction is expressed as a sign,
     e.g. ["-result_date", "collection"] stands for
     order by result_date descending and collection ascending.
     */
-    set_order(val) {
+    set_order(order) {
+        throw new Error('Abstract method');
+    }
+
+    /**
+    Get the column names used for ordering the results
+    If signed (default: false): Sorting direction is expressed as a sign,
+    e.g. ["-result_date", "collection"] stands for
+    order by result_date descending and collection ascending.
+    */
+    get_order(signed=false) {
         throw new Error('Abstract method');
     }
 }
@@ -302,6 +330,46 @@ class DBSettings extends Settings {
         });
         return resp;
     }
+
+    /** overrides inherited method */
+    set_order(val) {
+    return;
+        let settings_order = JSON.stringify(val);
+        $.ajax({
+                url: '/search/settings.json',
+                data: {
+                    'order': settings_order,
+                    'csrfmiddlewaretoken': this.csrf_token,
+                },
+                method: 'POST',
+                async: false
+        }).done (function(response){
+            if(response['Error']) {
+                let error_msg = translations[locale][response['Error']];
+                alert(error_msg);
+            }
+        });
+    }
+
+    /** overrides inherited method */
+    get_order(signed=false) {
+    return;
+        let resp = false;
+        $.ajax({
+                url: '/search/settings.json?get=order',
+                method: 'GET',
+                async: false
+        }).done (function(response){
+            if(response['Error']) {
+                let error_msg = translations[locale][response['Error']];
+                alert(error_msg);
+            } else {
+                if (response.order)
+                    resp = response.order;
+            }
+        });
+        return resp;
+    }
 }
 
 /**
@@ -342,7 +410,10 @@ class LocalSettings extends Settings {
         window.location = url;
     }
 
-    /** overrides inherited method */
+    /** overrides inherited method for (var i = 0; i < order.length; i++) {
+            if (sort[i].toLowerCase == 'desc')
+                order[i] = '-' + order[i];
+        }*/
     get() {
         this.checked = localStorage.getItem("result_fields");
         if (this.checked && this.checked != "species") {
@@ -353,6 +424,27 @@ class LocalSettings extends Settings {
         return this.checked;
     }
 
-    set_order(val) {
+    /** overrides inherited method */
+    set_order(order) {
+        localStorage.setItem("order", order);
+    }
+
+    /** overrides inherited method */
+    get_order(signed=false) {
+        if (signed) throw new Error('Not implemented');
+
+        this.order = localStorage.getItem("order");
+        if (this.order && this.order != "") {
+            this.order = this.order.split(',');
+            this.sort = [];
+            for (var i = 0; i < this.order.length; i++) {
+                if (order[i].startsWith('-')) this.sort.push('desc');
+                else this.sort.push('asc');
+            }
+        } else {
+            this.order = DEFAULT_ORDER; // defined in results_table.js
+            this.sort = DEFAULT_SORT;
+        }
+        return this.order;
     }
 }

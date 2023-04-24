@@ -75,6 +75,8 @@ class SettingsJson(Preferences):
                 self._clear_settings(tsa_user)
             if 'show_not_downloadable' in params:
                 self._save_show_not_downloadable(tsa_user, params)
+            if 'order' in params:
+                self._save_order(tsa_user, params)
             elif 'contents' in params:
                 self._save_settings(tsa_user, params)
 
@@ -92,6 +94,17 @@ class SettingsJson(Preferences):
         UserPreferences(
             user_id=tsa_user.user_id
         ).save()
+
+    def _save_order(self, tsa_user, params):
+        """Save the chosen ordering (and sorting) of columns"""
+        # create a preferences entry for this user, if it didn't exist already
+        if not self._user_preferences_exists(tsa_user):
+            self._create_user_preferences(tsa_user)
+
+        # update existing settings
+        user_preferences = UserPreferences.objects.using('user').get(user_id=tsa_user.user_id)
+        user_preferences.order = params['order']
+        user_preferences.save()
 
     def _save_show_not_downloadable(self, tsa_user, params):
         """
