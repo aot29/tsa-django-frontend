@@ -2,6 +2,16 @@
 {% load static %}
 
 {% block content %}
+<script>
+    /**
+    If return_from_basket is set in the response context,
+    call the javascript function return_from_basket() which is defined in basket.js
+    so that the last search results are displayed.
+    */
+    if ("{{return_from_basket}}" == "True") {
+        return_from_basket();
+    }
+</script>
 <!-- SEARCH FIELDS -->
 <form id="search_form" method="get" action="query.html">
     <!-- required to submit when user hits enter-->

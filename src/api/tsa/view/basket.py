@@ -43,9 +43,10 @@ class BasketView(TSAView):
             # put GET parameters in a dict
             # params = dict(request.GET.items())
 
-            # No searchable get parameters, return empty form
+            # No searchable get parameters, return to search, handled in search.html
             if self._params_empty(params):
                 # context['warning'] = 'empty_set'
+                context['return_from_basket'] = True
                 return render(request, 'search/search.html', context)
 
             # download requested

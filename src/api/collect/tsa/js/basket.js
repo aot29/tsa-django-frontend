@@ -317,6 +317,28 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
+/** Leave basket page and return to previous page */
+function return_from_basket() {
+    // settings may have been changed in the basket
+    // so update the query parameters before re-opening the search results page
+    // do not update "order_by" and "sort", but definitely update "requested" columns
+    let last_search_params = localStorage.getItem("last_search_params");
+
+    if (last_search_params) {
+        let splits = last_search_params.split('&')
+        let new_search_params = [];
+        splits.forEach((split, i) => {
+            if (split.includes('requested')) return;
+            new_search_params.push(split);
+        });
+        new_search_params.push(`requested=${settings.get()}`);
+        new_search_params = new_search_params.join('&');
+
+        window.location.href = `/search/query.html?${new_search_params}`;
+    } else {
+        window.location.href = `/search/query.html`;
+    }
+}
 
 /*************************************************************
     Initialize the basket checkboxes and buttons
@@ -337,29 +359,6 @@ document.addEventListener("DOMContentLoaded", () => {
             open_basket();
         });
     });
-
-    /** Leave basket page and return to previous page */
-    function return_from_basket() {
-        // settings may have been changed in the basket
-        // so update the query parameters before re-opening the search results page
-        // do not update "order_by" and "sort", but definitely update "requested" columns
-        let last_search_params = localStorage.getItem("last_search_params");
-
-        if (last_search_params) {
-            let splits = last_search_params.split('&')
-            let new_search_params = [];
-            splits.forEach((split, i) => {
-                if (split.includes('requested')) return;
-                new_search_params.push(split);
-            });
-            new_search_params.push(`requested=${settings.get()}`);
-            new_search_params = new_search_params.join('&');
-
-            window.location.href = `/search/query.html?${new_search_params}`;
-        } else {
-            window.location.href = `/search/query.html`;
-        }
-    }
 
     /** close basket, return to search */
     let close_basket_button = document.getElementById('close_basket_button');
