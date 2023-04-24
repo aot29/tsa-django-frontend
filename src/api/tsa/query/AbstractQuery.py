@@ -19,6 +19,10 @@ class AbstractQuery(ABC):
     # for it to show in the UI.
     STANDARD_ORDER = ['-recording_date', '-collection']
 
+    def __init__(self):
+        self.params = None
+        self.filters = None
+
     @abstractmethod
     def run(self):
         raise NotImplementedError
@@ -63,7 +67,6 @@ class AbstractQuery(ABC):
 
         #########################################
         # some filters do not map to model fields, e.g. time ranges, coordinates
-
         # additional filter for coordinates
         if 'has_coords' in self.params:
             self._register_has_coords_filter()
@@ -73,7 +76,6 @@ class AbstractQuery(ABC):
             self._register_year_filter()
         if 'to_year' in self.params:
             pass  # handled by register_year_filter
-        return
 
         # additional filters for month
         self._register_month_filter()
@@ -95,7 +97,6 @@ class AbstractQuery(ABC):
 
         # additional filter for do not show records without downloadable file
         self._register_show_entries_without_files_filter()
-
 
     def _set_internal_material_filter(self, user):
         """
@@ -372,6 +373,7 @@ class AbstractQuery(ABC):
         # remove the latin name between (),
         # e.g. Habicht (Accipiter gentilis) -> Habicht
         value = self.params[param_name].split('(')[0].strip()
+        logging.error("========== 377")
         # get the latin name from the common name
         # param_name is "deutscher_name" or "english_name"
         q_set = System.objects.using('data').filter(

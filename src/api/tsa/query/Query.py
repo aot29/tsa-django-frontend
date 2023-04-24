@@ -179,8 +179,6 @@ class PagedQuery(Query):
         # make sure at least one param was set
         # so as not to return the whole database
         if self.filters != Q():
-            logging.error('=============== 182')
-            logging.error(self.order)
             # fetch the results
             q_set = Main.objects.using('data').filter(self.filters).order_by(*self.order)
             paginator = Paginator(q_set, self.results_per_page)
