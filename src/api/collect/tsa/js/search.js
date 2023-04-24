@@ -61,7 +61,7 @@ $(function(){
 function clearForm() {
     // clear taxonomy tree
     initSpecies();
-    // clear form fields
+    // clear standard form fields
     document.getElementById("search_form").reset();
 }
 
