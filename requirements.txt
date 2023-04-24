@@ -2,8 +2,10 @@ markdown
 mysqlclient
 simplekml
 geojson
-requests
+requests~=2.25.1
 coverage
 green
 beautifulsoup4
 django_partial_date
+
+Unidecode~=1.3.6
