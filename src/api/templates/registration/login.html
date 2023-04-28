@@ -1,49 +1,10 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <title>Tierstimmenarchiv</title>
-    <!-- Required meta tags -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    {% load static %}
-
-    <!-- Stuff required by all pages -->
-    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
-    <link rel="stylesheet" href="{% static 'css/tsa.css' %}">
-    <script src="{% static 'jquery-3.6.1.min.js' %}"></script>
-    <script src="{% static 'fontawesome.js' %}"></script>
-    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
-    <script src="{% static 'js/i18n.json' %}"></script>
-    <script src="{% static 'js/tsa.js' %}"></script>
-
-    <!-- Stuff required for search pages -->
-    <link rel="stylesheet" href="{% static 'css/range.css' %}">
-    <script src="{% static 'bootstrap-autocomplete.min.js' %}"></script>
-    <script src="{% static 'js/results_table.js' %}"></script>
-    <script src="{% static 'js/settings.js' %}"></script>
-
-    <!-- search.js must come after results_*.js (event listeners order)-->
-    <script src="{% static 'js/search.js' %}"></script>
-
-    <script src="{% static 'js/autocomplete.js' %}"></script>
-    <script src="{% static 'js/date.js' %}"></script>
-    <script src="{% static 'js/taxa.js' %}"></script>
-    <script src="{% static 'js/audio.js' %}"></script>
-    <script src="{% static 'js/map.js' %}"></script>
-    <script src="{% static 'js/details.js' %}"></script>
-    <script src="{% static 'js/basket.js' %}"></script>
-    <script type= "text/javascript" src= "{% static 'bootstrap-datepicker.min.js' %}"></script>
-    <link rel= "stylesheet" href= "{% static 'bootstrap-datepicker3.css' %}"/>
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
 
     <!-- Stuff required by login -->
     <script src="{% static 'js/login.js' %}"></script>
 
-  </head>
-  <body>
-
-    {% include "page_header.html" %}
-    <div class="page">
-    {% include "alerts.html" %}
     <!-- LOGIN FORM -->
     <div class="container w-100 p-4 d-flex justify-content-center pb-4">
     <form id="login_form" method="post">
@@ -62,9 +23,11 @@
         <button type="submit" class="btn btn-primary btn-block mb-4" i18n-key="login" name="login">Login</button>
 
         <!-- Guests -->
+        <!--
         <div class="text-center">
             <span i18n-key="guest_text">No account? Login as user "guest" with password "guest".</span>
         </div>
+        -->
 
         <!-- LANGUAGE -->
         <input type="hidden" name="language" id="language" value="deutsch"/>
@@ -74,7 +37,4 @@
 
     </form>
     </div>
-
-    {% include "page_footer.html" %}
-    </body>
-</html>
+{% endblock content %}

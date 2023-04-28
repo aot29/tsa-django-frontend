@@ -80,7 +80,7 @@ a, a:hover {
     padding: 0rem 0rem 1rem 0rem;
     background-color: #7da30b20;
 }
-.basket-wrapper #basket_formats ul li {
+#basket_formats ul li {
     list-style: none;
 }
 
@@ -489,7 +489,6 @@ h1 .species {
     bottom: 1rem;
     cursor: pointer;
 }
-
 /* AUDIO PLAYER in results table */
 audio.mini {
     filter: sepia(0%) saturate(100%) grayscale(1) contrast(99%) invert(100%);
@@ -647,4 +646,7 @@ input[type="checkbox"]:checked {
 }
 #search-main {
     margin-top: 1rem;
+}
+#login_form {
+  min-width: 33%;
 }
