@@ -72,7 +72,7 @@ TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
         'DIRS': ['/src/api/templates'],
-        'APP_DIRS': False,
+        'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.debug',
@@ -168,6 +168,7 @@ STATIC_ROOT = '/static'
 STATIC_URL = 'static/'
 
 STATICFILES_DIRS = [
+#    os.path.join(BASE_DIR, 'collect/admin/'),
     os.path.join(BASE_DIR, 'collect/docs/'),
     os.path.join(BASE_DIR, 'collect/bootstrap/'),
     os.path.join(BASE_DIR, 'collect/bootstrap_plugins/'),
@@ -182,8 +183,9 @@ STATICFILES_DIRS = [
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+
 AUTHENTICATION_BACKENDS = [
-    'tsa.authentication.TSAAuthBackend.TSAGuestBackend', 'tsa.authentication.TSAAuthBackend.TSAAuthBackend'
+    'tsa.authentication.TSAAuthBackend.TSAGuestBackend', 'tsa.authentication.TSAAuthBackend.TSAAuthBackend', 'django.contrib.auth.backends.ModelBackend'
     ]
 LOGIN_REDIRECT_URL = "/search/query.html"
 LOGOUT_REDIRECT_URL = "/search/query.html"

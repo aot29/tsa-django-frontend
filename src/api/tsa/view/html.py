@@ -44,6 +44,8 @@ class QueryView(TSAView):
                 # pass the parameters to a query handler object, run the query
                 query = PagedQuery(request)
                 results = query.run()
+                for entry in results:
+                    logging.error(entry)
 
                 if results:
                     context['results'] = results

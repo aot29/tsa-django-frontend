@@ -565,10 +565,13 @@ td.play {
 }
 
 /* date picker */
-#startDate, #endDate {
+#startDate, #endDate, #startTime, #endTime {
     width: auto;
-    display: inline;
     margin-right: 1rem;
+    width: 90%;
+}
+#startTime, #endTime {
+    width: 5em;
 }
 /* error page */
 body.error button.close {

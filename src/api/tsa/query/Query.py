@@ -192,7 +192,6 @@ class PagedQuery(Query):
         if page_obj:
             page_obj.start_index = page_obj.start_index()
             page_obj.end_index = page_obj.end_index()
-
         return page_obj
 
 

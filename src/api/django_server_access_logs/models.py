@@ -11,6 +11,11 @@ class AccessLogsModel(models.Model):
     referrer = models.CharField(max_length=512, null=True, blank=True)
     timestamp = models.DateTimeField(null=False, blank=True)
 
+    def __str__(self):
+        return "% s - [%s] \"%s %s\" referrer: %s"\
+            % (self.ip_address, self.timestamp, self.method, self.path, self.referrer)
+
     class Meta:
         app_label = "django_server_access_logs"
         db_table = "access_logs"
+        verbose_name_plural = "Access Log"

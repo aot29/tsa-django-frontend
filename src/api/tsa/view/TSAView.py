@@ -77,14 +77,18 @@ class TSAView(View, ABC):
         param request: Django request object
         return: Django object
         """
-        return Users.objects.using('user').get(user_name=request.user.username)
+        if Users.objects.using('user').filter(user_name=request.user.username).exists():
+            return Users.objects.using('user').get(user_name=request.user.username)
+        else:
+            return None
 
     def _user_preferences_exists(self, tsa_user):
         """
         Checks whether the user already has a basket.
         param tsa_user: Django object, obtained from self._get_tsa_user(request)
         """
-        return UserPreferences.objects.using('user').filter(user_id=tsa_user.user_id).exists()
+        if tsa_user:
+            return UserPreferences.objects.using('user').filter(user_id=tsa_user.user_id).exists()
 
     def _get_user_preferences(self, tsa_user):
         """

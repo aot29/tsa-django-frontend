@@ -22,7 +22,7 @@ const translations = {
         "has_coords": "Only results with coordinates",
         "search_map": "Search on map",
         "search_by_location": "Search by location",
-        "search_date": "Date",
+        "search_date": "Date and time",
         "search_button": "Search",
         "clear_button": "Clear",
         "search_year": "Year",
@@ -190,8 +190,10 @@ const translations = {
         "admin_backend": "Administration",
         "downloadable": "Available",
         "show_not_downloadable": "Display entries without downloadable file",
-        "invalid_date": "invalid date",
-        "yes": "Yes"
+        "invalid_date": "No date",
+        "yes": "Yes",
+        "start_time": "Start time",
+        "end_time": "End time"
     },
     "deutsch": {
         "tsa": "Tierstimmenarchiv",
@@ -216,7 +218,7 @@ const translations = {
         "search_map": "Auf Karte suchen",
         "search_by_location": "Suche nach Standort",
         "has_coords": "Nur Ergebnisse mit Koordinaten",
-        "search_date": "Datum",
+        "search_date": "Datum und Uhrzeit",
         "search_button": "Suchen",
         "clear_button": "Eingaben löschen",
         "search_year": "Jahr",
@@ -384,7 +386,9 @@ const translations = {
         "admin_backend": "Verwaltung",
         "downloadable": "Verfügbar",
         "show_not_downloadable": "Einträge ohne herunterladbare Datei anzeigen",
-        "invalid_date": "Ungültiges Datum",
-        "yes": "Ja"
+        "invalid_date": "Kein Datum",
+        "yes": "Ja",
+        "start_time": "Startzeit",
+        "end_time": "Endzeit"
     }
 }

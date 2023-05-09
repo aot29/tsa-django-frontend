@@ -7,7 +7,7 @@
 # Feel free to rename the models, but don't rename db_table values or field names.
 from django.db import models
 
-
+"""
 class Administrators(models.Model):
     standort_id = models.CharField(primary_key=True, max_length=20)
     user_id = models.PositiveIntegerField()
@@ -16,7 +16,7 @@ class Administrators(models.Model):
         managed = False
         db_table = 'administrators'
         unique_together = (('standort_id', 'user_id'),)
-
+"""
 
 class CollectionSessions(models.Model):
     collection_id = models.CharField(max_length=4)
@@ -27,7 +27,7 @@ class CollectionSessions(models.Model):
         managed = False
         db_table = 'collection_sessions'
 
-
+"""
 class FilePermissions(models.Model):
     standortid = models.CharField(db_column='StandortID', max_length=20)  # Field name made lowercase.
     dateiname = models.CharField(db_column='Dateiname', max_length=75)  # Field name made lowercase.
@@ -42,7 +42,7 @@ class FilePermissions(models.Model):
         managed = False
         db_table = 'file_permissions'
         unique_together = (('standortid', 'dateiname', 'user_id'),)
-
+"""
 
 class GroupFilePermissions(models.Model):
     standortid = models.CharField(db_column='StandortID', max_length=20)  # Field name made lowercase.
@@ -89,7 +89,7 @@ class UserFields(models.Model):
         managed = False
         db_table = 'user_fields'
 
-
+"""
 class UserLog(models.Model):
     login_name = models.CharField(max_length=100)
     login_date = models.DateTimeField()
@@ -98,8 +98,8 @@ class UserLog(models.Model):
     class Meta:
         managed = False
         db_table = 'user_log'
-
-
+"""
+"""
 class UserMarkedFiles(models.Model):
     user_id = models.AutoField(primary_key=True)
     unique_identifier = models.CharField(max_length=100)
@@ -108,8 +108,8 @@ class UserMarkedFiles(models.Model):
         managed = False
         db_table = 'user_marked_files'
         unique_together = (('user_id', 'unique_identifier'),)
-
-
+"""
+"""
 class UserRestrictions(models.Model):
     user_id = models.IntegerField()
     restriction_type = models.CharField(max_length=100)
@@ -118,21 +118,29 @@ class UserRestrictions(models.Model):
     class Meta:
         managed = False
         db_table = 'user_restrictions'
+"""
 
 
 class UserPerms(models.Model):
     user_id = models.IntegerField()
-    search = models.IntegerField()
-    view_details = models.IntegerField()
-    suggest_data = models.IntegerField()
-    add_data = models.IntegerField()
-    user_administration = models.IntegerField()
-    connect_database = models.IntegerField()
-    internal_material = models.IntegerField()
+    search = models.BooleanField()  # models.IntegerField()
+    view_details = models.BooleanField()  # models.IntegerField()
+    suggest_data = models.BooleanField()  # models.IntegerField()
+    add_data = models.BooleanField()  # models.IntegerField()
+    user_administration = models.BooleanField()  # models.IntegerField()
+    # connect_database = models.IntegerField()
+    internal_material = models.BooleanField()  # models.IntegerField()
+
+    def user_name(self):
+        return Users.objects.get(user_id=self.user_id)
+
+    def __str__(self):
+        return "Permissions for user %s" % self.user_name()
 
     class Meta:
         managed = False
         db_table = 'user_permissions'
+        verbose_name_plural = "User Permissions"
 
 
 class UserSessions(models.Model):
@@ -151,9 +159,14 @@ class Users(models.Model):
     user_name = models.CharField(unique=True, max_length=100)
     user_pass = models.CharField(max_length=100)
 
+    def __str__(self):
+        return self.user_name
+
     class Meta:
         managed = False
         db_table = 'users'
+        verbose_name_plural = "Users"
+
 
 
 class UserPreferences(models.Model):
