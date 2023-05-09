@@ -87,5 +87,19 @@ class test_download(test_API):
             count > 0,
             "Unexpected API response %s" % resp.text)
 
+    def test06(self):
+        """Nonsense in species common name returns form"""
+        client = self._login('guest', 'guest')
+        resp = client.get(path.join(
+                test_API.API_URL,
+                "search/query.html?English_Name=sgsrherhjhgjhgjhg"))
+        soup = BeautifulSoup(resp.content, "html.parser")
+
+        form = soup.find(id="search_form")
+        self.assertTrue(
+            form,
+            "Unexpected API response %s" % resp.text)
+
+
     def tearDown(self):
         super().tearDown()

@@ -250,7 +250,6 @@ class AbstractQuery(ABC):
 
     def _register_dates_filter(self):
         date_format = "%d %B %Y"
-        self.filters &= Q(recording_date__isnull=False)
         if 'start_date' in self.params and self.params['start_date'] != '':
             start_date = datetime.strptime(self.params['start_date'], date_format)
             self.filters &= Q(recording_date__gte=start_date)
@@ -373,7 +372,6 @@ class AbstractQuery(ABC):
         # remove the latin name between (),
         # e.g. Habicht (Accipiter gentilis) -> Habicht
         value = self.params[param_name].split('(')[0].strip()
-        logging.error("========== 377")
         # get the latin name from the common name
         # param_name is "deutscher_name" or "english_name"
         q_set = System.objects.using('data').filter(
@@ -390,6 +388,8 @@ class AbstractQuery(ABC):
             else:
                 # search only species in the foreground
                 self.filters &= Q(species__icontains=latin_name)
+        else:
+            self.filters &= Q(species=None)
 
     def _register_unique_identifier_filter(self):
         if 'unique_identifier' in self.params\
