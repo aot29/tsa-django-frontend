@@ -11,6 +11,11 @@ x-common-variables: &tsa_variables
   MARIADB_ROOT_PASSWORD: ${DB_USER_PASS}
   HOST: ${HOST}
   SHORTS: ${SHORTS}
+  DB_SERVER: ${DB_SERVER}
+  DB_DATABASE: ${DB_DATABASE}
+  DB_USER_DATABASE: ${DB_USER_DATABASE}
+  DB_USER: ${DB_USER}
+  DB_USER_PASS: ${DB_USER_PASS} 
 
 services:
 
@@ -93,10 +98,23 @@ services:
     tty: true
     entrypoint: /bin/bash /src/entrypoint.sh
 
+  tsa-taxonomy:
+    image: docker-registry.naturkundemuseum.berlin/tsa/tsa-gbif-tool:latest
+    container_name: tsa-gbif-tool
+    #ports:
+    #  - "9000:9000"
+    #volumes:
+    #  - ./entrypoint.sh:/tsa-gbif-tool/entrypoint.sh
+    entrypoint: /tsa-gbif-tool/entrypoint.sh
+    environment:
+      <<: *tsa_variables
+
   db:
     image: "mariadb:10.8"
     container_name: "tsa-db"
     restart: "${RESTART:-unless-stopped}"
+    ports:
+      - "3306:3306"
     volumes:
       - tsa-mysql-data-api:/var/lib/mysql
     environment:
