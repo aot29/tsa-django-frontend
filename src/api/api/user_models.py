@@ -120,9 +120,25 @@ class UserRestrictions(models.Model):
         db_table = 'user_restrictions'
 """
 
+class Users(models.Model):
+    user_lastaction = models.DateTimeField()
+    user_id = models.AutoField(primary_key=True)
+    user_name = models.CharField(unique=True, max_length=100)
+    user_pass = models.CharField(max_length=100)
+    user_perm = models.ForeignKey('UserPerms', models.DO_NOTHING, db_column='user_perm')
+
+    def __str__(self):
+        return self.user_name
+
+    class Meta:
+        managed = False
+        db_table = 'users'
+        verbose_name_plural = "Users"
+
 
 class UserPerms(models.Model):
     user_id = models.IntegerField()
+    #user = models.ForeignKey(Users, models.DO_NOTHING, db_column='user_id')
     search = models.BooleanField()  # models.IntegerField()
     view_details = models.BooleanField()  # models.IntegerField()
     suggest_data = models.BooleanField()  # models.IntegerField()
@@ -135,11 +151,12 @@ class UserPerms(models.Model):
         return Users.objects.get(user_id=self.user_id)
 
     def __str__(self):
-        return "Permissions for user %s" % self.user_name()
+        return "Permissions for user %s" % self.user_id
 
     class Meta:
         managed = False
         db_table = 'user_permissions'
+        verbose_name = "User Permissions"
         verbose_name_plural = "User Permissions"
 
 
@@ -151,22 +168,6 @@ class UserSessions(models.Model):
     class Meta:
         managed = False
         db_table = 'user_sessions'
-
-
-class Users(models.Model):
-    user_lastaction = models.DateTimeField()
-    user_id = models.AutoField(primary_key=True)
-    user_name = models.CharField(unique=True, max_length=100)
-    user_pass = models.CharField(max_length=100)
-
-    def __str__(self):
-        return self.user_name
-
-    class Meta:
-        managed = False
-        db_table = 'users'
-        verbose_name_plural = "Users"
-
 
 
 class UserPreferences(models.Model):

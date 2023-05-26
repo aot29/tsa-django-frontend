@@ -1,0 +1,10 @@
+#changelist-filter ul {
+    overflow-y: scroll;
+    max-height: 200px;
+    margin-bottom: 1rem;
+}
+
+#changelist-filter details summary {
+  background-color: white;
+  padding-top: 1rem;
+}

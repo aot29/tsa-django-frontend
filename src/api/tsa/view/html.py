@@ -78,7 +78,7 @@ class DetailsView(TSAView):
 
 #    @require_authentication
 #    @require_permission('view_details')
-    def get(self, request):
+    def get(self, request, *args, **kwargs):
         """
         Show details of a single recording identified by unique_id, passed as GET parameter.
         Any other GET parameters are ignored.

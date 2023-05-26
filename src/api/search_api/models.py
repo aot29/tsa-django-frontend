@@ -70,6 +70,14 @@ class Main(models.Model):
 
 
 class System(models.Model):
+    class GBIF_choices(models.TextChoices):
+        ACCEPTED = 'ACCEPTED'
+        SYNONYM = 'SYNONYM'
+        CONFLICTING = 'CONFLICTING'
+        UNKNOWN = 'UNKNOWN'
+        IGNORE = 'IGNORE'
+        REVIEWED = 'REVIEWED'
+
     artname = models.CharField(primary_key=True, db_column='Artname', max_length=60)  # Field name made lowercase.
     synonyme = models.CharField(db_column='Synonyme', max_length=150, blank=True, null=True)  # Field name made lowercase.
     genus = models.CharField(db_column='Genus', max_length=45, blank=True, null=True)  # Field name made lowercase.
@@ -88,6 +96,10 @@ class System(models.Model):
     status_germany = models.CharField(db_column='Status_Germany', max_length=7, blank=True, null=True)  # Field name made lowercase.
     familia_en = models.CharField(db_column='Familia_en', max_length=45, blank=True, null=True)  # Field name made lowercase.
     species_number = models.PositiveIntegerField(db_column='Species_Number', blank=True, null=True)  # Field name made lowercase.
+    used_in_main = models.BooleanField(blank=True, null=True)
+    gbif_check = models.CharField(db_column='GBIF_check', choices=GBIF_choices.choices, max_length=11, blank=True, null=True)  # Field name made lowercase.
+    gbif_usage_key = models.PositiveIntegerField(db_column='GBIF_usage_key', blank=True, null=True)  # Field name made lowercase.
+    gbif_response = models.JSONField(db_column='GBIF_response', blank=True, null=True)  # Field name made lowercase.
 
     def __str__(self):
         return self.artname

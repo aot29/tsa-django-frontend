@@ -100,6 +100,5 @@ class test_download(test_API):
             form,
             "Unexpected API response %s" % resp.text)
 
-
     def tearDown(self):
         super().tearDown()

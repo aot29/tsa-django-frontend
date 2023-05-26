@@ -1,16 +1,42 @@
 # -*- coding: utf-8 -*-
 from django.contrib import admin
+from django.utils.html import format_html
 
 from .user_models import Users, UserPerms
-from search_api.models import Main, System, Laender, Eingabe, Gbif
+from search_api.models import Main, System, Laender, Eingabe
 from django_server_access_logs.models import AccessLogsModel
 from django.contrib.auth.models import Group, User
+from django.forms import widgets, ModelForm
+from django.db.models import JSONField, CharField
+import json
+
+
+class PrettyJSONWidget(widgets.Textarea):
+    """
+    Custom JSON widget
+    https://stackoverflow.com/questions/48145992/showing-json-field-in-django-admin
+    """
+    def format_value(self, value):
+        try:
+            value = json.dumps(json.loads(value), indent=2, sort_keys=True)
+            # these lines will try to adjust size of TextArea to fit to content
+            row_lengths = [len(r) for r in value.split('\n')]
+            self.attrs['rows'] = min(max(len(row_lengths) + 2, 10), 30)
+            self.attrs['cols'] = min(max(max(row_lengths) + 2, 40), 120)
+            return value
+        except Exception as e:
+            return super(PrettyJSONWidget, self).format_value(value)
 
 
 class MultiDBModelAdmin(admin.ModelAdmin):
     """
     Enable registering models in multiple databases.
     """
+
+    # Pretty-print JSON using custom widget defined above
+    formfield_overrides = {
+        JSONField: {'widget': PrettyJSONWidget}
+    }
 
     def save_model(self, request, obj, form, change):
         # Tell Django to save objects to the 'other' database.
@@ -33,6 +59,12 @@ class MultiDBModelAdmin(admin.ModelAdmin):
         # Tell Django to populate ManyToMany widgets using a query
         # on the 'other' database.
         return super().formfield_for_manytomany(db_field, request, using=self.using, **kwargs)
+
+    class Media:
+        """Append the stylesheet from /src/api/collect/css/"""
+        css = {
+            "all": ("css/admin.css",)
+        }
 
 
 class TSAUserDatabaseAdmin(MultiDBModelAdmin):
@@ -61,7 +93,7 @@ class TSAStatsDatabaseAdmin(MultiDBModelAdmin):
 
 # remove the admin user settings (for clarity)
 admin.site.unregister(Group)
-admin.site.unregister(User)
+#admin.site.unregister(User)
 
 #########################################################
 # reguister UI components for each model
@@ -83,14 +115,20 @@ class AccessLogsAdmin(TSAStatsDatabaseAdmin):
     def has_change_permission(self, request, obj=None):
         return False
 
+#class PermInline(admin.TabularInline):
+#    model = UserPerms
 
 @admin.register(Users)
 class UserAdmin(TSAUserDatabaseAdmin):
-    list_display = ("user_id", "user_name")
+    list_display = ("user_id", "user_name") #("user_id", "user_name", "permissions_link")
     order = ["-user_id"]
     readonly_fields = ["user_id"]
     list_display_links = list_display
+    #inlines = [PermInline]  # not a foreign key
 
+    #def permissions_link(self, obj):
+    #    return format_html('<a href="/admin/api/userperms/%s/change/">set permissions</a>' % obj.user_id)
+    #permissions_link.short_description = "manage user permissions"
 
 @admin.register(UserPerms)
 class UserPermAdmin(TSAUserDatabaseAdmin):
@@ -99,7 +137,7 @@ class UserPermAdmin(TSAUserDatabaseAdmin):
         "add_data", "internal_material"  # "user_administration",
     )
     order = ["-user_id"]
-    readonly_fields = ["user_id"]
+    #readonly_fields = ["user_id"]
     list_display_links = list_display
 
 
@@ -109,17 +147,19 @@ class MainAdmin(TSADataDatabaseAdmin):
         "species", "recording_date", "collection",
         "filename", "unique_identifier"
     )
-    list_filter = ("collection", "tape_identifier")
+    list_filter = ("collection", "tape_identifier", "species")
     ordering = ["-recording_date", "-collection"]
     list_display_links = list_display
 
 
 @admin.register(System)
 class SystemAdmin(TSADataDatabaseAdmin):
-    list_display = ("artname", "deutscher_name", "english_name", "familia", "ordo", "klasse")
-    list_filter = ["klasse"]
+    list_display = ("artname", "deutscher_name", "used_in_main", "gbif_check")
+    list_filter = ["used_in_main", "gbif_check"]
     ordering = ["artname"]
     list_display_links = list_display
+    # don't put gbif_response in read-only, as the custom widget will not work
+    readonly_fields = ["used_in_main", "gbif_usage_key"]
 
 
 @admin.register(Laender)
@@ -137,15 +177,4 @@ class EingabeAdmin(TSADataDatabaseAdmin):
     )
     list_filter = ("user_id", "collection", "tape_identifier")
     ordering = ["-submission"]
-    list_display_links = list_display
-
-
-@admin.register(Gbif)
-class GBIFAdmin(TSADataDatabaseAdmin):
-    list_display = (
-        "species", "recording_date", "collection",
-        "filename", "unique_identifier"
-    )
-    list_filter = ("collection", "tape_identifier")
-    ordering = ["species"]
     list_display_links = list_display
