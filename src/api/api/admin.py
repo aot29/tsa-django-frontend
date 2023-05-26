@@ -93,7 +93,7 @@ class TSAStatsDatabaseAdmin(MultiDBModelAdmin):
 
 # remove the admin user settings (for clarity)
 admin.site.unregister(Group)
-#admin.site.unregister(User)
+admin.site.unregister(User)
 
 #########################################################
 # reguister UI components for each model

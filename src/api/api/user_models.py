@@ -125,7 +125,7 @@ class Users(models.Model):
     user_id = models.AutoField(primary_key=True)
     user_name = models.CharField(unique=True, max_length=100)
     user_pass = models.CharField(max_length=100)
-    user_perm = models.ForeignKey('UserPerms', models.DO_NOTHING, db_column='user_perm')
+    user_perm = models.ForeignKey('UserPerms', models.DO_NOTHING, db_column='user_perm', blank=True)
 
     def __str__(self):
         return self.user_name
