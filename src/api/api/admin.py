@@ -130,15 +130,17 @@ class UserAdmin(TSAUserDatabaseAdmin):
     #    return format_html('<a href="/admin/api/userperms/%s/change/">set permissions</a>' % obj.user_id)
     #permissions_link.short_description = "manage user permissions"
 
+
 @admin.register(UserPerms)
 class UserPermAdmin(TSAUserDatabaseAdmin):
     list_display = (
         "user_id", "user_name", "search", "view_details", "suggest_data",
         "add_data", "internal_material"  # "user_administration",
     )
-    order = ["-user_id"]
+    order = ["-user_name"]
     #readonly_fields = ["user_id"]
     list_display_links = list_display
+
 
 
 @admin.register(Main)

@@ -51,7 +51,12 @@ class TSAUser(User):
             # get the id of the user in the tsa_user_data.users table
             tsa_user = Users.objects.using('user').get(user_name=self.username)
             # get the perms as dict from tsa_user_data.user_rights table
-            perms = UserPerms.objects.using('user').filter(user_id=tsa_user.user_id).values()[0]
+            #perms = UserPerms.objects.using('user').filter(user_id=tsa_user.user_id).values()[0]
+            #logging.info(tsa_user.user_perm.id)
+            perms = UserPerms.objects.using('user').filter(id=tsa_user.user_perm.id).values()[0]
+            #perms = tsa_user.user_perm
+            #logging.info(perms)
+
             perms = set(
                     [key for key, val in perms.items()
                      if key not in ['id', 'user_id'] and val != 0]

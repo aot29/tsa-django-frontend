@@ -148,10 +148,14 @@ class UserPerms(models.Model):
     internal_material = models.BooleanField()  # models.IntegerField()
 
     def user_name(self):
-        return Users.objects.get(user_id=self.user_id)
+        if Users.objects.filter(user_id=self.user_id).exists():
+            return Users.objects.get(user_id=self.user_id).user_name
+        else:
+            return "-"
 
     def __str__(self):
-        return "Permissions for user %s" % self.user_id
+        return "Permissions for user %s" % self.user_name()
+    #    return self.user_id
 
     class Meta:
         managed = False
