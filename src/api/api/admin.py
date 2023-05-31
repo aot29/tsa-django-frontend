@@ -6,9 +6,12 @@ from .user_models import Users, UserPerms
 from search_api.models import Main, System, Laender, Eingabe
 from django_server_access_logs.models import AccessLogsModel
 from django.contrib.auth.models import Group, User
-from django.forms import widgets, ModelForm
+from django import forms
+from django.forms import widgets, ModelForm, PasswordInput
 from django.db.models import JSONField, CharField
 import json
+import logging
+import hashlib
 
 
 class PrettyJSONWidget(widgets.Textarea):
@@ -115,8 +118,16 @@ class AccessLogsAdmin(TSAStatsDatabaseAdmin):
     def has_change_permission(self, request, obj=None):
         return False
 
-#class PermInline(admin.TabularInline):
-#    model = UserPerms
+
+class UserAdminForm(forms.ModelForm):
+    """
+    * Add a field new password
+    """
+    new_password = forms.CharField(widget=forms.PasswordInput, required=False)
+    class Meta:
+        model = Users
+        fields = "__all__"
+
 
 @admin.register(Users)
 class UserAdmin(TSAUserDatabaseAdmin):
@@ -124,11 +135,21 @@ class UserAdmin(TSAUserDatabaseAdmin):
     order = ["-user_id"]
     readonly_fields = ["user_id"]
     list_display_links = list_display
-    #inlines = [PermInline]  # not a foreign key
+    form = UserAdminForm
+    exclude = ["user_pass"]  # Hide password field
 
-    #def permissions_link(self, obj):
-    #    return format_html('<a href="/admin/api/userperms/%s/change/">set permissions</a>' % obj.user_id)
-    #permissions_link.short_description = "manage user permissions"
+    def save_model(self, request, obj, form, change):
+        """
+        If field new-Passwotrd has a value:
+        * Replace old password with new (in user obj)
+        * Save
+        """
+        new_password = request.POST['new_password'].strip()
+        if new_password:
+            new_password = new_password.encode('utf-8')
+            encoded_new_password = hashlib.md5(new_password).hexdigest()
+            obj.user_pass = encoded_new_password
+        super().save_model(request, obj, form, change)
 
 
 @admin.register(UserPerms)
@@ -138,7 +159,6 @@ class UserPermAdmin(TSAUserDatabaseAdmin):
         "add_data", "internal_material"  # "user_administration",
     )
     order = ["-user_name"]
-    #readonly_fields = ["user_id"]
     list_display_links = list_display
 
 
