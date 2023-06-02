@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 from django.contrib import admin
-from .user_models import Users, UserPreferences, TSAGroup
+from .user_models import Users, UserPreferences, TSARole
 from search_api.models import Main, System, Laender, Eingabe
 from django_server_access_logs.models import AccessLogsModel
 from django.contrib.auth.models import User, Group
@@ -131,7 +131,7 @@ class UserAdminForm(forms.ModelForm):
 
 @admin.register(Users)
 class UserAdmin(TSAUserDatabaseAdmin):
-    list_display = ("user_id", "user_name", "user_group")  # ("user_id", "user_name", "permissions_link")
+    list_display = ("user_id", "user_name", "user_role")
     order = ["-user_id"]
     readonly_fields = ["user_id"]
     list_display_links = list_display
@@ -163,13 +163,13 @@ class UserPermAdmin(TSAUserDatabaseAdmin):
     list_display_links = list_display
 """
 
-@admin.register(TSAGroup)
+@admin.register(TSARole)
 class GroupAdmin(TSAUserDatabaseAdmin):
     list_display = (
-        "group_name", "search", "suggest_data",
-        "internal_material"
+        "role_name", "search", "suggest_data",
+        "internal_material", "edit_data", "edit_own_collection"
     )
-    order = ["group_name"]
+    order = ["role_name"]
     list_display_links = list_display
 
 

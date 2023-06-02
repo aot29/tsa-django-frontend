@@ -3,7 +3,8 @@
 #   * Rearrange models' order
 #   * Make sure each model has one field with primary_key=True
 #   * Make sure each ForeignKey and OneToOneField has `on_delete` set to the desired behavior
-#   * Remove `managed = False` lines if you wish to allow Django to create, modify, and delete the table
+#   * Remove `managed = False` lines if you wish to allow Django
+#     to create, modify, and delete the table
 # Feel free to rename the models, but don't rename db_table values or field names.
 from django.db import models
 
@@ -18,6 +19,7 @@ class Administrators(models.Model):
         unique_together = (('standort_id', 'user_id'),)
 """
 
+
 class CollectionSessions(models.Model):
     collection_id = models.CharField(max_length=4)
     session_start = models.DateTimeField()
@@ -27,10 +29,13 @@ class CollectionSessions(models.Model):
         managed = False
         db_table = 'collection_sessions'
 
+
 """
 class FilePermissions(models.Model):
-    standortid = models.CharField(db_column='StandortID', max_length=20)  # Field name made lowercase.
-    dateiname = models.CharField(db_column='Dateiname', max_length=75)  # Field name made lowercase.
+    # Field name made lowercase.
+    standortid = models.CharField(db_column='StandortID', max_length=20)
+    # Field name made lowercase.
+    dateiname = models.CharField(db_column='Dateiname', max_length=75)
     user_id = models.IntegerField()
     grant = models.IntegerField()
     read = models.IntegerField()
@@ -44,9 +49,12 @@ class FilePermissions(models.Model):
         unique_together = (('standortid', 'dateiname', 'user_id'),)
 """
 
+
 class GroupFilePermissions(models.Model):
-    standortid = models.CharField(db_column='StandortID', max_length=20)  # Field name made lowercase.
-    dateiname = models.CharField(db_column='Dateiname', max_length=75)  # Field name made lowercase.
+    # Field name made lowercase.
+    standortid = models.CharField(db_column='StandortID', max_length=20)
+    # Field name made lowercase.
+    dateiname = models.CharField(db_column='Dateiname', max_length=75)
     user_id = models.IntegerField()
     grant = models.IntegerField()
     read = models.IntegerField()
@@ -89,6 +97,7 @@ class UserFields(models.Model):
         managed = False
         db_table = 'user_fields'
 
+
 """
 class UserLog(models.Model):
     login_name = models.CharField(max_length=100)
@@ -120,13 +129,15 @@ class UserRestrictions(models.Model):
         db_table = 'user_restrictions'
 """
 
+
 class Users(models.Model):
     user_lastaction = models.DateTimeField()
     user_id = models.AutoField(primary_key=True)
     user_name = models.CharField(unique=True, max_length=100)
     user_pass = models.CharField(max_length=100)
-    # user_perm = models.ForeignKey('UserPerms', models.DO_NOTHING, db_column='user_perm', blank=True)
-    user_group = models.ForeignKey('TSAGroup', models.DO_NOTHING, db_column='user_group', blank=True)
+    user_role = models.ForeignKey(
+        'TSARole', models.DO_NOTHING, db_column='user_role', blank=True,
+        verbose_name="User role")
 
     def __str__(self):
         return self.user_name
@@ -135,6 +146,7 @@ class Users(models.Model):
         managed = False
         db_table = 'users'
         verbose_name_plural = "Users"
+
 
 """
 class UserPerms(models.Model):
@@ -165,20 +177,23 @@ class UserPerms(models.Model):
         verbose_name_plural = "User Permissions"
 """
 
-class TSAGroup(models.Model):
-    group_name = models.CharField(unique=True, max_length=100)
+
+class TSARole(models.Model):
+    role_name = models.CharField(unique=True, max_length=100)
     search = models.BooleanField()
     suggest_data = models.BooleanField()
     internal_material = models.BooleanField()
+    edit_data = models.BooleanField()
+    edit_own_collection = models.BooleanField()
 
     def __str__(self):
         return "%s" % self.group_name
 
     class Meta:
         managed = False
-        db_table = 'tsa_group'
-        verbose_name = "Group"
-        verbose_name_plural = "Groups"
+        db_table = 'tsa_role'
+        verbose_name = "Role"
+        verbose_name_plural = "Roles"
 
 
 class UserSessions(models.Model):
@@ -196,7 +211,6 @@ class UserPreferences(models.Model):
     basket = models.JSONField()
     result_fields = models.JSONField()
     show_not_downloadable = models.BooleanField()
-    #order = models.JSONField()
 
     def user_name(self):
         if Users.objects.filter(user_id=self.user_id).exists():

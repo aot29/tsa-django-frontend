@@ -7,7 +7,7 @@ see: https://docs.djangoproject.com/en/4.1/topics/auth/customizing/
 
 from django.contrib.auth.backends import BaseBackend
 from django.contrib.auth.models import User
-from api.user_models import Users, TSAGroup
+from api.user_models import Users, TSARole
 import hashlib
 import logging
 import traceback
@@ -27,10 +27,7 @@ class TSAUser(User):
         returns: boolean
         """
         try:
-            # get the id of the user in the tsa_user_data.users table
-            tsa_user = Users.objects.using('user').get(user_name=self.username)
-            # get the perms as dict from tsa_user_data.user_rights table
-            perms = TSAGroup.objects.using('user').filter(user_id=tsa_user.user_id).values()[0]
+            perms = self._get_perms()
             if perm_name in perms.keys() and perms[perm_name]:
                 return True
             else:
@@ -48,15 +45,7 @@ class TSAUser(User):
         returns: set of strings
         """
         try:
-            # get the id of the user in the tsa_user_data.users table
-            tsa_user = Users.objects.using('user').get(user_name=self.username)
-            # get the perms as dict from tsa_user_data.user_rights table
-            #perms = UserPerms.objects.using('user').filter(user_id=tsa_user.user_id).values()[0]
-            #logging.info(tsa_user.user_perm.id)
-            perms = TSAGroup.objects.using('user').filter(id=tsa_user.user_group.id).values()[0]
-            #perms = tsa_user.user_perm
-            #logging.info(perms)
-
+            perms = self._get_perms()
             perms = set(
                     [key for key, val in perms.items()
                      if key not in ['id', 'user_id'] and val != 0]
@@ -65,6 +54,20 @@ class TSAUser(User):
         except Exception:
             logging.error(traceback.print_exc())
             return False
+
+    def _get_perms(self):
+        """
+        Gets the id of the user in the tsa_user_data.users table,
+        gets the perms as dict from tsa_user_data.tsa_role table
+
+        Returns
+        -------
+        Dict of roles
+        """
+        tsa_user = Users.objects.using('user').get(user_name=self.username)
+        perms = TSARole.objects.using('user').filter(id=tsa_user.user_role.id).values()[0]
+        return perms
+
 
     class Meta:
         """Mark this model as a proxy (of django.contrib.auth.models.User)"""
