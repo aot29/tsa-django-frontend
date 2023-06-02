@@ -7,7 +7,7 @@ see: https://docs.djangoproject.com/en/4.1/topics/auth/customizing/
 
 from django.contrib.auth.backends import BaseBackend
 from django.contrib.auth.models import User
-from api.user_models import Users, UserPerms
+from api.user_models import Users, TSAGroup
 import hashlib
 import logging
 import traceback
@@ -30,7 +30,7 @@ class TSAUser(User):
             # get the id of the user in the tsa_user_data.users table
             tsa_user = Users.objects.using('user').get(user_name=self.username)
             # get the perms as dict from tsa_user_data.user_rights table
-            perms = UserPerms.objects.using('user').filter(user_id=tsa_user.user_id).values()[0]
+            perms = TSAGroup.objects.using('user').filter(user_id=tsa_user.user_id).values()[0]
             if perm_name in perms.keys() and perms[perm_name]:
                 return True
             else:
@@ -53,7 +53,7 @@ class TSAUser(User):
             # get the perms as dict from tsa_user_data.user_rights table
             #perms = UserPerms.objects.using('user').filter(user_id=tsa_user.user_id).values()[0]
             #logging.info(tsa_user.user_perm.id)
-            perms = UserPerms.objects.using('user').filter(id=tsa_user.user_perm.id).values()[0]
+            perms = TSAGroup.objects.using('user').filter(id=tsa_user.user_group.id).values()[0]
             #perms = tsa_user.user_perm
             #logging.info(perms)
 

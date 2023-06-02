@@ -125,7 +125,8 @@ class Users(models.Model):
     user_id = models.AutoField(primary_key=True)
     user_name = models.CharField(unique=True, max_length=100)
     user_pass = models.CharField(max_length=100)
-    user_perm = models.ForeignKey('UserPerms', models.DO_NOTHING, db_column='user_perm', blank=True)
+    # user_perm = models.ForeignKey('UserPerms', models.DO_NOTHING, db_column='user_perm', blank=True)
+    user_group = models.ForeignKey('TSAGroup', models.DO_NOTHING, db_column='user_group', blank=True)
 
     def __str__(self):
         return self.user_name
@@ -135,7 +136,7 @@ class Users(models.Model):
         db_table = 'users'
         verbose_name_plural = "Users"
 
-
+"""
 class UserPerms(models.Model):
     user_id = models.IntegerField()
     #user = models.ForeignKey(Users, models.DO_NOTHING, db_column='user_id')
@@ -162,6 +163,22 @@ class UserPerms(models.Model):
         db_table = 'user_permissions'
         verbose_name = "User Permissions"
         verbose_name_plural = "User Permissions"
+"""
+
+class TSAGroup(models.Model):
+    group_name = models.CharField(unique=True, max_length=100)
+    search = models.BooleanField()
+    suggest_data = models.BooleanField()
+    internal_material = models.BooleanField()
+
+    def __str__(self):
+        return "%s" % self.group_name
+
+    class Meta:
+        managed = False
+        db_table = 'tsa_group'
+        verbose_name = "Group"
+        verbose_name_plural = "Groups"
 
 
 class UserSessions(models.Model):
@@ -181,6 +198,17 @@ class UserPreferences(models.Model):
     show_not_downloadable = models.BooleanField()
     #order = models.JSONField()
 
+    def user_name(self):
+        if Users.objects.filter(user_id=self.user_id).exists():
+            return Users.objects.get(user_id=self.user_id).user_name
+        else:
+            return "-"
+
+    def __str__(self):
+        return "User preferences for user %s" % self.user_name()
+
     class Meta:
         managed = False
         db_table = 'user_preferences'
+        verbose_name = "User Preferences"
+        verbose_name_plural = "User Preferences"

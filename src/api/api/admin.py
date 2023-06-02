@@ -1,16 +1,14 @@
 # -*- coding: utf-8 -*-
 from django.contrib import admin
-from django.utils.html import format_html
-
-from .user_models import Users, UserPerms
+from .user_models import Users, UserPreferences, TSAGroup
 from search_api.models import Main, System, Laender, Eingabe
 from django_server_access_logs.models import AccessLogsModel
-from django.contrib.auth.models import Group, User
+from django.contrib.auth.models import User, Group
 from django import forms
-from django.forms import widgets, ModelForm, PasswordInput
-from django.db.models import JSONField, CharField
+from django.forms import widgets
+from django.db.models import JSONField
 import json
-import logging
+# import logging
 import hashlib
 
 
@@ -19,6 +17,7 @@ class PrettyJSONWidget(widgets.Textarea):
     Custom JSON widget
     https://stackoverflow.com/questions/48145992/showing-json-field-in-django-admin
     """
+
     def format_value(self, value):
         try:
             value = json.dumps(json.loads(value), indent=2, sort_keys=True)
@@ -27,7 +26,7 @@ class PrettyJSONWidget(widgets.Textarea):
             self.attrs['rows'] = min(max(len(row_lengths) + 2, 10), 30)
             self.attrs['cols'] = min(max(max(row_lengths) + 2, 40), 120)
             return value
-        except Exception as e:
+        except Exception:
             return super(PrettyJSONWidget, self).format_value(value)
 
 
@@ -124,6 +123,7 @@ class UserAdminForm(forms.ModelForm):
     * Add a field new password
     """
     new_password = forms.CharField(widget=forms.PasswordInput, required=False)
+
     class Meta:
         model = Users
         fields = "__all__"
@@ -131,7 +131,7 @@ class UserAdminForm(forms.ModelForm):
 
 @admin.register(Users)
 class UserAdmin(TSAUserDatabaseAdmin):
-    list_display = ("user_id", "user_name") #("user_id", "user_name", "permissions_link")
+    list_display = ("user_id", "user_name", "user_group")  # ("user_id", "user_name", "permissions_link")
     order = ["-user_id"]
     readonly_fields = ["user_id"]
     list_display_links = list_display
@@ -140,9 +140,9 @@ class UserAdmin(TSAUserDatabaseAdmin):
 
     def save_model(self, request, obj, form, change):
         """
-        If field new-Passwotrd has a value:
+        If field new_password has a value:
+        * Encode plain text password as md5 hash
         * Replace old password with new (in user obj)
-        * Save
         """
         new_password = request.POST['new_password'].strip()
         if new_password:
@@ -152,15 +152,30 @@ class UserAdmin(TSAUserDatabaseAdmin):
         super().save_model(request, obj, form, change)
 
 
+"""
 @admin.register(UserPerms)
 class UserPermAdmin(TSAUserDatabaseAdmin):
     list_display = (
-        "user_id", "user_name", "search", "view_details", "suggest_data",
+        "user_name", "search", "view_details", "suggest_data",
         "add_data", "internal_material"  # "user_administration",
     )
     order = ["-user_name"]
     list_display_links = list_display
+"""
 
+@admin.register(TSAGroup)
+class GroupAdmin(TSAUserDatabaseAdmin):
+    list_display = (
+        "group_name", "search", "suggest_data",
+        "internal_material"
+    )
+    order = ["group_name"]
+    list_display_links = list_display
+
+
+@admin.register(UserPreferences)
+class UserPreferencesAdmin(TSAUserDatabaseAdmin):
+    pass
 
 
 @admin.register(Main)
@@ -194,9 +209,9 @@ class LaenderAdmin(TSADataDatabaseAdmin):
 @admin.register(Eingabe)
 class EingabeAdmin(TSADataDatabaseAdmin):
     list_display = (
-        "user_id", "submission",
-        "filename", "unique_identifier"
+        "user_id",
+        "filename", "unique_identifier", "submission", "modification"
     )
     list_filter = ("user_id", "collection", "tape_identifier")
-    ordering = ["-submission"]
+    ordering = ["-modification"]
     list_display_links = list_display

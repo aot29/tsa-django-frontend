@@ -12,3 +12,6 @@ log
 download
 download/*
 .idea/
+src/api/api/migrations/
+src/api/search_api/migrations
+src/api/django_server_access_logs/migrations/
