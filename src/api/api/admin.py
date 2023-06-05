@@ -93,6 +93,7 @@ class TSAStatsDatabaseAdmin(MultiDBModelAdmin):
     using = 'stats'
 
 
+admin.site.site_header = "TSA Admin"
 # remove the admin user settings (for clarity)
 admin.site.unregister(Group)
 admin.site.unregister(User)

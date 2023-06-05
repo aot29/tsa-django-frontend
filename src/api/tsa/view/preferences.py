@@ -204,6 +204,7 @@ class BasketJson(Preferences):
         """
         Save contents in basket, create basket if it doen't exist
         """
+        logging.info(tsa_user)
         # create a basket for this user, if it didn't exist already
         if not self._user_preferences_exists(tsa_user):
             UserPreferences(

@@ -187,7 +187,7 @@ class TSARole(models.Model):
     edit_own_collection = models.BooleanField()
 
     def __str__(self):
-        return "%s" % self.group_name
+        return "%s" % self.role_name
 
     class Meta:
         managed = False
