@@ -104,9 +104,11 @@ admin.site.unregister(User)
 
 @admin.register(AccessLogsModel)
 class AccessLogsAdmin(TSAStatsDatabaseAdmin):
+    """Access logs, can't be edited"""
+
     actions = None
     readonly_fields = (
-        "session_key", "path", "method", "data", "ip_address", "referrer", "timestamp"
+        "session_key", "path", "method", "data", "referrer", "timestamp"
     )
 
     def has_add_permission(self, request, obj=None):
