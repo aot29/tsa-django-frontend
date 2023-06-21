@@ -170,7 +170,7 @@ class UserPermAdmin(TSAUserDatabaseAdmin):
 class GroupAdmin(TSAUserDatabaseAdmin):
     list_display = (
         "role_name", "search", "suggest_data",
-        "internal_material", "edit_data", "edit_own_collection"
+        "internal_material", "edit_data", "unlimited_downloads"
     )
     order = ["role_name"]
     list_display_links = list_display

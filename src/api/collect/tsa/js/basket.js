@@ -61,9 +61,15 @@ class Basket {
         if (this.is_empty()) {
             this.storage = [uid];
         } else if (!this.includes(uid)) {
-            this.storage.push(uid);
+            // check if download quota has been reached.
+            // max_downloads is set in .env -> TSAView.py -> page_header.html
+            // 0 stands for unlimited max_downloads
+            if (this.storage.length < max_downloads || max_downloads == 0)
+                this.storage.push(uid);
+            else return false;
         }
         this.set(this.storage);
+        return true;
     }
 
     /**
@@ -75,6 +81,7 @@ class Basket {
             this.storage.splice(this.storage.indexOf(uid), 1);
         }
         this.set(this.storage);
+        return true;
     }
 
     // ABSTRACT METHODS
@@ -271,15 +278,17 @@ document.addEventListener("DOMContentLoaded", () => {
     param element: a checkbox DOM element
     */
     function save_checkbox(element) {
+        resp = false;
         /* the recording unique identifier for this checkbox */
         let uid = element.value;
         /* use the global basket object to write to local storage */
         if (element.checked) {
-            basket.write(uid);
+            resp = basket.write(uid);
         } else {
-            basket.delete(uid);
+            resp = basket.delete(uid);
         }
         update_basket_button();
+        return resp;
     }
 
     checkboxes.forEach(function(element) {
@@ -289,7 +298,10 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         // add click event on checkboxes
         element.addEventListener('click', function() {
-            save_checkbox(element);
+            if (!save_checkbox(element)) {
+                alert("Quota reached");
+                element.checked = false;
+            }
         });
     });
 
@@ -299,10 +311,18 @@ document.addEventListener("DOMContentLoaded", () => {
             all_checked = !all_checked;
 
             // toggle all checkboxes on page
+            var skiped = false;
             checkboxes.forEach(function(element) {
                 element.checked = all_checked;
-                save_checkbox(element);
+                if (!save_checkbox(element)) {
+                    skiped = true;
+                    element.checked = false;
+                }
             });
+            if (skiped) {
+                alert("Quota reached");
+                all_checked = false;
+            }
             // toggle button icon and popup text
             if (all_checked) {
                 toggle_button.title = translations[locale]['remove_all_from_basket'];

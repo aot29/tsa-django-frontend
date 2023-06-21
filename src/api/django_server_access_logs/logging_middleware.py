@@ -1,7 +1,7 @@
 from .models import AccessLogsModel
-from django.conf import settings
 from django.utils import timezone
 import logging
+
 
 class AccessLogsMiddleware(object):
 
@@ -20,10 +20,16 @@ class AccessLogsMiddleware(object):
         access_logs_data["path"] = request.path
 
         # DO NOT get the client's IP address
-        # x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
-        # access_logs_data["ip_address"] = x_forwarded_for.split(',')[0] if x_forwarded_for else request.META.get('REMOTE_ADDR')
         access_logs_data["method"] = request.method
-        access_logs_data["referrer"] = request.META.get('HTTP_REFERER',None)
+        # get referring URL (where the user comes from)
+        # truncate referrer string to 512 chars
+        referrer = request.META.get('HTTP_REFERER', None)
+        if (referrer is not None):
+            referrer = referrer[:512]
+        else:
+            referrer = ""
+        access_logs_data["referrer"] = referrer
+        # users are identified by anonymous session id
         access_logs_data["session_key"] = request.session.session_key
 
         data = dict()

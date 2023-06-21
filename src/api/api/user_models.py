@@ -184,7 +184,7 @@ class TSARole(models.Model):
     suggest_data = models.BooleanField()
     internal_material = models.BooleanField()
     edit_data = models.BooleanField()
-    edit_own_collection = models.BooleanField()
+    unlimited_downloads = models.BooleanField()
 
     def __str__(self):
         return "%s" % self.role_name

@@ -15,7 +15,8 @@ x-common-variables: &tsa_variables
   DB_DATABASE: ${DB_DATABASE}
   DB_USER_DATABASE: ${DB_USER_DATABASE}
   DB_USER: ${DB_USER}
-  DB_USER_PASS: ${DB_USER_PASS} 
+  DB_USER_PASS: ${DB_USER_PASS}
+  MAX_DOWNLOADS: ${MAX_DOWNLOADS}
 
 services:
 

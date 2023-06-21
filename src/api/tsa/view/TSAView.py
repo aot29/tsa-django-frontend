@@ -4,6 +4,7 @@ from django.views import View
 from datetime import datetime
 from abc import ABC, abstractmethod
 from api.user_models import UserPreferences, Users
+import os
 
 
 class TSAView(View, ABC):
@@ -69,6 +70,10 @@ class TSAView(View, ABC):
         if 'sort' in params:
             context['sort'] = params['sort']
 
+        context['max_downloads'] = 0  # 0 stands for unlimited downloads
+        if ('MAX_DOWNLOADS' in os.environ) \
+                and not request.user.has_perm("unlimited_downloads"):
+            context['max_downloads'] = os.environ['MAX_DOWNLOADS']
         return context, params
 
     def _get_tsa_user(self, request):
