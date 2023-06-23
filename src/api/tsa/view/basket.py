@@ -49,6 +49,13 @@ class BasketView(TSAView):
                 context['return_from_basket'] = True
                 return render(request, 'search/search.html', context)
 
+            # check max_downloads quota
+            if 'basket' in params:
+                basketEntries = params['basket'].split(",")
+                # max_downloads = 0 means no quota
+                if context['max_downloads'] != 0 and len(basketEntries) > context['max_downloads']:
+                    raise Exception('download_quota_reached')
+
             # download requested
             if 'audio_format' in params or 'metadata_format' in params:
                 return self._handle_download_request(request, params, context)

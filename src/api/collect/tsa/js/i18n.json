@@ -193,7 +193,8 @@ const translations = {
         "invalid_date": "No date",
         "yes": "Yes",
         "start_time": "Start time",
-        "end_time": "End time"
+        "end_time": "End time",
+        "download_quota_reached": "You have reached your download quota. You may download at most ${max_downloads} in one basket."
     },
     "deutsch": {
         "tsa": "Tierstimmenarchiv",
@@ -389,6 +390,7 @@ const translations = {
         "invalid_date": "Kein Datum",
         "yes": "Ja",
         "start_time": "Startzeit",
-        "end_time": "Endzeit"
+        "end_time": "Endzeit",
+        "download_quota_reached": "Sie haben Ihre Download-Quote erreicht. Sie können bis zu ${max_downloads} Aufnahmen gleichzeitig herunterladen."
     }
 }

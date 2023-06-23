@@ -101,7 +101,7 @@
                 </div>
 
                 <!--MENU-->
-                {% if authenticated and permissions %}
+                {% if authenticated and 'suggest_data' in permissions %}
                 <div class="dropdown admin_main_menu">
 
                     <button class="btn btn-link dropdown-toggle"
@@ -119,10 +119,6 @@
                             <a class="dropdown-item" href="/EingabeInterface"><span i18n-key="suggest_data">Suggest data</span></a>
                         {% endif %}
 
-                        <!-- ADMIN -->
-                        {% if 'edit_tables' in permissions or 'user_administration' in permissions or 'connect_database' in permissions %}
-                            <a class="dropdown-item" href="/webinterface/contents/login.php"><span i18n-key="admin_backend">admin backend</span></a>
-                        {% endif %}
                     </div>
                 </div>
                 {% endif %}

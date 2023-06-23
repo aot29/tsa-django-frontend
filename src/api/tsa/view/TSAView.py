@@ -73,7 +73,7 @@ class TSAView(View, ABC):
         context['max_downloads'] = 0  # 0 stands for unlimited downloads
         if ('MAX_DOWNLOADS' in os.environ) \
                 and not request.user.has_perm("unlimited_downloads"):
-            context['max_downloads'] = os.environ['MAX_DOWNLOADS']
+            context['max_downloads'] = int(os.environ['MAX_DOWNLOADS'])
         return context, params
 
     def _get_tsa_user(self, request):

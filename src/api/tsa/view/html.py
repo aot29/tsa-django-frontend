@@ -59,7 +59,6 @@ class QueryView(TSAView):
                     else:
                         # default fields defined in TSAView.py
                         context['requested'] = self.default_fields
-                    logging.info(context)
                     # return results HTML
                     return render(request, 'results/list.html', context)
 

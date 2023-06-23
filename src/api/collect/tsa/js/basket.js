@@ -273,6 +273,11 @@ document.addEventListener("DOMContentLoaded", () => {
     // toggle button
     var toggle_button = document.getElementById('add_all_to_basket');
 
+    function alertQuota() {
+        let msg = translations[locale]['download_quota_reached'].replace("${max_downloads}", max_downloads);
+        alert(msg);
+    }
+
     /**
     Save a single checkbox to basket (or remove it)
     param element: a checkbox DOM element
@@ -299,7 +304,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // add click event on checkboxes
         element.addEventListener('click', function() {
             if (!save_checkbox(element)) {
-                alert("Quota reached");
+                alertQuota();
                 element.checked = false;
             }
         });
@@ -320,7 +325,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             });
             if (skiped) {
-                alert("Quota reached");
+                alertQuota();
                 all_checked = false;
             }
             // toggle button icon and popup text
