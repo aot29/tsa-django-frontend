@@ -148,6 +148,16 @@ class Users(models.Model):
         verbose_name_plural = "Users"
 
 
+class AuthUser(models.Model):
+    id = models.AutoField(primary_key=True)
+    password = models.CharField(max_length=128)
+    username = models.CharField(unique=True, max_length=150)
+    is_superuser = models.BooleanField()
+
+    class Meta:
+        managed = False
+        db_table = 'auth_user'
+
 """
 class UserPerms(models.Model):
     user_id = models.IntegerField()

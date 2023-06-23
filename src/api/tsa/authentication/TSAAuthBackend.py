@@ -7,7 +7,8 @@ see: https://docs.djangoproject.com/en/4.1/topics/auth/customizing/
 
 from django.contrib.auth.backends import BaseBackend
 from django.contrib.auth.models import User
-from api.user_models import Users, TSARole
+from django.contrib.auth import hashers
+from api.user_models import Users, TSARole, AuthUser
 import hashlib
 import logging
 import traceback
@@ -74,6 +75,18 @@ class TSAUser(User):
         proxy = True
         app_label = 'tsa'
 
+class TSASuperUser(User):
+    """
+    gets a Django superuser from the auth_user table
+    """
+    def get_all_permissions(self):
+        perms = TSARole.objects.using('user').filter(role_name="admin").values()[0]
+        return perms
+
+    class Meta:
+        """Mark this model as a proxy (of django.contrib.auth.models.User)"""
+        proxy = True
+        app_label = 'tsa_superuser'
 
 class TSAGuestBackend(BaseBackend):
     """
@@ -136,5 +149,36 @@ class TSAAuthBackend(BaseBackend):
     def get_user(self, user_id):
         try:
             return TSAUser.objects.get(pk=user_id)
+        except User.DoesNotExist:
+            return None
+
+class TSASuperuserBackend(BaseBackend):
+    """
+    Authenticate the frontend against the Django admin superuser.
+    """
+
+    def authenticate(self, request, username=None, password=None):
+        try:
+            login_valid = ('tsa_admin' == username)
+            tsa_user = AuthUser.objects.using('user').get(username=username)
+            pwd_valid = hashers.check_password(password, tsa_user.password)
+            if login_valid and pwd_valid:
+                # get the corresponding Django User object, or create one
+                try:
+                    user = TSASuperUser.objects.get(username=username)
+                except User.DoesNotExist:
+                    user = TSASuperUser(username=username, password=password)
+                    user.save()
+                return user
+
+            # login failed
+            return None
+
+        except Exception:
+            return None
+
+    def get_user(self, user_id):
+        try:
+            return TSASuperUser.objects.get(pk=user_id)
         except User.DoesNotExist:
             return None

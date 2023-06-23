@@ -185,7 +185,10 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
 AUTHENTICATION_BACKENDS = [
-    'tsa.authentication.TSAAuthBackend.TSAGuestBackend', 'tsa.authentication.TSAAuthBackend.TSAAuthBackend', 'django.contrib.auth.backends.ModelBackend'
+    'tsa.authentication.TSAAuthBackend.TSASuperuserBackend',
+    'django.contrib.auth.backends.ModelBackend',
+    'tsa.authentication.TSAAuthBackend.TSAGuestBackend',
+    'tsa.authentication.TSAAuthBackend.TSAAuthBackend'
     ]
 LOGIN_REDIRECT_URL = "/search/query.html"
 LOGOUT_REDIRECT_URL = "/search/query.html"
