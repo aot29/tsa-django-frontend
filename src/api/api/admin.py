@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 from django.contrib import admin
 from .user_models import Users, UserPreferences, TSARole
-from search_api.models import Main, System, Laender, Eingabe
+from search_api.models import Main, System, Laender, Eingabe, Shorts
 from django_server_access_logs.models import AccessLogsModel
 from django.contrib.auth.models import User, Group
 from django import forms
@@ -217,4 +217,12 @@ class EingabeAdmin(TSADataDatabaseAdmin):
     )
     list_filter = ("user_id", "collection", "tape_identifier")
     ordering = ["-modification"]
+    list_display_links = list_display
+
+
+@admin.register(Shorts)
+class ShortsAdmin(TSADataDatabaseAdmin):
+    list_display = (
+        "filename", "collection"
+    )
     list_display_links = list_display

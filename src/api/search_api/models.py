@@ -185,6 +185,22 @@ class Eingabe(models.Model):
         verbose_name_plural = "Eingabe"
 
 
+class Shorts(models.Model):
+    shorts_id = models.PositiveIntegerField(primary_key=True)
+    filename = models.CharField(max_length=150, db_collation='latin1_german1_ci')
+    collection = models.CharField(max_length=5, db_collation='latin1_german1_ci')
+    category = models.CharField(max_length=10, db_collation='latin1_german1_ci')
+    no_wav = models.IntegerField()
+    short_mp3 = models.CharField(max_length=150, db_collation='latin1_german1_ci')
+    path_to_wav = models.CharField(max_length=260, db_collation='latin1_german1_ci')
+    unique_identifier = models.CharField(max_length=150, db_collation='latin1_german1_ci')
+
+    class Meta:
+        managed = False
+        db_table = 'shorts'
+        verbose_name_plural = "Shorts"
+
+
 class Gbif(models.Model):
     species = models.CharField(max_length=60, db_collation='latin1_german1_ci')
     fullscientificname = models.CharField(db_column='fullScientificName', max_length=322, blank=True, null=True)  # Field name made lowercase.
