@@ -4,6 +4,7 @@ import os
 from os.path import exists, getsize
 from abc import ABC, abstractmethod
 import requests
+from search_api.models import Shorts
 
 
 class AbstractMediaResolver(ABC):
@@ -211,7 +212,7 @@ class LocalShortResolver(AbstractMediaResolver):
 
     def resolve(result):
         """
-        Return absolute URL to local file
+        Return absolute URL to local file of short MP3 version.
 
         result: Django model object, as in tsa_data.main
         return: String URL to local MP3 file
@@ -219,12 +220,57 @@ class LocalShortResolver(AbstractMediaResolver):
         if not result.filename:
             return None
 
+        if Shorts.objects.using('data').filter(unique_identifier=result.unique_identifier).exists():
+            # attempt to find path to short MP3 in shorts table
+            # the shorts table contains the irregular paths to short files
+            short = Shorts.objects.using('data').get(unique_identifier=result.unique_identifier)
+            short_file = os.path.join("/recordings", short.short_mp3)
+        else:
+            # if no corresponding path in shorts table, attempt standard path
+            # MP3 folder SHORTS is set in .env
+            # and is mounted in docker-compose.yml at /recordings
+            short_file = '/recordings/%s_short.mp3' % result.filename
+
         # check if local file exists
-        # MP3 folder SHORTS is set in .env
-        # and is mounted in docker-compose.yml
-        short_file = '/recordings/%s_short.mp3'\
-            % result.filename
+        # since shorts table is maintained by hand it is buggy.
+        # Do not trusts the paths stored in there
         if not exists(short_file):
+            return None
+
+        # return the (absolute) url of the file
+        short_url_tpl = 'https://www.tierstimmenarchiv.de/recordings/%s_short.mp3'
+        short_url = short_url_tpl % result.filename
+        return short_url
+
+
+class LocalWavShortResolver(AbstractMediaResolver):
+
+    def resolve(result):
+        """
+        Return absolute URL to local file of short WAV version.
+
+        result: Django model object, as in tsa_data.main
+        return: String URL to local WAV file
+        """
+        if not result.filename:
+            return None
+
+        short_file = None
+        if Shorts.objects.using('data').filter(unique_identifier=result.unique_identifier).exists():
+            # attempt to find path to short WAV in shorts table
+            # the shorts table contains the irregular paths to short files
+            short = Shorts.objects.using('data').get(unique_identifier=result.unique_identifier)
+            if hasattr(short, "wav_short"):
+                short_file = os.path.join(short.path_to_wav, short.wav_short)
+
+        else:
+            # the shorts table does not give a unequivocal path in this case, skip
+            pass
+
+        # check if local file exists
+        # since shorts table is maintained by hand it is buggy.
+        # Do not trusts the paths stored in there
+        if not short_file or not exists(short_file):
             return None
 
         # return the (absolute) url of the file
