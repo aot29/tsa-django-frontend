@@ -225,4 +225,5 @@ class ShortsAdmin(TSADataDatabaseAdmin):
     list_display = (
         "filename", "collection"
     )
+    ordering = ["filename"]
     list_display_links = list_display
