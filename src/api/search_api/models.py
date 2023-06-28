@@ -192,7 +192,7 @@ class Shorts(models.Model):
     category = models.CharField(max_length=10, db_collation='latin1_german1_ci')
     no_wav = models.IntegerField()
     short_mp3 = models.CharField(max_length=150, db_collation='latin1_german1_ci')
-    path_to_wav = models.CharField(max_length=260, db_collation='latin1_german1_ci')
+    path_to_wav = models.CharField(db_column="wav_short", max_length=260, db_collation='latin1_german1_ci')
     unique_identifier = models.CharField(max_length=150, db_collation='latin1_german1_ci')
 
     class Meta:

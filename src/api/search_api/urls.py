@@ -8,7 +8,7 @@ from tsa.view.csv import CsvView
 from tsa.view.geo import GeoKmlView, GeoJsonView
 from tsa.view.taxon import TaxonJsonView
 from tsa.view.error import Error403View
-from tsa.view.download import DownloadWav, DownloadMp3, DownloadFlac, DownloadLowWav, DownloadPdf
+from tsa.view.download import DownloadWav, DownloadMp3, DownloadFlac, DownloadLowWav, DownloadPdf, DownloadShortWav, DownloadShortMp3
 from tsa.view.autocomplete import \
     SpeciesView, CountriesView, StatesView, AreasView, ScenesView, \
     LocalitiesView, RecordistView, EquipmentView, CollectionView, \
@@ -38,6 +38,8 @@ urlpatterns = [
 
     # download
     path('download.wav', DownloadWav.as_view()),
+    path('download_short.wav', DownloadShortWav.as_view()),
+    path('download_short.mp3', DownloadShortMp3.as_view()),
     path('download_low.wav', DownloadLowWav.as_view()),
     path('download.mp3', DownloadMp3.as_view()),
     path('download.flac', DownloadFlac.as_view()),

@@ -37,8 +37,16 @@ class AllJsonView(TSAView):
             results_list = []
             for i, result in enumerate(page_obj.object_list):
                 temp_result = model_to_dict(result)
-                temp_result['short'] = LocalShortResolver.resolve(result)
-                temp_result['wav_short'] = LocalWavShortResolver.resolve(result)
+
+                # attempt to get link to MP3 short
+                _, _, download_length_mp3 = LocalShortResolver.resolve(result)
+                if download_length_mp3 > 0:
+                    temp_result['short_mp3'] = "https://tierstimmenarchiv.de/download_short.mp3?unique_identifier=%s" % result.unique_identifier
+
+                # attempt to get link to WAV short
+                _, _, download_length_wav = LocalWavShortResolver.resolve(result)
+                if download_length_wav > 0:
+                    temp_result['short_wav'] = "https://tierstimmenarchiv.de/download_short.wav?unique_identifier=%s" % result.unique_identifier
 
                 results_list.append(temp_result)
 

@@ -16,6 +16,27 @@ class AbstractMediaResolver(ABC):
         """Abstract class method"""
         raise NotImplementedError
 
+    def _collectionPath(result):
+        """ Maps collection names in main table to paths in /wavdata"""
+
+        collections = {
+            'FAB': 'recordings_Faber', 'FRA': 'recordings_Franke',
+            'J_Orn': 'recordings_J_Orn', 'ROS': 'soundscapes',
+            'SUB': 'recordings_Schubert', 'SSC': 'soundscapes',
+            'TAP': 'tapes', 'TSA': 'recordings',
+            'vibro': 'recordings_vibro', 'VN': 'recordings_Vietnam',
+            'SP': 'recordings_Schellack/accessCopies'
+        }
+        # put together the path to the file
+        if result.collection is None:
+            # there are a few (currently 3) recordings without a collection
+            collection = 'TSA'
+        elif result.collection not in collections.keys():
+            raise Exception('Unknown Collection %s' % collection)
+        else:
+            collection = collections[result.collection]
+        return collection
+
 
 class TapeLabelResolver(AbstractMediaResolver):
     """Get file path to tape label pdf file"""
@@ -56,24 +77,7 @@ class FileResolver(AbstractMediaResolver):
         return full_path, download_filename, download_length
         """
         recording = result[0]
-        # map collection names in main table to paths in /wavdata
-        collections = {
-            'FAB': 'recordings_Faber', 'FRA': 'recordings_Franke',
-            'J_Orn': 'recordings_J_Orn', 'ROS': 'soundscapes',
-            'SUB': 'recordings_Schubert', 'SSC': 'soundscapes',
-            'TAP': 'tapes', 'TSA': 'recordings',
-            'vibro': 'recordings_vibro', 'VN': 'recordings_Vietnam',
-            'SP': 'recordings_Schellack/accessCopies'
-        }
-
-        # put together the path to the file
-        collection = recording.collection
-        # there are a few (currently 3) recordings without a collection
-        if recording.collection is None:
-            collection = 'TSA'
-        elif recording.collection not in collections.keys():
-            raise Exception('Unknown Collection %s' % collection)
-        collection = collections[collection]
+        collection = AbstractMediaResolver._collectionPath(recording)
         filepath = recording.filepath
 
         if not recording.filename:
@@ -98,6 +102,85 @@ class FileResolver(AbstractMediaResolver):
             return full_path2, download_filename2, download_length
         else:
             return None, None, None
+
+
+class LocalShortResolver(AbstractMediaResolver):
+
+    def resolve(result):
+        """
+        Return absolute URL to local file of short MP3 version.
+
+        result: Django model object, as in tsa_data.main
+        return: String URL to local MP3 file
+        """
+        if not result.filename:
+            return None
+
+        full_path = None
+        download_filename = None
+        download_length = None
+        if Shorts.objects.using('data').filter(filename=result.filename).exists():
+            # attempt to find path to short MP3 in shorts table
+            # the shorts table contains the irregular paths to short files
+            # note that filename is used, not unique_identifier, as unique_identifier is missing in many rows
+            short = Shorts.objects.using('data').get(filename=result.filename)
+            collection = AbstractMediaResolver._collectionPath(result)
+            full_path = '/wavdata/%s/%s/%s' % (
+                            collection, result.filepath, short.short_mp3
+                        )
+            download_filename = short.short_mp3
+        else:
+            # if no corresponding path in shorts table, attempt standard path
+            # MP3 folder SHORTS is set in .env
+            # and is mounted in docker-compose.yml at /recordings
+            download_filename = '%s_short.mp3' % result.filename
+            full_path = '/recordings/%s' % download_filename
+
+        # check if local file exists
+        if not full_path or not exists(full_path):
+            return None
+        else:
+            download_length = getsize(full_path)
+            return full_path, download_filename, download_length
+
+
+class LocalWavShortResolver(AbstractMediaResolver):
+
+    def resolve(result):
+        """
+        Return absolute URL to local file of short WAV version.
+
+        result: Django model object, as in tsa_data.main
+        return: String URL to local WAV file
+        """
+        if not result.filename:
+            return None
+
+        full_path = None
+        download_filename = None
+        download_length = None
+        if Shorts.objects.using('data').filter(filename=result.filename).exists():
+            # attempt to find path to short WAV in shorts table
+            # the shorts table contains the irregular paths to short files
+            short = Shorts.objects.using('data').get(filename=result.filename)
+            if hasattr(short, "path_to_wav"):
+                collection = AbstractMediaResolver._collectionPath(result)
+                full_path = '/wavdata/%s/%s/%s' % (
+                                collection, result.filepath, short.path_to_wav
+                            )
+                download_filename = short.path_to_wav
+                #short_file = os.path.join(short.path_to_wav, short.wav_short)
+
+        else:
+            # the shorts table does not give a unequivocal path in this case, skip
+            pass
+
+        # check if local file exists
+        if not full_path or not exists(full_path):
+            return None
+        else:
+            download_length = getsize(full_path)
+            return full_path, download_filename, download_length
 
 
 class PortalShortResolver(AbstractMediaResolver):
@@ -206,74 +289,3 @@ class PortalShortResolver(AbstractMediaResolver):
             if version['name'] == 'web' and 'audio/mpeg' in version['metadata']['mimetype']:
                 return version['absolute_url']
         return None
-
-
-class LocalShortResolver(AbstractMediaResolver):
-
-    def resolve(result):
-        """
-        Return absolute URL to local file of short MP3 version.
-
-        result: Django model object, as in tsa_data.main
-        return: String URL to local MP3 file
-        """
-        if not result.filename:
-            return None
-
-        if Shorts.objects.using('data').filter(unique_identifier=result.unique_identifier).exists():
-            # attempt to find path to short MP3 in shorts table
-            # the shorts table contains the irregular paths to short files
-            short = Shorts.objects.using('data').get(unique_identifier=result.unique_identifier)
-            short_file = os.path.join("/recordings", short.short_mp3)
-        else:
-            # if no corresponding path in shorts table, attempt standard path
-            # MP3 folder SHORTS is set in .env
-            # and is mounted in docker-compose.yml at /recordings
-            short_file = '/recordings/%s_short.mp3' % result.filename
-
-        # check if local file exists
-        # since shorts table is maintained by hand it is buggy.
-        # Do not trusts the paths stored in there
-        if not exists(short_file):
-            return None
-
-        # return the (absolute) url of the file
-        short_url_tpl = 'https://www.tierstimmenarchiv.de/recordings/%s_short.mp3'
-        short_url = short_url_tpl % result.filename
-        return short_url
-
-
-class LocalWavShortResolver(AbstractMediaResolver):
-
-    def resolve(result):
-        """
-        Return absolute URL to local file of short WAV version.
-
-        result: Django model object, as in tsa_data.main
-        return: String URL to local WAV file
-        """
-        if not result.filename:
-            return None
-
-        short_file = None
-        if Shorts.objects.using('data').filter(unique_identifier=result.unique_identifier).exists():
-            # attempt to find path to short WAV in shorts table
-            # the shorts table contains the irregular paths to short files
-            short = Shorts.objects.using('data').get(unique_identifier=result.unique_identifier)
-            if hasattr(short, "wav_short"):
-                short_file = os.path.join(short.path_to_wav, short.wav_short)
-
-        else:
-            # the shorts table does not give a unequivocal path in this case, skip
-            pass
-
-        # check if local file exists
-        # since shorts table is maintained by hand it is buggy.
-        # Do not trusts the paths stored in there
-        if not short_file or not exists(short_file):
-            return None
-
-        # return the (absolute) url of the file
-        short_url_tpl = 'https://www.tierstimmenarchiv.de/recordings/%s_short.mp3'
-        short_url = short_url_tpl % result.filename
-        return short_url

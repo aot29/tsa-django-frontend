@@ -143,9 +143,15 @@ class AbstractQuery(ABC):
         """
         for result in q_set:
             # attemp local media (directory SHORTS set in .env)
-            result.short_url = LocalShortResolver.resolve(result)
-            if result.short_url:
+            result.short_url = None
+            try:
+                _, _, download_length_mp3 = LocalShortResolver.resolve(result)
+                if download_length_mp3 > 0:
+                    result.short_url = "/download_short.mp3?unique_identifier=%s" % result.unique_identifier
+            except (TypeError):
+                # no URL found
                 continue
+
 
             # attempt URL in portal
             # result.short_url = PortalShortResolver.resolve(result)
@@ -158,8 +164,6 @@ class AbstractQuery(ABC):
             #    result.short_url = '/download.mp3?unique_identifier=%s' % result.unique_identifier
             #    continue
 
-            # no URL found
-            result.short_url = None
 
         return q_set
 

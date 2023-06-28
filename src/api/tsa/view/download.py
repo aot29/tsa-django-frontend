@@ -5,7 +5,7 @@ from django.shortcuts import render
 from django.utils.encoding import smart_str
 from django.http import HttpResponse
 from tsa.query.Query import DetailsQuery
-from tsa.media.MediaResolver import FileResolver, TapeLabelResolver
+from tsa.media.MediaResolver import FileResolver, TapeLabelResolver, LocalShortResolver, LocalWavShortResolver
 from tsa.view.TSAView import TSAView
 from tsa.view.decorators import require_authentication, require_permission
 from tsa.media.Encoder import Mp3Encoder, FlacEncoder, WavLowEncoder
@@ -19,7 +19,7 @@ class AbstractDownloadView(TSAView, ABC):
         """Abstract class method"""
         raise NotImplementedError
 
-    def _read_file(self, request):
+    def _read_file(self, request, short=False, format=None):
         # put GET parameters in a dict
         params = dict(request.GET.items())
 
@@ -34,7 +34,12 @@ class AbstractDownloadView(TSAView, ABC):
         if len(results) != 1:
             raise Exception('No recording matches id %s' % params['unique_identifier'])
 
-        full_path, download_filename, download_length = FileResolver.resolve(results)
+        if short and format == 'wav':
+            full_path, download_filename, download_length = LocalWavShortResolver.resolve(results[0])
+        elif short and format == 'mp3':
+            full_path, download_filename, download_length = LocalShortResolver.resolve(results[0])
+        else:
+            full_path, download_filename, download_length = FileResolver.resolve(results)
         if not full_path:
             raise Exception('File not found id %s' % results[0].unique_identifier)
 
@@ -97,6 +102,53 @@ class DownloadWav(AbstractDownloadView):
                 response['Content-Type'] = 'audio/wav'
                 response['Content-Disposition'] = \
                     'attachment; filename=%s' % attachment_name
+                response['Content-Length'] = download_length
+            return response
+
+        except Exception as error:
+            logging.exception(error)
+            context['error'] = 'server_error'
+            return render(request, 'search/search.html', context)
+
+
+class DownloadShortWav(AbstractDownloadView):
+
+    def get(self, request):
+        context, params = self._prepare_context(request)
+
+        try:
+            full_path, download_filename, download_length = self._read_file(request, True, 'wav')
+            # always return lowercase extention
+            attachment_name = smart_str("%s.wav" % download_filename[:-4])
+            # Create the HttpResponse object with the appropriate header.
+            with open(full_path, 'rb') as fsock:
+                response = HttpResponse(fsock.read())
+                response['Content-Type'] = 'audio/wav'
+                response['Content-Disposition'] = \
+                    'attachment; filename=%s' % attachment_name
+                response['Content-Length'] = download_length
+            return response
+
+        except Exception as error:
+            logging.exception(error)
+            context['error'] = 'server_error'
+            return render(request, 'search/search.html', context)
+
+
+class DownloadShortMp3(AbstractDownloadView):
+
+    def get(self, request):
+        context, params = self._prepare_context(request)
+
+        try:
+            full_path, download_filename, download_length = self._read_file(request, True, 'mp3')
+
+            # Create the HttpResponse object with the appropriate header.
+            with open(full_path, 'rb') as fsock:
+                response = HttpResponse(fsock.read())
+                response['Content-Type'] = 'audio/mpeg'
+                response['Content-Disposition'] = \
+                    'attachment; filename=%s' % download_filename
                 response['Content-Length'] = download_length
             return response
 
