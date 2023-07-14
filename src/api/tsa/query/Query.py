@@ -98,6 +98,7 @@ class DetailsQuery(Query):
         self._register_all_filters()
 
         page_obj = None
+
         # make sure at least one param was set
         # so as not to return the whole database
         if self.filters != Q():
@@ -174,6 +175,10 @@ class PagedQuery(Query):
         Overrides method in parent class
         """
         self._register_all_filters()
+        # additional filter for do not show records without downloadable file
+        if "show_not_downloadable" not in self.params \
+                or self.params["show_not_downloadable"] == 'false':
+            self._register_show_entries_without_files_filter()
 
         page_obj = None
         # make sure at least one param was set
@@ -181,6 +186,7 @@ class PagedQuery(Query):
         if self.filters != Q():
             # fetch the results
             q_set = Main.objects.using('data').filter(self.filters).order_by(*self.order)
+
             paginator = Paginator(q_set, self.results_per_page)
             page_obj = paginator.get_page(self.page_number)
             page_obj = self._set_country(page_obj)

@@ -60,6 +60,7 @@ function addMapControls(map) {
     var areaSelect = L.areaSelect({width:200, height:200});
     areaSelect.on("change", function() {
         var bounds = this.getBounds();
+        alert(bounds.getSouthWest().lat +" "+ bounds.getSouthWest().lng);
         $("#map_sw_lat").val(bounds.getSouthWest().lat);
         $("#map_sw_lon").val(bounds.getSouthWest().lng);
         $("#map_ne_lat").val(bounds.getNorthEast().lat);

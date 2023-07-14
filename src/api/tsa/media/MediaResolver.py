@@ -136,6 +136,7 @@ class LocalShortResolver(AbstractMediaResolver):
             download_filename = '%s_short.mp3' % result.filename
             full_path = '/recordings/%s' % download_filename
 
+        logging.info(full_path)
         # check if local file exists
         if not full_path or not exists(full_path):
             return None

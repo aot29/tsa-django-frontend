@@ -1,0 +1,127 @@
+version: '3.4'
+
+x-common-variables: &tsa_variables
+  MYSQL_SERVER: ${DB_SERVER}
+  MYSQL_DATABASE: ${DB_DATABASE}
+  MYSQL_USER_DATABASE: ${DB_USER_DATABASE}
+  MYSQL_USER: ${DB_USER}
+  MYSQL_PASSWORD: ${DB_USER_PASS}
+  MARIADB_USER: ${DB_USER}
+  MARIADB_PASSWORD: ${DB_USER_PASS}
+  MARIADB_ROOT_PASSWORD: ${DB_USER_PASS}
+  HOST: ${HOST}
+  SHORTS: ${SHORTS}
+  DB_SERVER: ${DB_SERVER}
+  DB_DATABASE: ${DB_DATABASE}
+  DB_USER_DATABASE: ${DB_USER_DATABASE}
+  DB_USER: ${DB_USER}
+  DB_USER_PASS: ${DB_USER_PASS}
+  MAX_DOWNLOADS: ${MAX_DOWNLOADS}
+
+services:
+
+  tsa-proxy:
+    image: docker-registry.naturkundemuseum.berlin/tsa/tsa-pound:latest
+    container_name: "tsa-proxy"
+    ports:
+      - "8899:80"
+      - "443:443"
+    volumes:
+      - "./setup/pound.cfg:/etc/pound/pound.cfg"
+    restart: "${RESTART:-unless-stopped}"
+    links:
+      - tsa-django-frontend
+#      - tsa-input
+    environment:
+      - HOST=${HOST}
+
+  tsa-django-frontend:
+    image: "docker-registry.naturkundemuseum.berlin/tsa/tsa-django-frontend"
+    container_name: "tsa-django-frontend"
+#    ports:
+#      - "8000:8000"
+    volumes:
+ #     - "./src:/src"
+      - "${SHORTS}:/recordings"
+      - "${WAVDATA}:/wavdata"
+      - "./cache:/cache"
+ #     - "./static:/static"
+ #     - "./tests:/tests"
+      - "./setup/sites-available:/etc/apache2/sites-available"
+      - "./download:/download"
+    restart: "${RESTART:-unless-stopped}"
+    environment:
+      <<: *tsa_variables
+    tty: true
+    entrypoint: /bin/bash /src/entrypoint.sh
+
+#  tsa-old-admin:
+#    image: docker-registry.naturkundemuseum.berlin/tsa/tsa-php-frontend:latest
+#    container_name: "tsa-old-admin"
+#    ports:
+#      - "8888:80"
+#    volumes:
+#      - "./html:/var/www/html"
+#      - "./setup/php.ini:/usr/local/lib/php.ini"
+#      - type: bind
+#        source: ${SOURCE_PLAYPLUGIN}
+#        target: /wavdata
+#      - type: bind
+#        source: ${SOURCE_AUDIOPLAYER_PLUGIN}
+#        target: /var/www/html/recordings
+#    links:
+#      - db
+#    depends_on:
+#      - db
+#    restart: "${RESTART:-unless-stopped}"
+#    environment:
+#      <<: *tsa_variables
+
+  tsa-input:
+    image: docker-registry.naturkundemuseum.berlin/tsa/tsa-input:latest
+    container_name: "tsa-input"
+    ports:
+      - "9999:80"
+    volumes:
+      - "${USER_CONTENT}:/UserContent"
+      - "${AUDIO_PLUGIN_RESOURCES}:/Audio_Plugin_Resources"
+      - "${AUDIO_PLUGIN_RESOURCES}:/var/www/html/Audio_Plugin_Resources:ro"
+      - "./setup/php.ini:/usr/local/lib/php.ini"
+    restart: "${RESTART:-unless-stopped}"
+    environment:
+      <<: *tsa_variables
+
+  tsa-spectrograms:
+    image: docker-registry.naturkundemuseum.berlin/tsa/tsa-spectrograms:latest
+    restart: "${RESTART:-unless-stopped}"
+    container_name: "tsa-spectrograms"
+    volumes:
+      - "${AUDIO_PLUGIN_RESOURCES}:/Audio_Plugin_Resources"
+      - "${USER_CONTENT}:/UserContent"
+    tty: true
+    entrypoint: /bin/bash /src/entrypoint.sh
+
+  taxonomy:
+    image: docker-registry.naturkundemuseum.berlin/tsa/tsa-gbif-tool:latest
+    container_name: tsa-gbif-tool
+    #ports:
+    #  - "9000:9000"
+    #volumes:
+    #  - ./entrypoint.sh:/tsa-gbif-tool/entrypoint.sh
+    entrypoint: /tsa-gbif-tool/entrypoint.sh
+    environment:
+      <<: *tsa_variables
+
+
+#  db:
+#    image: "mariadb:10.8"
+#    container_name: "tsa-db"
+#    restart: "${RESTART:-unless-stopped}"
+#    volumes:
+#      - tsa-mysql-data-api:/var/lib/mysql
+#    environment:
+#      <<: *tsa_variables
+
+
+#volumes:
+#  tsa-mysql-data-api:

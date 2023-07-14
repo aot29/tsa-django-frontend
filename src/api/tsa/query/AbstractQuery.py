@@ -96,7 +96,7 @@ class AbstractQuery(ABC):
         self._register_map_filter()
 
         # additional filter for do not show records without downloadable file
-        self._register_show_entries_without_files_filter()
+        #self._register_show_entries_without_files_filter()
 
     def _set_internal_material_filter(self, user):
         """
@@ -112,9 +112,7 @@ class AbstractQuery(ABC):
         """
         By default, do not return entries without files.
         """
-        if "show_not_downloadable" not in self.params \
-                or self.params["show_not_downloadable"] == 'false':
-            self.filters &= Q(filename__isnull=False)
+        self.filters &= Q(filename__isnull=False)
 
     def _get_field_list(self):
         """
@@ -169,6 +167,7 @@ class AbstractQuery(ABC):
 
     def _register_map_filter(self):
         """Coordinates of the map area displayed"""
+
         if 'map_sw_lat' in self.params\
                 and self.params['map_sw_lat'] != ''\
                 and 'map_sw_lon' in self.params\

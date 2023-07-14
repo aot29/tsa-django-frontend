@@ -98,6 +98,7 @@ class DetailsView(TSAView):
             results = query.run()
 
             # serialize the results as HTML
+
             if results:
                 # return results HTML
                 context['result'] = results[0]
