@@ -653,3 +653,15 @@ input[type="checkbox"]:checked {
 #login_form {
   min-width: 33%;
 }
+#edit_button {
+    font-size: small;
+    line-height: initial;
+    border: none;
+    padding: 0.5em 1em 0.5em 1em;
+    border-radius: 5px;
+    background-color: #7da30bb0;
+    color: white;
+}
+#edit_button:hover {
+    background-color: #7da30b;
+}

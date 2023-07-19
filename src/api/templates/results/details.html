@@ -24,28 +24,32 @@
 
         <!-- title (species) -->
         <div class="row">
-            <div class="col-12">
+            <div class="col">
+                <h1 id="species_full">
                 {%if result.species_full %}
                 <!-- Common name and latin name -->
-                    <h1 id="species_full">{{result.species_full}}
+                    {{result.species_full}}
                     <span class="species">(
                     {% if result.subspecies %}
                         {{result.species}} {{result.subspecies}}
                     {% else %}
                         {{result.species}}
                     {% endif %}
-                    )</span></h1>
+                    )</span>
                 {%else%}
                 <!-- Latin name only -->
-                    <h1 id="species_full">
                     <span class="species">
                     {% if result.subspecies %}
                         {{result.species}} {{result.subspecies}}
                     {% else %}
                         {{result.species}}
                     {% endif %}
-                    </span></h1>
+                    </span>
                 {% endif %}
+                {% if username == 'tsa_admin' %}
+                    <a class="btn-default btn-xs" id="edit_button" href="/admin/search_api/main/{{result.unique_identifier}}">Edit</a>
+                {% endif %}
+                </h1>
             </div>
         </div>
 
